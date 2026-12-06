@@ -483,7 +483,7 @@ Object.assign(ITEMS,{
  flashlight:{n:'전술 손전등',s:'손전등',w:1,h:1,t:'loot',price:12000,kg:0.25,desc:'몸에 지니고 있으면 레이드 중 L로 켜고 끌 수 있어요. 어두운 실내나 밤에 앞쪽이 훨씬 멀리 보여요. 대신 불빛이 닿는 적도 나를 더 멀리서 알아봐요.'},
  qchart:{n:'환자 기록 (퀘스트)',s:'환자 기록',w:1,h:1,t:'loot',price:0,quest:true,kg:0.2},
  labcard:{n:'메아리 정원 승강기 카드',s:'승강기 카드',w:1,h:1,t:'loot',price:90000,kg:0.02,needQ:'lb1',desc:'몸에 지니고 병원 격리실 맨 끝 칸의 화물 승강기로 가면 아래층 「메아리 정원」으로 내려갈 수 있어요. 내려갈 때 카드 판독기가 카드를 먹어 버려서 한 번만 써요. 첫 장은 R.H의 의뢰 「잠긴 문」에서 받고, 그 뒤로는 치짱에게 살 수 있어요.'},
- k_iso:{n:'격리 실험 구역 출입 카드',s:'격리 카드',w:1,h:1,t:'key',uses:3,map:'hospital',price:60000,kg:0.02,desc:'성 라파엘 병원 지하, 격리 실험 구역 문. 노바텍 로고와 KOMA 의무대 마크가 같이 찍혀 있다.'},
+ nvrec:{n:'노바텍 실험 기록철',s:'실험 기록',w:1,h:1,t:'loot',price:70000,kg:0.3,desc:'노바텍 로고가 찍힌 두꺼운 기록철. 피험자 번호, 투약량, 시간대별 반응이 손글씨로 빼곡하다. 노바텍 일을 캐는 사람들이 값을 잘 쳐 준다.'},k_iso:{n:'격리 실험 구역 출입 카드',s:'격리 카드',w:1,h:1,t:'key',uses:3,map:'hospital',price:24000,kg:0.02,needQ:'n3',desc:'성 라파엘 병원 지하, 격리 실험 구역 문. 노바텍 로고와 KOMA 의무대 마크가 같이 찍혀 있다. 첫 장은 메인 의뢰 「빈 사람들」에서 받고, 그 뒤로는 치짱에게 살 수 있어요.'},
  qsevmap:{n:'표시된 쇼핑몰 안내도 (퀘스트)',s:'안내도',w:1,h:1,t:'loot',price:0,quest:true},
  dangband:{n:'DANG 완장',s:'완장',w:1,h:1,t:'loot',price:0,quest:true,desc:'치짱이 건넨 파란 완장. 이제 숨길 이유가 없다.'},
  sevtag:{n:'세븐의 인식표',s:'인식표',w:1,h:1,t:'loot',price:0,quest:true,desc:'이름 칸이 긁혀 지워진 인식표. 그래도 누구 것인지는 안다.'},
@@ -616,7 +616,7 @@ const TRADERS={
    ['보관함',['ammocase',['ammobox',2]]],['조명',['flashlight']]],
   barter:[{out:['a545bs',30],in:[['gunpowder',2],['bolts',2]],ll:2},{out:['b23',1],in:[['scrap',3],['ducttape',2],['nails',2]],ll:1}]},
  doc:{n:'치짱',role:'의사',desc:'의료품 전문. 의료 재료를 다른 상인보다 비싸게 사 줍니다.',shop:[
-   ['의료품',['bandage','esmarch','splint','ai2',['salewa',1],'ibu','cms','grizzly']],['보관함',[['medcase',2]]],['출입 카드',['labcard']]],
+   ['의료품',['bandage','esmarch','splint','ai2',['salewa',1],'ibu','cms','grizzly']],['보관함',[['medcase',2]]],['출입 카드',['k_iso','labcard']]],
   barter:[{out:['salewa',1],in:[['pills',1],['medtape',2]],ll:1},{out:['cms',1],in:[['alcohol',1],['syringe',1],['medtape',1]],ll:1},{out:['ibu',2],in:[['pills',2]],ll:1},
    {out:['grizzly',1],in:[['syringe',2],['alcohol',2],['medtape',2]],ll:2},{out:['ai2',3],in:[['soap',1],['bleach',1]],ll:1}]},
  gun:{n:'후카',role:'총포상',desc:'고급 무기와 부품. 무기와 부품을 비싸게 사 줍니다.',shop:[
@@ -1398,7 +1398,7 @@ function renderSettings(c){const st=S.settings;
   sv.querySelector('#svFile').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$o.value],{type:'text/plain'}));a.download='익스트랙션존-세이브.txt';document.body.appendChild(a);a.click();a.remove();$m.textContent='파일로 저장했어요. (이 화면에서 다운로드가 막혀 있으면 복사를 써 주세요)';$m.style.color='#9fd49a';}catch(e){$m.textContent='여기서는 파일 저장이 막혀 있어요. 복사를 써 주세요.';$m.style.color='#e8c84a';}};
   sv.querySelector('#svPick').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(f){$i.value=(await f.text()).trim();$m.textContent='파일을 읽었어요. 불러오기를 누르세요.';$m.style.color='#cfd3d8';}};
   sv.querySelector('#svLoad').onclick=async()=>{if(mode==='raid'){$m.textContent='레이드 중에는 불러올 수 없어요.';$m.style.color='#e07a6a';return;}
-   let data;try{data=await codeToSave($i.value);}catch(err){$m.textContent='코드를 읽을 수 없어요. 처음부터 끝까지 빠짐없이 붙여 넣었는지 확인해 주세요.';$m.style.color='#e07a6a';return;}
+   let data;try{data=await codeToSave($i.value);}catch(err){const k=Math.round(($i.value||'').replace(/\s+/g,'').length/1024);const why={form:'코드 맨 앞의 「XZ2:」나 「XZ1:」이 보이지 않아요. 코드 칸 전체를 복사했는지 확인해 주세요.',cut:`코드가 중간에 잘린 것 같아요. 붙여 넣은 길이는 ${k}KB예요. 내보낼 때 나온 크기와 같은지 확인해 주세요. 휴대폰에서는 「파일로 저장」 후 여기서 파일을 고르는 쪽이 확실해요.`,b64:'코드에 들어가면 안 되는 글자가 섞여 있어요. 다시 복사해 붙여 넣어 주세요.',nogz:'이 브라우저는 압축된 코드를 풀 수 없어요. 크롬이나 사파리 최신 버전에서 열어 주세요.',shape:'코드는 읽었는데 세이브 내용이 아니에요.'}[err.message]||'코드를 읽을 수 없어요.';$m.textContent=why;$m.style.color='#e07a6a';return;}
    if(Date.now()-armed>5000){armed=Date.now();$m.innerHTML=`<b style="color:#e8c84a">불러오면 지금 진행이 이 코드의 진행으로 바뀌어요.</b> (돈 ${fmt(data.money||0)}₽ · 레이드 ${(data.stats&&data.stats.raids)||0}회) 정말 바꾸려면 5초 안에 한 번 더 누르세요.`;return;}
    try{localStorage.setItem(SAVE_KEY,JSON.stringify(data));$m.textContent='불러왔어요. 다시 시작합니다…';setTimeout(()=>location.reload(),600);}catch(e){$m.textContent='저장소에 쓸 수 없어요. 브라우저 설정을 확인해 주세요.';$m.style.color='#e07a6a';}};}
  const cr=document.createElement('details');cr.className='card';cr.style.cssText='max-width:560px;margin-top:12px';
@@ -1669,7 +1669,7 @@ const ICONS={
  gasan:()=>`<rect x="6" y="8" width="68" height="26" rx="5" fill="#d6ae2e"/><rect x="14" y="13" width="28" height="14" rx="2" fill="#2a3a30"/><path d="M17 22l4-4 4 3 4-5 4 4" fill="none" stroke="#6ad08a" stroke-width="1.5"/><circle cx="54" cy="20" r="4" fill="#3a3a34"/><circle cx="65" cy="20" r="3" fill="#3a3a34"/>`,
  rolex:()=>`<rect x="15" y="2" width="10" height="36" rx="3" fill="#c9a038"/><circle cx="20" cy="20" r="10" fill="#e0b848" stroke="#8a6a20" stroke-width="2"/><circle cx="20" cy="20" r="6.5" fill="#1e2e38"/><path d="M20 20v-4.5M20 20h3.5" stroke="#e0b848" stroke-width="1.3"/>`,
  fuel:()=>`<rect x="14" y="16" width="52" height="58" rx="5" fill="#7a3426"/><path d="M18 22l44 46M62 22L18 68" stroke="#5e2618" stroke-width="4"/><rect x="22" y="5" width="24" height="12" rx="3" fill="none" stroke="#5e2618" stroke-width="4"/><rect x="52" y="7" width="9" height="11" rx="1" fill="#3a3a34"/>`,
- intel:()=>`<path d="M5 10h12l3 3h15v21H5z" fill="#c9a86a"/><rect x="8" y="15" width="24" height="16" fill="#ece4d0"/><path d="M11 19h12M11 23h9" stroke="#9a9286" stroke-width="1.5"/><circle cx="26" cy="26" r="5" fill="none" stroke="#b02a2a" stroke-width="2"/>`,
+ nvrec:()=>`<rect x="7" y="8" width="26" height="26" rx="2" fill="#2d4a6a"/><rect x="10" y="11" width="20" height="20" fill="#e8e6df"/><path d="M13 16h14M13 20h11M13 24h13M13 28h8" stroke="#8a8a86" stroke-width="1.4"/><circle cx="27" cy="12" r="4" fill="#3a8ae0"/><path d="M25 12h4" stroke="#fff" stroke-width="1.3"/>`,intel:()=>`<path d="M5 10h12l3 3h15v21H5z" fill="#c9a86a"/><rect x="8" y="15" width="24" height="16" fill="#ece4d0"/><path d="M11 19h12M11 23h9" stroke="#9a9286" stroke-width="1.5"/><circle cx="26" cy="26" r="5" fill="none" stroke="#b02a2a" stroke-width="2"/>`,
  gpu:()=>`<rect x="4" y="8" width="70" height="24" rx="3" fill="#2c3330"/><circle cx="24" cy="20" r="9" fill="#1a1f1d" stroke="#5a6560" stroke-width="2"/><circle cx="52" cy="20" r="9" fill="#1a1f1d" stroke="#5a6560" stroke-width="2"/><path d="M24 12v16M16 20h16M52 12v16M44 20h16" stroke="#3a4440" stroke-width="2"/><rect x="74" y="6" width="4" height="30" fill="#9a9a94"/><rect x="14" y="32" width="40" height="4" fill="#c9a038"/>`,
  btc:()=>`<circle cx="20" cy="20" r="15" fill="#e8a52a" stroke="#a06a10" stroke-width="2"/><path d="M16 10.5v19M19 8.5v3.5M19 28v3.5M23 8.5v3.5M23 28v3.5M15 12h8.5a4 4 0 0 1 0 8H15M15 20h9.5a4.5 4.5 0 0 1 0 9H15" fill="none" stroke="#fff6dc" stroke-width="2.3"/>`,
  ledx:()=>`<rect x="7" y="4" width="26" height="32" rx="4" fill="#cfd6dc"/><rect x="11" y="9" width="18" height="12" rx="2" fill="#2a8ac8"/><path d="M14 15h12" stroke="#bfe6ff" stroke-width="1.5"/><circle cx="20" cy="28" r="3" fill="#7a8a96"/>`,
@@ -1914,9 +1914,10 @@ function newGame(){uidc=1;cidc=1;
 async function saveToCode(){const json=JSON.stringify(S);const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s);};
  try{if(typeof CompressionStream!=='undefined'){const cs=new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'));const u8=new Uint8Array(await new Response(cs).arrayBuffer());return'XZ2:'+b64(u8);}}catch(e){}
  return'XZ1:'+b64(new TextEncoder().encode(json));}
-async function codeToSave(code){code=(code||'').replace(/\s+/g,'');const m=/^XZ([12]):(.+)$/.exec(code);if(!m)throw new Error('form');const bin=atob(m[2]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
- let txt;if(m[1]==='2'){const ds=new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));txt=await new Response(ds).text();}else txt=new TextDecoder().decode(u8);
- const d=JSON.parse(txt);if(!d||typeof d!=='object'||!d.equip||!d.stash||typeof d.money!=='number')throw new Error('shape');return d;}
+async function codeToSave(code){code=(code||'').replace(/\s+/g,'').replace(/[\u200b-\u200f\ufeff]/g,'');const m=/XZ([12])[:：]([A-Za-z0-9+/\-_]+=*)/.exec(code);if(!m)throw new Error('form');/* 앞뒤에 다른 글자가 붙어 와도 코드 부분만 집어냄 */
+ let b=m[2].replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'');if(b.length%4===1)throw new Error('cut');while(b.length%4)b+='=';let bin;try{bin=atob(b);}catch(e){throw new Error('b64');}const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+ let txt;if(m[1]==='2'){if(typeof DecompressionStream==='undefined')throw new Error('nogz');try{const ds=new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));txt=await new Response(ds).text();}catch(e){throw new Error('cut');}}else txt=new TextDecoder().decode(u8);
+ let d;try{d=JSON.parse(txt);}catch(e){throw new Error('cut');}if(!d||typeof d!=='object'||!d.equip||!d.stash||typeof d.money!=='number')throw new Error('shape');return d;}
 function save(){try{S.uidc=uidc;S.cidc=cidc;localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
 function load(){try{const t=localStorage.getItem(SAVE_KEY);if(t){S=JSON.parse(t);S.quests=S.quests||{};S.tab=S.tab||'shop';S.fac=Object.assign({stash:1,gen:0,wb:0,intel:0,btc:0,med:0,kitchen:0,repair:0,secure:1,gym:0,range:0,scase:0},S.fac||{});S.settings=Object.assign({vol:0.8,sfxVol:1,ambVol:0.6,shake:true,soundMarks:true,hitmark:true,help:true},S.settings||{});S.insQ=S.insQ||[];S.lockTypes=S.lockTypes||[];S.scavReadyAt=S.scavReadyAt||0;if(S.mainEquip){S.equip=S.mainEquip;delete S.mainEquip;}for(const k of GEAR_SLOTS)if(!(k in S.equip))S.equip[k]=null;applySecure();S.stash.h=Math.max(STASH_H[S.fac.stash]||22,...S.stash.items.map(i=>i.y+dims(i)[1]));/* 단계 크기에 맞추되, 아래쪽 아이템이 잘리지 않게 */uidc=S.uidc||5000;cidc=S.cidc||5000;return true;}}catch(e){}return false;}
 const myConts=()=>{const e=S.equip;const a=[];if(e.rig)a.push(e.rig.grid);a.push(e.pockets);if(e.backpack)a.push(e.backpack.grid);a.push(e.secure);return a;};
@@ -2769,7 +2770,9 @@ const MAPS={
    {f:'hollow',chance:0.7,pts:[[4600,6150],[6100,6150]]},
    {f:'hollow',chance:1,pts:[[4600,6880],[5500,6950],[6200,6700],[4500,7320],[5100,7320],[5700,7320],[6200,7320]]}],
   zones:{lobby:{x:3700,y:3100,r:220,n:'로비'},er:{x:1775,y:3000,r:200,n:'응급실'},clinic:{x:1800,y:1900,r:220,n:'외래 진료동'},office:{x:1650,y:1225,r:200,n:'원무과'},records:{x:2475,y:1225,r:110,n:'기록실'},hall:{x:3700,y:1650,r:220,n:'중앙 홀'},pharm:{x:3700,y:1010,r:150,n:'약제실'},ward:{x:5600,y:1425,r:200,n:'병동 복도'},surgery:{x:5600,y:2580,r:180,n:'수술실'},roof:{x:6760,y:840,r:100,n:'옥상 계단'},morgue:{x:1650,y:6290,r:200,n:'영안실'},cold:{x:1650,y:7025,r:200,n:'냉동 보관실'},mech:{x:3000,y:6340,r:200,n:'기계실'},dock:{x:3275,y:7150,r:220,n:'하역장'},obs:{x:5375,y:6190,r:200,n:'관찰실'},iso:{x:5375,y:6860,r:240,n:'격리 실험 구역'}},
-  safes:[[1040,940],[1800,420],[4730,420],[6440,6600],[2380,6020]],contN:70,caches:0,
+  safes:[[1040,940],[1800,420],[4730,420],[2380,6020]],safeFix:[[6440,6680]],contN:70,
+  zoneLoot:[{x:4250,y:6560,w:2250,h:900,p:0.012,items:[['nvrec',3],['labserum',3],['biomon',1.5],['echodrive',0.6],['crysamp',0.35]]}],/* 격리 실험 구역 상자에서만 아주 드물게 */
+  caches:0,
   build(wall,B,cover,cont,door){const O=[];
    const R=(x,y,w,h,n)=>{O.push([x,y,w,h]);if(n)B(x,y,w,h,'-',n);return{x,y,w,h};};
    const Out=(x,y,w,h)=>{O.push([x,y,w,h]);};
@@ -3021,9 +3024,10 @@ function buildMap(){const g=G;const wall=(x,y,w,h,v)=>g.walls.push(v?{x,y,w,h,v:
  const cands=[];const cont=(type,x,y,extra=0,fixed=0)=>cands.push({type,x,y,extra,fixed});
  const mkCont=(type,x,y,extra=0,vip=false)=>{/* vip: 열쇠방 상자 — 한 개 더, 두 번 굴려 비싼 쪽 */if(G.easy&&type==='safe'&&!spawnsHere().some(sp=>sp.at[0]===x&&sp.at[1]===y))return;const cd=CONT_DEF[type];const c={type,x,y,w:cd.w,h:cd.h,name:cd.n,grid:grid(cd.gw,cd.gh,'loot')};
   for(const sp of spawnsHere())if(sp.at[0]===x&&sp.at[1]===y){const it=mk(sp.item);if(addTo(c.grid,it))it.hid=true;}
-  const th=type==='safe'?null:lootTheme(g,x,y);c.theme=th;let n=randi(cd.cnt[0],cd.cnt[1])+extra+(M.lootRich&&type!=='safe'?1:0);if(G.easy)n=Math.random()<0.5?Math.floor(n*0.75):Math.ceil(n*0.75);if(vip&&Math.random()<0.5)n+=1;for(let i=0;i<n;i++){const LT=M.lootAdd&&type!=='safe'&&Math.random()<M.lootAddP?M.lootAdd:(th&&Math.random()<0.45?THEME_LOOT[th]:LOOT[type]);let id=weighted(LT);if(vip){const id2=weighted(LT);if(ITEMS[id2].price>ITEMS[id].price)id=id2;}else if(M.lootCap&&type!=='safe'&&ITEMS[id].price>M.lootCap&&Math.random()<0.65)id=weighted(LOOT[type]);if(G.easy&&type!=='safe'){for(let r=0;r<3&&ITEMS[id].price>12000;r++)id=weighted(LOOT[type]);}const it=genItem(id);if(addTo(c.grid,it))it.hid=true;}g.conts.push(c);};
+  const th=type==='safe'?null:lootTheme(g,x,y);c.theme=th;const zl=type!=='safe'&&M.zoneLoot&&M.zoneLoot.find(z=>x>=z.x&&x<z.x+z.w&&y>=z.y&&y<z.y+z.h);let n=randi(cd.cnt[0],cd.cnt[1])+extra+(M.lootRich&&type!=='safe'?1:0);if(G.easy)n=Math.random()<0.5?Math.floor(n*0.75):Math.ceil(n*0.75);if(vip&&Math.random()<0.5)n+=1;for(let i=0;i<n;i++){const zHit=zl&&Math.random()<zl.p;const LT=zHit?zl.items:M.lootAdd&&type!=='safe'&&Math.random()<M.lootAddP?M.lootAdd:(th&&Math.random()<0.45?THEME_LOOT[th]:LOOT[type]);let id=weighted(LT);if(zHit){}else if(vip){const id2=weighted(LT);if(ITEMS[id2].price>ITEMS[id].price)id=id2;}else if(M.lootCap&&type!=='safe'&&ITEMS[id].price>M.lootCap&&Math.random()<0.65)id=weighted(LOOT[type]);if(G.easy&&type!=='safe'){for(let r=0;r<3&&ITEMS[id].price>12000;r++)id=weighted(LOOT[type]);}const it=genItem(id);if(addTo(c.grid,it))it.hid=true;}g.conts.push(c);};
  M.build(wall,B,cover,cont,door);buildTerrain(g,cands);
  // 금고: 후보 중 70% 1곳 · 30% 2곳
+ if(M.safeFix)for(const[x,y]of M.safeFix)mkCont('safe',x,y,M.lootRich?1:0,!!M.lootRich); /* 정해진 금고는 항상 */
  if(M.safes)for(const[x,y]of shuffle(M.safes.slice()).slice(0,window.__allSafes?99:(M.safeN||(Math.random()<0.3?2:1))))mkCont('safe',x,y,M.lootRich?1:0,!!M.lootRich);
  // 상자: 열쇠방·퀘스트 상자는 고정, 나머지는 구역(건물/바깥 900px 칸)마다 같은 비율로 무작위 선택
  const SPH=spawnsHere(),qFix=c=>QUESTS.some(q=>q.spawn&&q.spawn.map===M.key&&q.spawn.at[0]===c.x&&q.spawn.at[1]===c.y)||SPH.some(s=>s.at[0]===c.x&&s.at[1]===c.y);
@@ -4760,8 +4764,10 @@ if(raidRestored)setTimeout(()=>toast('레이드 도중 페이지가 새로고침
 syncSortMode();
 renderHideout();
 // ===== 업데이트 소식: 새 버전을 처음 열면 한 번 보여 줌 =====
-const PATCH={id:'2026-12-07g',title:'업데이트 소식',items:[
- ['세이브 옮기기','설정(Esc) 맨 아래에 「세이브 옮기기」가 생겼어요. 진행 상황을 글자 코드로 만들어 복사하고, 다른 주소나 기기의 게임에 붙여 넣으면 그대로 이어서 할 수 있어요. 곧 게임을 새 주소로 옮길 예정이라, 그때 이 기능으로 진행을 가져가면 돼요.']]};
+const PATCH={id:'2026-12-07h',title:'업데이트 소식',items:[
+ ['격리 카드 판매','치짱 상점 「출입 카드」 칸에서 격리 실험 구역 출입 카드를 팔아요. 6막 「빈 사람들」을 끝내면 열려요. 12만₽, 3회 사용.'],
+ ['격리 실험 구역','이제 금고가 항상 하나 있어요. 상자에서 아주 드물게 노바텍 실험 기록철, 혈청, 생체 모니터, 실험 데이터, 결정 시료가 나와요.'],
+ ['세이브 불러오기','코드 앞뒤에 다른 글자나 줄바꿈이 섞여도 읽어요. 실패하면 이유(코드가 잘림 등)를 알려 줘요. 휴대폰에서는 「파일로 저장」 후 파일을 고르는 쪽이 가장 확실해요.']]};
 function showPatch(){if(S.seenPatch===PATCH.id)return;const fresh=!S.seenTut;S.seenPatch=PATCH.id;save();if(fresh)return;
  openModal(PATCH.title,c=>{c.innerHTML=`<div class="card" style="max-width:640px"><div class="dim" style="margin-bottom:8px">게임이 업데이트됐어요. 진행 상황은 그대로예요.</div>${PATCH.items.map(([t,d])=>`<div style="margin:9px 0"><b style="color:#e8d38a">${t}</b><div style="font-size:13px;line-height:1.55;margin-top:2px">${d}</div></div>`).join('')}<div style="text-align:right;margin-top:10px"><button class="primary" id="patchOk">확인</button></div></div>`;c.querySelector('#patchOk').onclick=closeModal;});}
 if(!S.seenTut){S.seenPatch=PATCH.id;save();openGuide('flow');}else setTimeout(showPatch,raidRestored?8500:600);
