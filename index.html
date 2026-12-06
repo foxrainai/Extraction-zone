@@ -3015,7 +3015,9 @@ const THEME_KEY=[['fuel',/주유소|정비고|트랙터|농기계|차고지|연�
  ['elec',/전자|메크라이트|통신실|감시실|보안실|기계 설비실/],['mil',/무기고|검문소|검문 초소|막사|총포사|본부/],['food',/마트|푸드코트|식당|정육점|농가|잡화점|오두막|산장|휴게실/],
  ['office',/사무소|사무동|원무과|기록|관리실|통제실|당직실|사장실|제어실|연구 책임실|학교/],['fab',/의류|스포츠/],
  ['tools',/공장|창고|헛간|기계실|보일러실|수리점|착암기|공구|생산 홀|배관실|자재|작업 캠프|하역|광차|정제실/],['home',/주택|기숙사|교회/]];
-function lootTheme(g,x,y){const f=g.floors.find(f=>f.name&&x>=f.x-4&&x<=f.x+f.w+4&&y>=f.y-4&&y<=f.y+f.h+4);if(!f)return null;for(const[k,re]of THEME_KEY)if(re.test(f.name))return k;return null;}
+// 테마는 어울리는 상자에만 (식량 상자에서 전선이 나오던 문제)
+const THEME_CT={fuel:['toolbox','wood'],blast:['military','wood','toolbox'],med:['med','medbag'],elec:['elec','toolbox','desk'],mil:['military','weapon','wood'],food:['ration','wood'],office:['desk','file'],fab:['jacket','wood'],tools:['toolbox','wood','elec'],home:['jacket','wood','desk','file']};
+function lootTheme(g,x,y,type){const f=g.floors.find(f=>f.name&&x>=f.x-4&&x<=f.x+f.w+4&&y>=f.y-4&&y<=f.y+f.h+4);if(!f)return null;for(const[k,re]of THEME_KEY)if(re.test(f.name))return(!type||!THEME_CT[k]||THEME_CT[k].includes(type))?k:null;return null;}
 function buildMap(){const g=G;const wall=(x,y,w,h,v)=>g.walls.push(v?{x,y,w,h,v:1}:{x,y,w,h});
  {g.bord=[];const bw=(x,y,w,h)=>(M.forest?g.bord:g.walls).push({x,y,w,h});bw(0,0,M.w,20);bw(0,M.h-20,M.w,20);bw(0,0,20,M.h);bw(M.w-20,0,20,M.h);}
  const B=(x,y,w,h,doors,name)=>{g.floors.push({x,y,w,h,name,doors});if(doors==='-')return;const gap=80;
@@ -3027,7 +3029,7 @@ function buildMap(){const g=G;const wall=(x,y,w,h,v)=>g.walls.push(v?{x,y,w,h,v:
  const cands=[];const cont=(type,x,y,extra=0,fixed=0)=>cands.push({type,x,y,extra,fixed});
  const mkCont=(type,x,y,extra=0,vip=false)=>{/* vip: 열쇠방 상자 — 한 개 더, 두 번 굴려 비싼 쪽 */if(G.easy&&type==='safe'&&!spawnsHere().some(sp=>sp.at[0]===x&&sp.at[1]===y))return;const cd=CONT_DEF[type];const c={type,x,y,w:cd.w,h:cd.h,name:cd.n,grid:grid(cd.gw,cd.gh,'loot')};
   for(const sp of spawnsHere())if(sp.at[0]===x&&sp.at[1]===y){const it=mk(sp.item);if(addTo(c.grid,it))it.hid=true;}
-  const th=type==='safe'?null:lootTheme(g,x,y);c.theme=th;const zl=type!=='safe'&&M.zoneLoot&&M.zoneLoot.find(z=>x>=z.x&&x<z.x+z.w&&y>=z.y&&y<z.y+z.h);let n=randi(cd.cnt[0],cd.cnt[1])+extra+(M.lootRich&&type!=='safe'?1:0);if(G.easy)n=Math.random()<0.5?Math.floor(n*0.75):Math.ceil(n*0.75);if(vip&&Math.random()<0.5)n+=1;for(let i=0;i<n;i++){const zHit=zl&&Math.random()<zl.p;const LT=zHit?zl.items:M.lootAdd&&type!=='safe'&&Math.random()<M.lootAddP?M.lootAdd:(th&&Math.random()<0.45?THEME_LOOT[th]:LOOT[type]);let id=weighted(LT);if(zHit){}else if(vip){const id2=weighted(LT);if(ITEMS[id2].price>ITEMS[id].price)id=id2;}else if(M.lootCap&&type!=='safe'&&ITEMS[id].price>M.lootCap&&Math.random()<0.65)id=weighted(LOOT[type]);if(G.easy&&type!=='safe'){for(let r=0;r<3&&ITEMS[id].price>12000;r++)id=weighted(LOOT[type]);}const it=genItem(id);if(addTo(c.grid,it))it.hid=true;}g.conts.push(c);};
+  const th=type==='safe'?null:lootTheme(g,x,y,type);c.theme=th;const zl=type!=='safe'&&M.zoneLoot&&M.zoneLoot.find(z=>x>=z.x&&x<z.x+z.w&&y>=z.y&&y<z.y+z.h);let n=randi(cd.cnt[0],cd.cnt[1])+extra+(M.lootRich&&type!=='safe'?1:0);if(G.easy)n=Math.random()<0.5?Math.floor(n*0.75):Math.ceil(n*0.75);if(vip&&Math.random()<0.5)n+=1;for(let i=0;i<n;i++){const zHit=zl&&Math.random()<zl.p;const LT=zHit?zl.items:M.lootAdd&&type!=='safe'&&Math.random()<M.lootAddP?M.lootAdd:(th&&Math.random()<0.45?THEME_LOOT[th]:LOOT[type]);let id=weighted(LT);if(zHit){}else if(vip){const id2=weighted(LT);if(ITEMS[id2].price>ITEMS[id].price)id=id2;}else if(M.lootCap&&type!=='safe'&&ITEMS[id].price>M.lootCap&&Math.random()<0.65)id=weighted(LOOT[type]);if(G.easy&&type!=='safe'){for(let r=0;r<3&&ITEMS[id].price>12000;r++)id=weighted(LOOT[type]);}const it=genItem(id);if(addTo(c.grid,it))it.hid=true;}g.conts.push(c);};
  M.build(wall,B,cover,cont,door);buildTerrain(g,cands);
  // 금고: 후보 중 70% 1곳 · 30% 2곳
  if(M.safeFix)for(const[x,y]of M.safeFix)mkCont('safe',x,y,M.lootRich?1:0,!!M.lootRich); /* 정해진 금고는 항상 */
@@ -4128,7 +4130,7 @@ function updHUD(){if(!G)return;updObj();const t=Math.max(0,G.t);const tm=$('#hTi
  {const nc=nadeCount(false),ns=nadeCount(true);if(nc||ns)h+=`<div style="font-size:12px;color:#c8b070;margin-top:2px">${nc?`수류탄 ×${nc} <span style="color:#8a9078">(G)</span>`:''}${nc&&ns?' · ':''}${ns?`<span style="color:#b8c0b0">연막 ×${ns}</span> <span style="color:#8a9078">(T)</span>`:''}</div>`;}h+=`<div class="stam"><i style="width:${P.stam/(P.stamMax||100)*100}%"></i></div>`;$('#hWeap').innerHTML=h;
  const pr=$('#hPrompt');const n=!invOpen&&nearest();
  const nd=!n&&!invOpen&&nearDoor();
- if(n){pr.style.display='block';pr.textContent=`F — ${n.name} ${n.r?'뒤지기':'수색'}`;}else if(nd){pr.style.display='block';pr.textContent=hasKey(nd.key)?`F — ${nd.name} 열기 (${ITEMS[nd.key].s})`:`${nd.name} — 잠김 (${ITEMS[nd.key].n} 필요)`;}else pr.style.display='none';
+ if(n){pr.style.display='block';pr.textContent=`F — ${n.name} ${n.r?'뒤지기':'수색'}`;}else if(nd){pr.style.display='block';pr.textContent=nd.lab||!ITEMS[nd.key]?`${nd.name} — 잠김`:hasKey(nd.key)?`F — ${nd.name} 열기 (${ITEMS[nd.key].s})`:`${nd.name} — 잠김 (${ITEMS[nd.key].n} 필요)`;} /* 메아리 정원 대기실 철문은 열쇠가 없어서, 가까이 가면 HUD가 멈추던 문제 */else pr.style.display='none';
  const pg=$('#hProg');let lab=null,f=0;
  if(P.extT>0){lab=`탈출 중… ${(EXT_TIME-P.extT).toFixed(1)}초`;f=P.extT/EXT_TIME;}
  else if(P.reload>0){lab='장전 중';f=1-P.reload/P.reloadMax;}
@@ -4289,7 +4291,7 @@ function drawDoor(d){const hor=d.w>=d.h;if(d.lab&&!d.open){ctx.fillStyle='rgba(0
  if(hor){ctx.moveTo(d.x+d.w/2,d.y+2);ctx.lineTo(d.x+d.w/2,d.y+d.h-2);}else{ctx.moveTo(d.x+2,d.y+d.h/2);ctx.lineTo(d.x+d.w-2,d.y+d.h/2);}ctx.stroke();
  const cx=d.x+d.w/2,cy=d.y+d.h/2;ctx.fillStyle='#d8b84a';ctx.fillRect(cx-3,cy-1.5,6,5);ctx.strokeStyle='#d8b84a';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(cx,cy-1.5,2.2,Math.PI,0);ctx.stroke();}
 function nearDoor(){let best=null,bd=32;for(const d of G.doors||[]){if(d.open)continue;const k=interDist(d);if(k<bd){bd=k;best=d;}}return best;}
-function tryDoor(d){if(d.lab){msg(d.hint);ui('click');return;}if(!hasKey(d.key)){msg(`잠겨 있습니다 — ${ITEMS[d.key].n} 필요`);ui('click');return;}if(P.med||P.reload>0){msg('다른 행동 중입니다');return;}P.unlock={d,t:0,max:2};ui('rummage');}
+function tryDoor(d){if(d.lab){msg(d.hint);ui('click');return;}if(!ITEMS[d.key]){msg('잠겨 있습니다');ui('click');return;}if(!hasKey(d.key)){msg(`잠겨 있습니다 — ${ITEMS[d.key].n} 필요`);ui('click');return;}if(P.med||P.reload>0){msg('다른 행동 중입니다');return;}P.unlock={d,t:0,max:2};ui('rummage');}
 function openDoor(d){d.open=true;achGive('door');if(d.key==='k_kiba')achGive('kisa');G.walls=G.walls.filter(w=>w!==d);G.obs=G.obs.filter(w=>w!==d);buildNav();
  const it=allMine().find(i=>i.id===d.key);const kd=ITEMS[d.key];
  if(it&&kd.uses){it.uses=(it.uses??kd.uses)-1;if(it.uses<=0){const rm=g=>{const j=g.items.indexOf(it);if(j>=0){g.items.splice(j,1);return true;}return g.items.some(o=>o.grid&&rm(o.grid));};myConts().some(rm);msg(`${kd.n}가 닳아 없어졌습니다`);}else msg(`${d.name} 열림 — 열쇠 남은 횟수 ${it.uses}`);}
@@ -4767,7 +4769,9 @@ if(raidRestored)setTimeout(()=>toast('레이드 도중 페이지가 새로고침
 syncSortMode();
 renderHideout();
 // ===== 업데이트 소식: 새 버전을 처음 열면 한 번 보여 줌 =====
-const PATCH={id:'2026-12-07i',title:'업데이트 소식',items:[
+const PATCH={id:'2026-12-07i2',title:'업데이트 소식',items:[
+ ['메아리 정원 멈춤 수정','메아리 정원 오른편 등에서 다른 대기실 철문 가까이 가면 화면이 멈추던 문제를 고쳤어요.'],
+ ['상자 내용물','장소에 맞는 물건은 그 장소에 어울리는 상자에서만 나와요. 식량 상자에서 전선이 나오던 문제를 고쳤어요.'],
  ['Ctrl+클릭 옮기기','생활용품 상자 같은 보관함을 열어 두면, Ctrl+클릭한 물건이 인벤토리보다 그 보관함으로 먼저 들어가요. 보관함에 못 넣는 종류는 예전처럼 옮겨져요.'],
  ['격리 카드 판매','치짱 상점 「출입 카드」 칸에서 격리 실험 구역 출입 카드를 팔아요. 6막 「빈 사람들」을 끝내면 열려요. 12만₽, 3회 사용.'],
  ['격리 실험 구역','이제 금고가 항상 하나 있어요. 상자에서 아주 드물게 노바텍 실험 기록철, 혈청, 생체 모니터, 실험 데이터, 결정 시료가 나와요.'],
