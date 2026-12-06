@@ -4022,7 +4022,8 @@ function update(dt){G.elapsed+=dt;G.t-=dt;if(G.t<=0){endRaid('mia');return;}if((
  P.a=Math.atan2(mouse.cy/Z+cam.y-P.y,mouse.cx/Z+cam.x-P.x);
  let mx=(keys.KeyD?1:0)-(keys.KeyA?1:0),my=(keys.KeyS?1:0)-(keys.KeyW?1:0);if(invOpen)mx=my=0;
  P.moving=!!(mx||my);if(P.moving){P.stepT=(P.stepT||0)-dt;if(P.stepT<=0){P.stepT=P.sprint?0.28:P.ads?0.5:0.38;stepSound(P.x,P.y,P.sprint,true);}}
- ambTick(dt);if(P.body.hp.thorax<30||P.body.hp.head<12){G.hbT=(G.hbT||0)-dt;if(G.hbT<=0){G.hbT=0.9;ui('heart');}}if(P.stunT>0)P.stunT-=dt;P.sprint=P.moving&&!(P.stunT>0)&&(keys.ShiftLeft||keys.ShiftRight)&&P.stam>1&&!legHurt(b)&&!P.med&&!P.ads;
+ ambTick(dt);if(P.body.hp.thorax<30||P.body.hp.head<12){G.hbT=(G.hbT||0)-dt;if(G.hbT<=0){G.hbT=0.9;ui('heart');}}if(P.stunT>0)P.stunT-=dt;if(P.stam<=1)P.exh=1;else if(P.exh&&P.stam>=20)P.exh=0; /* 지침: 스태미나가 바닥나면 20이 찰 때까지 못 뜀 (Shift를 누르고 있으면 뛰기/멈추기가 매 프레임 반복되며 조준점이 커졌다 줄었다 하던 문제) */
+ P.sprint=P.moving&&!(P.stunT>0)&&(keys.ShiftLeft||keys.ShiftRight)&&!P.exh&&P.stam>1&&!legHurt(b)&&!P.med&&!P.ads;
  G.kgT=(G.kgT||0)-dt;if(G.kgT<=0){G.kgT=0.5;P.kg=carryKg();P.lfx=loadFx(Math.max(0,P.kg*(1-0.005*skLv('str'))-(skEl('str')?5:0)));}const lf=P.lfx;
  P.stam=clamp(P.stam+(P.sprint?(P.stimT>0?0:-22*lf.drain*(1-0.0075*skLv('endur')-(skEl('endur')?0.25:0))):14*lf.regen*(1+0.0075*skLv('endur'))*(G.scav?1:1+0.1*(S.fac.gym||0)))*dt,0,P.stamMax||100);if(P.sprint)skAdd('endur',0.5*dt);else if(P.moving)skAdd('stealth',0.15*dt);if(P.moving&&P.kg>15)skAdd('str',0.2*dt*Math.min(2,P.kg/20));
  if(P.moving){const l=Math.hypot(mx,my);const spd=150*lf.spd*wMsp(S.equip[P.wslot])*(P.stunT>0?0.45:1)*(P.sprint?1.55:1)*(P.ads?0.55*((wmod(S.equip[P.wslot],'scope')||{}).adsMove||1):1)*(legHurt(b)?0.55:1)*(P.med&&!skEl('med')?0.5:1)*(fordAt(P.x,P.y)?0.6:1)*slowAt(P.x,P.y);moveCirc(P,mx/l*spd*dt,my/l*spd*dt,13);}
@@ -4127,7 +4128,7 @@ function updHUD(){if(!G)return;updObj();const t=Math.max(0,G.t);const tm=$('#hTi
  gp(E.helmet,'헬멧');gp(E.armor,'방탄복');if(E.rig&&ITEMS[E.rig.id].armored)gp(E.rig,'방탄 리그');gp(E.headset,'');
  if(gl.length)h+=`<div class="dim" style="font-size:11px;line-height:1.5">${gl.join(' · ')}</div>`;
  if(P.lfx&&P.kg>W_FREE)h+=`<div style="font-size:11px;color:${P.lfx.col}">${P.lfx.label} · ${P.kg.toFixed(1)}kg</div>`;
- {const nc=nadeCount(false),ns=nadeCount(true);if(nc||ns)h+=`<div style="font-size:12px;color:#c8b070;margin-top:2px">${nc?`수류탄 ×${nc} <span style="color:#8a9078">(G)</span>`:''}${nc&&ns?' · ':''}${ns?`<span style="color:#b8c0b0">연막 ×${ns}</span> <span style="color:#8a9078">(T)</span>`:''}</div>`;}h+=`<div class="stam"><i style="width:${P.stam/(P.stamMax||100)*100}%"></i></div>`;$('#hWeap').innerHTML=h;
+ {const nc=nadeCount(false),ns=nadeCount(true);if(nc||ns)h+=`<div style="font-size:12px;color:#c8b070;margin-top:2px">${nc?`수류탄 ×${nc} <span style="color:#8a9078">(G)</span>`:''}${nc&&ns?' · ':''}${ns?`<span style="color:#b8c0b0">연막 ×${ns}</span> <span style="color:#8a9078">(T)</span>`:''}</div>`;}h+=`<div class="stam"><i style="width:${P.stam/(P.stamMax||100)*100}%${P.exh?';background:#a8503c':''}"></i></div>`;$('#hWeap').innerHTML=h;
  const pr=$('#hPrompt');const n=!invOpen&&nearest();
  const nd=!n&&!invOpen&&nearDoor();
  if(n){pr.style.display='block';pr.textContent=`F — ${n.name} ${n.r?'뒤지기':'수색'}`;}else if(nd){pr.style.display='block';pr.textContent=nd.lab||!ITEMS[nd.key]?`${nd.name} — 잠김`:hasKey(nd.key)?`F — ${nd.name} 열기 (${ITEMS[nd.key].s})`:`${nd.name} — 잠김 (${ITEMS[nd.key].n} 필요)`;} /* 메아리 정원 대기실 철문은 열쇠가 없어서, 가까이 가면 HUD가 멈추던 문제 */else pr.style.display='none';
@@ -4769,7 +4770,8 @@ if(raidRestored)setTimeout(()=>toast('레이드 도중 페이지가 새로고침
 syncSortMode();
 renderHideout();
 // ===== 업데이트 소식: 새 버전을 처음 열면 한 번 보여 줌 =====
-const PATCH={id:'2026-12-07i2',title:'업데이트 소식',items:[
+const PATCH={id:'2026-12-07i3',title:'업데이트 소식',items:[
+ ['스태미나','스태미나가 바닥나면 20이 다시 찰 때까지 뛸 수 없어요(막대가 붉게 바뀌어요). Shift를 누르고 있을 때 조준점이 커졌다 줄었다 반복되던 문제를 고쳤어요.'],
  ['메아리 정원 멈춤 수정','메아리 정원 오른편 등에서 다른 대기실 철문 가까이 가면 화면이 멈추던 문제를 고쳤어요.'],
  ['상자 내용물','장소에 맞는 물건은 그 장소에 어울리는 상자에서만 나와요. 식량 상자에서 전선이 나오던 문제를 고쳤어요.'],
  ['Ctrl+클릭 옮기기','생활용품 상자 같은 보관함을 열어 두면, Ctrl+클릭한 물건이 인벤토리보다 그 보관함으로 먼저 들어가요. 보관함에 못 넣는 종류는 예전처럼 옮겨져요.'],
