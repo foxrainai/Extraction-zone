@@ -2046,6 +2046,9 @@ function quickMove(it,src){const d=ITEMS[it.id];const raid=mode==='raid';const e
  // 나 → 상자: 기본은 열린 상자. 상자 속 가방을 열고 클릭해 뒀거나, (상자가 없을 때) 내가 연 가방이면 그곳 우선
  else if(raid){targets=G.loot?[G.loot.grid]:[];if(lg&&(isOuter(lg)||(!G.loot&&openBags.some(b=>b.grid===lg))))targets.unshift(lg);if(!targets.length){note('옮길 곳이 없습니다 — 상자나 시체, 또는 가방을 열고 그 칸을 한 번 클릭하세요');return;}}
  else{targets=[S.stash];if(lg)targets.unshift(lg);}
+ // 따로 열어 둔 보관함(생활용품 상자 등)이 있으면 가장 최근에 연 것부터 우선 (사용자 요청)
+ const cases=openBags.filter(b=>b!==it&&ITEMS[b.id].t==='case'&&b.grid&&b.grid!==src.cont&&!(it.grid&&it.grid.items.includes(b))).reverse().map(b=>b.grid);
+ targets=[...cases,...targets.filter(c=>!cases.includes(c))];
  for(const c of targets){if(c===it.grid||!allowedIn(c,it))continue;removeSrc({it,src});if(addTo(c,it)){changed();return;}restoreSrc({it,src});}
  note('공간이 부족합니다');changed();}
 // ----- 가방/조끼 따로 열기 -----
@@ -4764,7 +4767,8 @@ if(raidRestored)setTimeout(()=>toast('레이드 도중 페이지가 새로고침
 syncSortMode();
 renderHideout();
 // ===== 업데이트 소식: 새 버전을 처음 열면 한 번 보여 줌 =====
-const PATCH={id:'2026-12-07h',title:'업데이트 소식',items:[
+const PATCH={id:'2026-12-07i',title:'업데이트 소식',items:[
+ ['Ctrl+클릭 옮기기','생활용품 상자 같은 보관함을 열어 두면, Ctrl+클릭한 물건이 인벤토리보다 그 보관함으로 먼저 들어가요. 보관함에 못 넣는 종류는 예전처럼 옮겨져요.'],
  ['격리 카드 판매','치짱 상점 「출입 카드」 칸에서 격리 실험 구역 출입 카드를 팔아요. 6막 「빈 사람들」을 끝내면 열려요. 12만₽, 3회 사용.'],
  ['격리 실험 구역','이제 금고가 항상 하나 있어요. 상자에서 아주 드물게 노바텍 실험 기록철, 혈청, 생체 모니터, 실험 데이터, 결정 시료가 나와요.'],
  ['세이브 불러오기','코드 앞뒤에 다른 글자나 줄바꿈이 섞여도 읽어요. 실패하면 이유(코드가 잘림 등)를 알려 줘요. 휴대폰에서는 「파일로 저장」 후 파일을 고르는 쪽이 가장 확실해요.']]};
