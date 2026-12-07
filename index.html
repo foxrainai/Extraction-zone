@@ -1906,8 +1906,8 @@ function value(it){const d=ITEMS[it.id];let v=d.price;
  if(it.mods)for(const k in it.mods)if(it.mods[k])v+=value(it.mods[k]);
  if(it.mag)v+=ITEMS[it.mag.a].price*it.mag.n;return v;}
 const isLocked=it=>!!(it.lock||(S.lockTypes&&S.lockTypes.includes(it.id)));
-// 판매: 가장 비싸게 사 주는 상인에게 자동으로 팔림. 기본 전리품 45% · 그 외 36%, 전문 상인 가산
-function sellInfo(it){const d=ITEMS[it.id],cat=LOOT_CAT[it.id];const base=value(it)*(d.t==='loot'?0.45:0.36);
+// 판매: 가장 비싸게 사 주는 상인에게 자동으로 팔림. 기본 전리품 45% · 탄 22% · 그 외 36%, 전문 상인 가산
+function sellInfo(it){const d=ITEMS[it.id],cat=LOOT_CAT[it.id];const base=value(it)*(d.t==='loot'?0.45:d.t==='ammo'?0.22:0.36); /* 탄은 싸게 팔림: 주운 관통탄으로 돈 버는 것 막기 */
  let m=1,tr='prap';const up=(t,k)=>{if(k>m){m=k;tr=t;}};
  if(d.t==='med'||cat==='의료 재료')up('doc',1.2);if(d.t==='weapon'||d.t==='mod')up('gun',1.15);if(d.t==='loot'&&cat!=='의료 재료')up('junk',1.1);if(cat==='식량')up('hunt',1.25);if(['helmet','rig','backpack','headset'].includes(d.t))up('tail',1.15);if(cat==='정보'||d.t==='key'||it.id==='milmap')up('info',1.15);
  return{p:Math.floor(base*m*(1+0.0025*skLv('barter')+(skEl('barter')?0.05:0))),tr};}
@@ -2994,7 +2994,7 @@ const MAPS={
     ['wood',3450,1100],['wood',4500,2500],['military',3300,3800],['wood',1600,3900],['wood',200,4200],['military',5850,1300]])cont(...c);}},
  hospital:{needQ:'n2',tier:3,n:'성 라파엘 병원',tag:'정전된 대형 병원',mapSub:true,carve:1,noScav:1,static:1,desc:'노바텍이 공백증 환자들을 옮겨 간 대형 병원. 정전된 실내는 거의 보이지 않아요. 지상층과 지하층은 계단실(F)로 오가요. 스캐브는 없고, 공백자와 PMC가 있어요. 지하 격리 실험 구역은 출입 카드가 있어야 열려요. 스캐브로는 들어갈 수 없어요.',w:7200,h:7800,time:2100,ground:'yard',view:600,dark:0.95,botSight:500,
   extDist:1800,pmcDist:1500,scavSafe:700,safe:900,
-  roads:[],roadLines:[],scav:[],scavN:[0,0],pmcSq:[2,3],
+  roads:[],roadLines:[],scav:[],scavN:[0,0],ecoOld:1,pmcSq:[2,3],
   spawns:[{x:900,y:4150},{x:2000,y:4180},{x:3000,y:4200},{x:4400,y:4200},{x:5400,y:4150},{x:6750,y:3600}],
   extracts:[{n:'정문',x:3700,y:4240},{n:'구급차 진입로',x:560,y:4230},{n:'직원 주차장 출구',x:6850,y:4230},{n:'옥상 헬기장',x:6760,y:820},{n:'지하 하역장 셔터',x:3300,y:7660,b:1}],
   stairs:[{n:'계단 A',a:[740,2240],b:[740,5840]},{n:'계단 B',a:[6760,2240],b:[6760,5840]}],
@@ -3358,6 +3358,8 @@ const THEME_KEY=[['fuel',/주유소|정비고|트랙터|농기계|차고지|연�
 // 테마는 어울리는 상자에만 (식량 상자에서 전선이 나오던 문제)
 const THEME_CT={fuel:['toolbox','wood'],blast:['military','wood','toolbox'],med:['med','medbag'],elec:['elec','toolbox','desk'],mil:['military','weapon','wood'],food:['ration','wood'],office:['desk','file'],fab:['jacket','wood'],tools:['toolbox','wood','elec'],home:['jacket','wood','desk','file']};
 function lootTheme(g,x,y,type){const f=g.floors.find(f=>f.name&&x>=f.x-4&&x<=f.x+f.w+4&&y>=f.y-4&&y<=f.y+f.h+4);if(!f)return null;for(const[k,re]of THEME_KEY)if(re.test(f.name))return(!type||!THEME_CT[k]||THEME_CT[k].includes(type))?k:null;return null;}
+const LOOT_CUT={1:0,2:0.35,3:0.45,4:0.5,5:0.55};const ecoT=()=>M.ecoOld?1:(M.tier||1);const lootCut=()=>M.lootCut??LOOT_CUT[ecoT()]??0; /* ecoOld: 보급·탄 줄이기 전 그대로(병원) */
+/* 공장부터 보급품(약·탄)이 덜 나옴: 상점에서 사 쓰게 */const isSupply=id=>{const d=ITEMS[id];return d&&(d.t==='med'||d.t==='ammo'||id==='ammobox');};const supplySkip=id=>isSupply(id)&&Math.random()<lootCut();
 function buildMap(){const g=G;const wall=(x,y,w,h,v)=>g.walls.push(v?{x,y,w,h,v:1}:{x,y,w,h});
  {g.bord=[];const bw=(x,y,w,h)=>(M.forest?g.bord:g.walls).push({x,y,w,h});bw(0,0,M.w,20);bw(0,M.h-20,M.w,20);bw(0,0,20,M.h);bw(M.w-20,0,20,M.h);}
  const B=(x,y,w,h,doors,name)=>{g.floors.push({x,y,w,h,name,doors});if(doors==='-')return;const gap=80;
@@ -3369,7 +3371,7 @@ function buildMap(){const g=G;const wall=(x,y,w,h,v)=>g.walls.push(v?{x,y,w,h,v:
  const cands=[];const cont=(type,x,y,extra=0,fixed=0)=>cands.push({type,x,y,extra,fixed});
  const mkCont=(type,x,y,extra=0,vip=false)=>{/* vip: 열쇠방 상자 — 한 개 더, 두 번 굴려 비싼 쪽 */if(G.easy&&type==='safe'&&!spawnsHere().some(sp=>sp.at[0]===x&&sp.at[1]===y))return;const cd=CONT_DEF[type];const c={type,x,y,w:cd.w,h:cd.h,name:cd.n,grid:grid(cd.gw,cd.gh,'loot')};
   for(const sp of spawnsHere())if(sp.at[0]===x&&sp.at[1]===y){const it=mk(sp.item);if(addTo(c.grid,it))it.hid=true;}
-  const th=type==='safe'?null:lootTheme(g,x,y,type);c.theme=th;const zl=type!=='safe'&&M.zoneLoot&&M.zoneLoot.find(z=>x>=z.x&&x<z.x+z.w&&y>=z.y&&y<z.y+z.h);let n=randi(cd.cnt[0],cd.cnt[1])+extra+(M.lootRich&&type!=='safe'?1:0);if(G.easy)n=Math.random()<0.5?Math.floor(n*0.75):Math.ceil(n*0.75);if(vip&&Math.random()<0.5)n+=1;for(let i=0;i<n;i++){const zHit=zl&&Math.random()<zl.p;const LT=zHit?zl.items:M.lootAdd&&type!=='safe'&&Math.random()<M.lootAddP?M.lootAdd:(th&&Math.random()<0.45?THEME_LOOT[th]:LOOT[type]);let id=weighted(LT);if(zHit){}else if(vip){const id2=weighted(LT);if(ITEMS[id2].price>ITEMS[id].price)id=id2;}else if(M.lootCap&&type!=='safe'&&ITEMS[id].price>M.lootCap&&Math.random()<0.65)id=weighted(LOOT[type]);if(G.easy&&type!=='safe'){for(let r=0;r<3&&ITEMS[id].price>12000;r++)id=weighted(LOOT[type]);}const it=genItem(id);if(addTo(c.grid,it))it.hid=true;}g.conts.push(c);};
+  const th=type==='safe'?null:lootTheme(g,x,y,type);c.theme=th;const zl=type!=='safe'&&M.zoneLoot&&M.zoneLoot.find(z=>x>=z.x&&x<z.x+z.w&&y>=z.y&&y<z.y+z.h);let n=randi(cd.cnt[0],cd.cnt[1])+extra+(M.lootRich&&type!=='safe'?1:0);if(G.easy)n=Math.random()<0.5?Math.floor(n*0.75):Math.ceil(n*0.75);if(vip&&Math.random()<0.5)n+=1;for(let i=0;i<n;i++){const zHit=zl&&Math.random()<zl.p;const LT=zHit?zl.items:M.lootAdd&&type!=='safe'&&Math.random()<M.lootAddP?M.lootAdd:(th&&Math.random()<0.45?THEME_LOOT[th]:LOOT[type]);let id=weighted(LT);if(zHit){}else if(vip){const id2=weighted(LT);if(ITEMS[id2].price>ITEMS[id].price)id=id2;}else if(M.lootCap&&type!=='safe'&&ITEMS[id].price>M.lootCap&&Math.random()<0.65)id=weighted(LOOT[type]);if(G.easy&&type!=='safe'){for(let r=0;r<3&&ITEMS[id].price>12000;r++)id=weighted(LOOT[type]);}if(!zHit&&type!=='safe'&&supplySkip(id))continue;if(!zHit&&ITEMS[id].price>=10000&&Math.random()<lootCut())for(let r=0;r<2&&ITEMS[id].price>=10000;r++)id=weighted(LOOT[type]); /* 공장부터 비싼 물건 덜 나옴 */const it=genItem(id);if(it.n&&ITEMS[id].t==='ammo'&&ecoT()>=2)it.n=Math.max(4,Math.round(it.n*0.5)); /* 공장부터 상자 탄 묶음도 작게 */if(addTo(c.grid,it))it.hid=true;}g.conts.push(c);};
  M.build(wall,B,cover,cont,door);buildTerrain(g,cands);
  // 금고: 후보 중 70% 1곳 · 30% 2곳
  if(M.safeFix)for(const[x,y]of M.safeFix)mkCont('safe',x,y,M.lootRich?1:0,!!M.lootRich); /* 정해진 금고는 항상 */
@@ -3560,14 +3562,17 @@ function mkBot(f,x,y,team,leader){if(HOLLOW[f])team='hollow';const F0=FACTIONS[f
  const ez=G&&G.easy&&(f==='pmc'||f==='scav');const F=ez?(f==='pmc'?{...F0,weap:[['pp19',30],['mp5',25],['mp133',30],['aks74u',15]],ammo:'basic',armor:[['',35],['paca',65]]}:{...F0,weap:[['pm',50],['izh',20],['mp133',20],['pp19',10]],armor:[['',92],['paca',8]]}):!rook?F0:f==='pmc'?{...F0,weap:[['mp5',35],['aks74u',20],['sks',20],['mp133',15],['ak74',10]],ammo:'basic',armor:[['paca',60],['b23',40]]}:{...F0,weap:[['pm',36],['izh',14],['mp133',20],['mp5',14],['pp19',8],['sks',5],['ak74',3]],armor:[['',85],['paca',15]]};const TR=(M&&M.tier)||1,tiered=!ez&&!rook&&TR>=3&&TIER_F[f];
  const wid=weighted(tiered&&TR>=4?TIER_WEAP[TR]:F.weap);const wd=ITEMS[wid];
  const ap=tiered&&TR>=4&&CAL_AP[wd.cal]&&Math.random()<(TR>=5?0.45:0.25);
- const ammo=ap?CAL_AP[wd.cal]:(tiered||F.ammo==='good'||(F.ammo==='mixed'&&Math.random()<0.35))?(CAL_GOOD[wd.cal]||CAL_BASIC[wd.cal]):CAL_BASIC[wd.cal];
+ const AMMO_LITE={pmc:1,raider:1,rogue:1,kwork:1}; /* 일반 무장 적: 앞쪽 맵에선 좋은 탄을 덜 씀 */
+ const goodP=tiered||F.ammo==='good'?1:F.ammo==='mixed'?0.35:0; /* 쏘는 탄은 그대로: 좋은 방탄복 입어도 위협적이게 */
+ const ammo=ap?CAL_AP[wd.cal]:Math.random()<goodP?(CAL_GOOD[wd.cal]||CAL_BASIC[wd.cal]):CAL_BASIC[wd.cal];
+ const spare=!M.ecoOld&&AMMO_LITE[f]&&ammo!==CAL_BASIC[wd.cal]&&TR<=3?CAL_BASIC[wd.cal]:ammo; /* 시체에서 나오는 여분 탄은 기본탄: 관통탄은 탄창에 남은 몇 발뿐 */
  const ai=weighted(tiered&&TR>=4?TIER_ARM[TR]:F.armor);const armor=ai?mk(ai,{dur:Math.round(ITEMS[ai].dur*(tiered?rand(0.3,0.6):f==='scav'?rand(0.35,0.85):f==='pmc'?rand(0.4,0.8):rand(0.75,1)))}):null; /* 뒤쪽 맵 적 방어구는 많이 닳아 있음: 주워도 고쳐 써야 함 */
  const BG=BOT_GEAR[f];const hi=ez&&Math.random()<0.6?'':weighted(tiered&&TR>=4?TIER_HELM[TR]:BG.helm);const helmet=hi?mk(hi,{dur:Math.round(ITEMS[hi].dur*(tiered?rand(0.3,0.6):rand(0.4,0.85)))}):null;
- const ri=weighted(BG.rig);const rig=ri?mk(ri):null;if(rig){addTo(rig.grid,mk(ammo,{n:ap?randi(2,6):randi(10,30)}));if(f!=='scav'&&Math.random()<0.5)addTo(rig.grid,mk(pick(['ai2','bandage','splint'])));}
+ const ri=weighted(BG.rig);const rig=ri?mk(ri):null;if(rig){addTo(rig.grid,mk(spare,{n:spare!==ammo?(ecoT()>=2?randi(2,8):randi(10,30)):ap?randi(1,4):ecoT()>=2?randi(2,8):randi(10,30)}));if(f!=='scav'&&Math.random()<0.5*(1-lootCut()))addTo(rig.grid,mk(pick(['ai2','bandage','splint'])));}
  const bi=weighted(F.bp);const bp=bi?mk(bi):null;
- if(bp){const n=ez?randi(0,1):randi(f==='scav'?0:1,f==='scav'?2:3);for(let i=0;i<n;i++)addTo(bp.grid,genItem(weighted(LOOT[F.loot])));}
+ if(bp){const n=ez?randi(0,1):randi(f==='scav'?0:1,f==='scav'?2:3);for(let i=0;i<n;i++){const id=weighted(LOOT[F.loot]);if(!supplySkip(id))addTo(bp.grid,genItem(id));}}
  const fac=f==='pmc'&&team.startsWith('pmc_')?team.slice(4):null;
- return{accMul:tiered&&TIER_ACC[TR]||1,col:fac?PMC_COL[fac]:F.col,f,name:fac?'PMC '+fac:F.n,team,leader:leader||null,x,y,hx:x,hy:y,a:rand(0,Math.PI*2),body:newBody(F.hp*((tiered||(HOLLOW[f]&&!G.easy))&&TIER_HP[TR]||1)),/* 뒤쪽 맵 적은 체력이 높음 */rad:F.rad||13,
+ return{spareAmmo:spare,accMul:tiered&&TIER_ACC[TR]||1,col:fac?PMC_COL[fac]:F.col,f,name:fac?'PMC '+fac:F.n,team,leader:leader||null,x,y,hx:x,hy:y,a:rand(0,Math.PI*2),body:newBody(F.hp*((tiered||(HOLLOW[f]&&!G.easy))&&TIER_HP[TR]||1)),/* 뒤쪽 맵 적은 체력이 높음 */rad:F.rad||13,
   wid,ammo,mag:wd.mag,cd:0,reload:0,burst:randi(3,5),state:'patrol',wp:null,waitT:(f==='pmc'&&!leader&&(!G||!G.elapsed))?rand(30,100):rand(0,2),seeT:0,react:rand(F.react[0],F.react[1])*(tiered&&TIER_REACT[TR]||1)+(leader&&(f==='pmc'||f==='raider'||f==='nguard')?rand(0.3,0.8):0),last:null,searchT:0,
   stayT:f==='pmc'?(G?G.t*rand(G.scav?0.45:0.4,G.scav?0.75:0.75):600):Infinity,leaving:false,strafe:1,strafeT:0,stuckT:0,lostT:0,armor,helmet,rig,bp,meds:F.meds,nades:(G&&G.easy)?0:f==='pmc'?(rook?(Math.random()<0.4?1:0):randi(0,2)):f==='raider'||f==='nguard'||f==='kwork'?randi(1,2):f==='boss'||f==='mamu'?3:f==='guard'||f==='rogue'?(Math.random()<0.6?1:0):f==='scav'?(Math.random()<0.12?1:0):0,smokes:f==='pmc'?(rook?(Math.random()<0.3?1:0):(Math.random()<0.7?1:0)):f==='raider'?(Math.random()<0.4?1:0):f==='nguard'?(Math.random()<0.6?1:0):undefined,healT:1,scanT:Math.random()*0.2,vis:null,stepT:rand(0,0.5),goal:null,fails:0,moving:false,running:false,lastAtk:null,noGun:f==='hboss'||(f==='hollow'&&Math.random()<0.85)};}
 
@@ -3605,7 +3610,7 @@ function startRaid(scav){openBags=[];lastGrid=null;applyHelp();
  const off=randi(0,1),fc={DANG:0,KOMA:0};
  for(let i=0;i<sq;i++){const s=ps[i];const fac=PMC_FACS[(i+off)%2];const tm='pmc_'+fac;const L=add(mkBot('pmc',s.x,s.y,tm));pc++;fc[fac]++;const size=G.easy?1:randi(1,2);
   for(let j=1;j<size;j++){add(mkBot('pmc',s.x+(s.x<M.w/2?35:-35),s.y+(s.y<M.h/2?35:-35),tm,L));pc++;fc[fac]++;}}
- G.spawned.push(`PMC ${pc} (DANG ${fc.DANG} · KOMA ${fc.KOMA})`);
+ G.spawned.push(`PMC ${pc} (DANG ${fc.DANG} · KOMA ${fc.KOMA})`);G.pmcLate=G.easy||M.key==='lab'?0:(M.pmcLate??((M.tier||1)>=2?randi(2,3):randi(1,2)));G.pmcT=rand(180,330); /* 늦게 들어오는 PMC 분대 */
  // 보스 & 맵별 특수 그룹
  const bs=M.boss;if(bs&&!NOV&&!G.easy&&G.bossRoll&&far(bs.x,bs.y,M.safe||700)){const B=add(mkBot(bs.f||'boss',bs.x,bs.y,'ai'));bs.guards.forEach(([x,y],gi)=>{const gd=add(mkBot(bs.gf||'guard',x,y,'ai',B));gd.side=gi%2?1:-1;});G.spawned.push(bs.guards.length?`보스 + 경호원 ${bs.guards.length}`:'보스');}
  for(const gp of M.groups||[]){const[p0,...rest]=gp.pts;if(!NOV&&!G.easy&&Math.random()<(gp.f==='raider'&&S.quests.m11&&S.quests.m11.st==='active'?1:gp.chance)&&far(p0[0],p0[1],M.safe||700)){const L=add(mkBot(gp.f,p0[0],p0[1],'ai'));for(const[x,y]of rest)add(mkBot(gp.f,x,y,'ai',L));G.spawned.push(`${FACTIONS[gp.f].n} ${gp.pts.length}`);}}
@@ -3824,7 +3829,8 @@ function armorCheck(ar,pen,dmg){const d=ITEMS[ar.id];const eff=armorEff(ar);
 function hitWeights(cen,hk=1){const c=clamp(cen??0.5,0,1);return[['head',6*hk*(0.3+1.5*c)],['thorax',30*(0.7+0.6*c)],['stomach',16*(0.9+0.3*c)],['larm',8.5*(1.5-1.2*c)],['rarm',8.5*(1.5-1.2*c)],['lleg',9.5*(1.2-0.5*c)],['rleg',9.5*(1.2-0.5*c)]];}
 // 적이 플레이어를 오래 조준할수록(zeroT) 머리 맞을 확률이 오름: 2초까지 ×0.3(약 2%) → 12초 ×2(약 14%). 엄폐·시야 이탈 시 2배 속도로 내려감
 const zeroK=e=>0.3+1.7*clamp(((e&&e.zeroT||0)-2)/10,0,1);
-function applyHit(t,b,cen){const part=weighted(hitWeights(cen,t===P&&b.src&&b.src!==P?zeroK(b.src):1));let dmg=b.dmg,pen=true;if(b.x0!=null&&ITEMS[b.ammo]&&ITEMS[b.ammo].pellets){const fd=Math.hypot(t.x-b.x0,t.y-b.y0);if(fd>220)dmg*=Math.max(0.45,1-(fd-220)/400);} /* 산탄은 멀수록 약해짐 */let bpen=b.pen;if(b.x0!=null&&ITEMS[b.ammo]&&PCAL[ITEMS[b.ammo].cal]){const fd=Math.hypot(t.x-b.x0,t.y-b.y0);if(fd>250){const k=Math.max(0.5,1-(fd-250)/600);dmg*=k;bpen*=Math.max(0.65,k);}} /* 권총탄은 25m 밖부터 피해·관통이 줄어듦 */let blocked='';
+const AIVAI=0.45; /* AI끼리 싸울 때 피해: PMC가 스캐브·로그한테 금방 죽지 않고 오래 살아 있게 */
+function applyHit(t,b,cen){const part=weighted(hitWeights(cen,t===P&&b.src&&b.src!==P?zeroK(b.src):1));let dmg=b.dmg,pen=true;if(t!==P&&b.src&&b.src!==P&&b.src.f&&t.f)dmg*=(t.f==='pmc'&&ZONE_F[b.src.f])||(b.src.f==='pmc'&&ZONE_F[t.f])?0.3:AIVAI;if(b.x0!=null&&ITEMS[b.ammo]&&ITEMS[b.ammo].pellets){const fd=Math.hypot(t.x-b.x0,t.y-b.y0);if(fd>220)dmg*=Math.max(0.45,1-(fd-220)/400);} /* 산탄은 멀수록 약해짐 */let bpen=b.pen;if(b.x0!=null&&ITEMS[b.ammo]&&PCAL[ITEMS[b.ammo].cal]){const fd=Math.hypot(t.x-b.x0,t.y-b.y0);if(fd>250){const k=Math.max(0.5,1-(fd-250)/600);dmg*=k;bpen*=Math.max(0.65,k);}} /* 권총탄은 25m 밖부터 피해·관통이 줄어듦 */let blocked='';
  const rig=t===P?S.equip.rig:t.rig;const ar=t===P?(S.equip.armor||(rig&&ITEMS[rig.id].armored?rig:null)):t.armor;const hm=t===P?S.equip.helmet:t.helmet;
  if(ar&&ar.dur>0&&(part==='thorax'||part==='stomach'||Math.random()<(/arm/.test(part)?ITEMS[ar.id].arm:/leg/.test(part)?ITEMS[ar.id].leg:0)||0)){const r=armorCheck(ar,bpen,dmg);dmg=r.dmg;pen=r.pen;var ab='방탄복';if(!pen)blocked=' (방탄복이 막음)';}
  if(part==='head'&&hm&&hm.dur>0&&Math.random()<ITEMS[hm.id].cov){const ric=Math.random()<(ITEMS[hm.id].cls-1)*0.07*clamp(hm.dur/ITEMS[hm.id].dur*1.5,0,1); // 등급 높은 헬멧은 튕겨 냄(2등급 7%, 4등급 21%, 5등급 28%)
@@ -3852,11 +3858,11 @@ function applyHit(t,b,cen){const part=weighted(hitWeights(cen,t===P&&b.src&&b.sr
   if(t.body.dead)killBot(t,PART_NAME[part],s);}}
 function killBot(e,why,killer){if(e.f==='ewelder'&&G.lab)labMamu();if(e.lootBody){e.lootBody.claim=null;e.lootBody=null;}if((e.f==='pmc'||e.f==='raider'||e.f==='nguard')&&killer&&killer!==e&&!G.over){const m=G.bots.find(o=>!o.body.dead&&o!==e&&o.f===e.f&&o.team===e.team&&(o.smokes||0)>0&&dist(o,e)<450);if(m&&Math.random()<0.6){m.smokes--;throwNade(m,e.x+(killer.x-e.x)*0.3,e.y+(killer.y-e.y)*0.3,'rdg2');}} // 동료가 쓰러지면 그 앞에 연막
 const F=FACTIONS[e.f];const big=e.f!=='scav';const g=grid(8,big?9:7,'loot');
- if(!e.noGun){const bossy=e.f==='boss'||e.f==='welder'||e.f==='ewelder'||e.f==='cmdr'||e.f==='mamu';addTo(g,mk(e.wid,{mag:{a:e.ammo,n:Math.max(0,e.mag)},cond:bossy?randi(75,95):randi(30,80)}));addTo(g,mk(e.ammo,{n:bossy?randi(40,70):Object.values(CAL_AP).includes(e.ammo)?randi(0,3):randi(5,25)}));} /* 관통탄은 거의 다 쏘고 남은 것만 */if(e.armor)addTo(g,e.armor);if(e.helmet)addTo(g,e.helmet);if(e.rig)addTo(g,e.rig);if(e.bp)addTo(g,e.bp);
- const bossy=e.f==='boss'||e.f==='welder'||e.f==='ewelder'||e.f==='cmdr'||e.f==='mamu';const n=bossy?randi(3,5):randi(1,2);for(let i=0;i<n;i++){const it=genItem(weighted(LOOT[F.loot]));if(bossy&&ITEMS[it.id].t==='ammo')it.n=randi(30,60);addTo(g,it);}
+ if(!e.noGun){const bossy=e.f==='boss'||e.f==='welder'||e.f==='ewelder'||e.f==='cmdr'||e.f==='mamu';addTo(g,mk(e.wid,{mag:{a:e.ammo,n:Math.max(0,!bossy&&ecoT()>=2?Math.round(e.mag*rand(0.1,0.45)):e.mag)},cond:bossy?randi(75,95):randi(30,80)}));addTo(g,mk(e.spareAmmo||e.ammo,{n:bossy?randi(40,70):Object.values(CAL_AP).includes(e.spareAmmo||e.ammo)?randi(0,2):ecoT()>=2?randi(0,5):randi(5,25)}));} /* 관통탄은 거의 다 쏘고 남은 것만 */if(e.armor)addTo(g,e.armor);if(e.helmet)addTo(g,e.helmet);if(e.rig)addTo(g,e.rig);if(e.bp)addTo(g,e.bp);
+ const bossy=e.f==='boss'||e.f==='welder'||e.f==='ewelder'||e.f==='cmdr'||e.f==='mamu';const n=bossy?randi(3,5):randi(1,2);for(let i=0;i<n;i++){const lid=weighted(LOOT[F.loot]);if(!bossy&&supplySkip(lid))continue;const it=genItem(lid);if(bossy&&ITEMS[it.id].t==='ammo')it.n=randi(30,60);addTo(g,it);}
  if(e.f==='scav'&&S.quests.m2&&S.quests.m2.st==='active'&&countOwned('qwatch')<3&&Math.random()<0.55)addTo(g,mk('qwatch'));
  if(e.f==='boss'&&!recHave('rec05'))addTo(g,mk('rec05'));if(e.f==='boss'){addTo(g,mk('k_meat'));addTo(g,mk('cleaver'));}if(e.f==='mamu'){addTo(g,mk('mamutrk'));if(!recHave('rec13'))addTo(g,mk('rec13'));}if(e.f==='cmdr'){addTo(g,mk('cmdtag'));if(!recHave('rec12'))addTo(g,mk('rec12'));}if(e.f==='ewelder'){addTo(g,mk('echoaxe'));addTo(g,mk('crysamp'));}if(M.lootAdd&&((e.f==='raider'||e.f==='nguard')&&Math.random()<0.5||e.f==='mamu'))addTo(g,genItem(weighted(M.lootAdd)));if(e.f==='welder'){addTo(g,mk('sledge'));if(!recHave('rec11'))addTo(g,mk('rec11'));}if(e.f==='raider'&&!recHave('rec09')&&Math.random()<0.5)addTo(g,mk('rec09'));
- if(e.meds>=100&&Math.random()<0.25)addTo(g,mk('salewa',{hp:Math.min(400,Math.round(e.meds))}));
+ if(e.meds>=100&&Math.random()<0.25*(1-lootCut()))addTo(g,mk('salewa',{hp:Math.min(400,Math.round(e.meds))}));
  for(const it of e.extra||[])addTo(g,it);for(let k=0;k<(e.nades||0);k++)addTo(g,mk(e.f==='raider'||e.f==='nguard'||e.f==='boss'||e.f==='mamu'?'f1':'rgd5'));
  const body={x:e.x,y:e.y,r:12,name:e.name+' 시체',grid:g,a:e.a,col:e.col||F.col,look:{helm:e.helmet&&e.helmet.id,armor:e.armor&&e.armor.id,rig:e.rig&&e.rig.id,bp:e.bp&&e.bp.id,r:e.rad,cap:botCap(e),wid:e.wid}};G.bodies.push(body);
  if(killer&&killer!==P&&killer.body&&!killer.body.dead&&killer.f!=='boss'&&!killer.lootBody){killer.lootBody=body;body.claim=killer;killer.lootAt=G.elapsed+rand(3,8);}
@@ -3899,11 +3905,14 @@ function camAt(){return{x:P.x-CW/2+(mouse.cx/Z-CW/2)*P.look,y:P.y-CH/2+(mouse.cy
 function onPScreen(x,y,m=40){const c=camAt();return x>c.x-m&&x<c.x+CW+m&&y>c.y-m&&y<c.y+CH+m;}
 // 시야 대칭: 스캐브가 아닌 적은 플레이어가 그쪽을 볼 수 있는 거리(맵 시야 × 날씨 + 조준 시 확장)만큼은 플레이어를 볼 수 있음
 function pViewTo(e){const a=Math.atan2(e.y-P.y,e.x-P.x);return (thermCone(a)?Math.max(viewBase(),VIEW):viewBase()*tunK(a))+(P.ads&&Math.abs(angDiff(a,P.a))<adsCone()?adsExt()*(P.adsK??1):0)+(P.light&&inLight(a)?lightExt()+120:0);}
+const ZONE_F={raider:1,rogue:1,kwork:1,nguard:1,guard:1,cmdr:1,mamu:1,welder:1,boss:1,ewelder:1,hboss:1};
+/* PMC와 구역 세력(레이더·로그·작업조·경비대·보스)은 가까이(24m) 오거나 먼저 쏘기 전엔 서로 노리지 않음: PMC가 구역에 들어가자마자 몰살당해 맵에 PMC가 안 남던 문제 */
+const truce=(e,c)=>e!==P&&c!==P&&((e.f==='pmc'&&ZONE_F[c.f])||(c.f==='pmc'&&ZONE_F[e.f]))&&dist(e,c)>160&&e.lastAtk!==c&&c.lastAtk!==e;
 function scanTarget(e,F){let best=null,bd=Infinity;const cs=[P,...G.bots];
- for(const c of cs){if(c===e||c.body.dead||!hostile(e,c)||(c===P&&G.elapsed<5))continue;const d=dist(e,c);const mixOut=M.mixLight&&!indoorAt(e.x,e.y)&&!indoorAt(c.x,c.y);if(d>Math.max((e.f==='ewelder'?F.sight:mixOut?Math.min(F.sight,M.mixLight.botSight)*(G.wxKo||1):Math.min(F.sight,M.botSight||9999)*(G.wxK||1))*(c===P?1:0.9),(e.alertT>G.elapsed&&e.lastAtk===c)?Math.max(820,e.revD||0):0,c===P&&(e.f!=='scav'||P.light)?pViewTo(e):0)||d>=bd)continue; // 총에 맞은 직후엔 쏜 사람을 82m까지 알아챔if(c===P&&d>300&&!onPScreen(e.x,e.y))continue;
+ for(const c of cs){if(c===e||c.body.dead||!hostile(e,c)||truce(e,c)||(c===P&&G.elapsed<5))continue;const d=dist(e,c);const mixOut=M.mixLight&&!indoorAt(e.x,e.y)&&!indoorAt(c.x,c.y);if(d>Math.max((e.f==='ewelder'?F.sight:mixOut?Math.min(F.sight,M.mixLight.botSight)*(G.wxKo||1):Math.min(F.sight,M.botSight||9999)*(G.wxK||1))*(c===P?1:0.9),(e.alertT>G.elapsed&&e.lastAtk===c)?Math.max(820,e.revD||0):0,c===P&&(e.f!=='scav'||P.light)?pViewTo(e):0)||d>=bd)continue; // 총에 맞은 직후엔 쏜 사람을 82m까지 알아챔if(c===P&&d>300&&!onPScreen(e.x,e.y))continue;
   const a=Math.atan2(c.y-e.y,c.x-e.x);if(d>110&&Math.abs(angDiff(a,e.a))>(e.state==='combat'?Math.PI:1.1))continue;
   if(!los(e.x,e.y,c.x,c.y))continue;best=c;bd=d;}
- if(!best&&e.state!=='combat'){for(const c of cs){if(c===e||c.body.dead||!hostile(e,c))continue;
+ if(!best&&e.state!=='combat'){for(const c of cs){if(c===e||c.body.dead||!hostile(e,c)||truce(e,c))continue;
   const run=c===P?P.sprint:c.running,mv=c===P?P.moving:c.moving;const hr=(run?420:mv?(c===P&&P.ads?100:190):0)*(c===P?(1-0.0075*skLv('stealth'))*(skEl('stealth')?0.6:1):1);
   if(hr&&dist(e,c)<hr){e.state='search';e.last={x:c.x+rand(-60,60),y:c.y+rand(-60,60)};e.searchT=10;break;}}}
  return best;}
@@ -4407,6 +4416,8 @@ function update(dt){G.elapsed+=dt;G.t-=dt;if(G.t<=0){endRaid('mia');return;}if((
  if(G.scavLeft>0&&G.t>150){G.scavT-=dt;if(G.scavT<=0){G.scavT=rand(70,120);const alive=G.bots.filter(b=>b.f==='scav'&&!b.body.dead).length;
   if(alive<M.scavN[1]){const pts=shuffle(M.scav).filter(([x,y])=>Math.hypot(x-P.x,y-P.y)>900&&!G.bots.some(b=>!b.body.dead&&b.f!=='scav'&&Math.hypot(b.x-x,b.y-y)<500));
    const n=Math.min(G.scavLeft,randi(1,2));for(let i=0;i<n&&i<pts.length;i++){G.bots.push(mkBot('scav',pts[i][0]+rand(-25,25),pts[i][1]+rand(-25,25),'ai'));G.scavLeft--;G.scavWaves=(G.scavWaves||0)+1;}}}}
+ if(G.pmcLate>0){G.pmcT-=dt;if(G.pmcT<=0){G.pmcT=rand(220,400);const pool=[...M.spawns,...(M.pmcPts||[]).map(([x,y])=>({x,y}))].filter(s=>Math.hypot(s.x-P.x,s.y-P.y)>1500&&!G.bots.some(b=>!b.body.dead&&Math.hypot(b.x-s.x,b.y-s.y)<500));
+  if(pool.length){const s=pick(pool),fac=PMC_FACS[randi(0,1)],tm='pmc_'+fac,L=mkBot('pmc',s.x,s.y,tm);G.bots.push(L);for(let j=1;j<randi(1,2);j++)G.bots.push(mkBot('pmc',s.x+(s.x<M.w/2?35:-35),s.y+(s.y<M.h/2?35:-35),tm,L));G.pmcLate--;G.pmcWaves=(G.pmcWaves||0)+1;}}}
  updBullets(dt);
  updCasings(dt);for(const f of G.fx){f.t-=dt;if(f.vx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=0.9;f.vy*=0.9;}}G.fx=G.fx.filter(f=>f.t>0);
  for(const s of G.sounds){s.t-=dt;if(s.p)s.p=Math.max(0,s.p-dt*2.5);}G.sounds=G.sounds.filter(s=>s.t>0);
@@ -5177,7 +5188,8 @@ const PATCHES=[ // 오래된 것 → 최신. 못 본 소식을 모두 모아 보
  {id:'2026-12-07q',items:[['적이 더 매서워요','PMC·레이더·로그·KOMA 작업조·노바텍 경비대·경호원과 총 쏘는 보스의 명중률이 약 20%, 반응 속도가 약 15% 올랐어요. 스캐브는 그대로예요.'],['퀘스트 보상','퀘스트 돈 보상이 35% 줄었어요. 대신 레이드에서 번 돈의 가치가 커졌어요. 이미 받은 보상은 그대로예요.'],['뒤쪽 맵 적','맵 단계가 올라갈수록 적이 단단하고 노련해져요. 요새·병원은 체력 +15%, 제2 갱도·메아리 정원은 +35%, 노바텍 제1 연구소는 +55%이고, 명중률과 반응 속도도 단계마다 올라요. 장비는 조금만 좋아져요(제2 갱도부터 4~5등급과 일부 관통탄). 적이 입은 방어구는 많이 닳아 있고, 관통탄은 몇 발만 남겨요. 자브랄로·K-6·열상 조준경·SVDM은 상점에서만 구할 수 있어요.'],['최고급 장비','신뢰도 4 상인에게 새 장비가 생겼어요: 자브랄로 중장갑(6등급, 95만₽, 요리), K-6 돌격 헬멧(6등급, 68만₽, 에노키), TV-3 열상 조준경(120만₽, 후카: 조준한 방향은 어둠·안개·밤에도 멀리 보이고 사람이 열로 보여요), SVDM 지정사수 소총(78만₽, 후카), 5.45 이골닉·7.62 MAI AP 탄(후카).']]},
  {id:'2026-12-07r',items:[['외곽 마을 PMC 증가','넓어진 외곽 마을에 맞춰 PMC 분대가 1~2개에서 2~3개로 늘었어요. 맵 가장자리뿐 아니라 마을 안쪽에서 출발하는 분대도 있어요.'],['쇼핑몰 복도 기둥','공구상가 「얼리」 앞 복도에서 기둥 두 개가 너무 붙어 있어 지나갈 수 없던 문제를 고쳤어요.']]},
  {id:'2026-12-07s',items:[['요새 상자 위치','노브카 주택 1의 옷가지 상자가 침대에 파묻혀 열 수 없던 문제를 고쳤어요. 같은 문제가 있던 장교 숙소 군용 상자와 관제탑 전자 부품 상자도 옮겼어요.']]},
- {id:'2026-12-07t',items:[['탄 무게','5.45 이골닉·7.62 MAI AP 탄이 한 발에 100g으로 잘못 들어가 있던 문제를 고쳤어요. 이제 같은 구경 탄과 무게가 같아요(5.45 16g, 7.62 18g).']]}];
+ {id:'2026-12-07t',items:[['탄 무게','5.45 이골닉·7.62 MAI AP 탄이 한 발에 100g으로 잘못 들어가 있던 문제를 고쳤어요. 이제 같은 구경 탄과 무게가 같아요(5.45 16g, 7.62 18g).']]},
+ {id:'2026-12-07u',items:[['보급품이 귀해졌어요','공장부터는 상자와 적 시체에서 약품과 탄이 덜 나와요(공장·쇼핑몰 약 35%, 요새 45%, 제2 갱도·메아리 정원 50%, 노바텍 제1 연구소 55% 줄어듦). 시체의 여분 탄은 몇 발뿐이고, 총의 탄창도 쏘다 남은 만큼만 차 있어요. 상자에서 나오는 탄 묶음도 절반 크기예요. 외곽 마을과 병원은 그대로예요. 오래 버티려면 상점에서 약과 탄을 챙겨 가세요.'],['적 시체의 탄','적은 예전처럼 좋은 탄으로 쏘지만, 시체에서 나오는 여분 탄은 기본탄이에요(제2 갱도부터는 좋은 탄). 관통탄은 탄창에 남은 몇 발 정도만 건질 수 있어요.'],['PMC가 맵에 더 오래 남아요','레이드 중간에 PMC 분대가 2~3번 더 들어와요(외곽 마을 1~2번, 메아리 정원 제외). AI끼리 싸울 때는 피해가 줄어 PMC가 스캐브·레이더·로그한테 금방 몰살당하지 않아요. 레이더·로그·작업조·경비대는 PMC가 가까이 오거나 먼저 쏘기 전엔 덤비지 않아요. 레이드 후반까지 살아 움직이는 PMC를 만나게 될 거예요.'],['값비싼 전리품','공장부터 상자에서 비싼 물건이 조금 덜 나와요(병원 제외). 탄은 상인이 싸게 사 가요(장비 값의 36% → 22%).']]}];
 const PATCH=PATCHES[PATCHES.length-1];
 function showPatch(){if(S.seenPatch===PATCH.id)return;const fresh=!S.seenTut;const k=PATCHES.findIndex(p=>p.id===S.seenPatch);S.seenPatch=PATCH.id;save();if(fresh)return;
  const list=(k<0?PATCHES.slice(-3):PATCHES.slice(k+1)).filter(p=>p.items.length).reverse(); /* 최신이 위 */
