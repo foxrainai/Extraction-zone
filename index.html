@@ -425,6 +425,7 @@ const ITEMS={
  blackbox:{n:'헬기 블랙박스 (퀘스트)',s:'블랙박스',w:1,h:1,t:'loot',price:0,quest:true}
 ,q7note:{n:'젖은 수첩 (퀘스트)',s:'젖은 수첩',w:1,h:1,t:'loot',price:0,quest:true},qkoma:{n:'KOMA 보급 목록 (퀘스트)',s:'보급 목록',w:1,h:1,t:'loot',price:0,quest:true},qshift:{n:'갱도 출입 기록 (퀘스트)',s:'출입 기록',w:1,h:1,t:'loot',price:0,quest:true},rgd5:{n:'RGD-5 수류탄',s:'RGD-5',w:1,h:1,t:'grenade',price:9000,fuse:3,dmg:175,rad:190,pen:2,desc:'G 키로 던집니다 (조끼·주머니에 있을 때). 신관 3초.'},f1:{n:'F-1 수류탄',s:'F-1',w:1,h:1,t:'grenade',price:15000,fuse:3.2,dmg:205,rad:250,pen:3,desc:'G 키로 던집니다 (조끼·주머니에 있을 때). 파편이 넓게 퍼집니다. 신관 3.2초.'},qbadge:{n:'노바텍 출입증 (퀘스트)',s:'출입증',w:1,h:1,t:'loot',price:0,quest:true},qcool:{n:'냉각액 시료 (퀘스트)',s:'냉각액',w:1,h:1,t:'loot',price:0,quest:true},qdirector:{n:'메아리 최종 보고서 (퀘스트)',s:'보고서',w:1,h:1,t:'loot',price:0,quest:true},
  qsjletter:{n:'부치지 못한 편지 (퀘스트)',s:'편지',w:1,h:1,t:'loot',price:0,quest:true,kg:0.05},qsjnote:{n:'연구 2팀 실험 기록 (퀘스트)',s:'2팀 기록',w:1,h:1,t:'loot',price:0,quest:true,kg:0.2},qslag:{n:'결정이 박힌 쇳덩이 (퀘스트)',s:'쇳덩이',w:1,h:1,t:'loot',price:0,quest:true,kg:1.4},qsjtape:{n:'2팀 별관 녹음기 (퀘스트)',s:'녹음기',w:1,h:1,t:'loot',price:0,quest:true,kg:0.3},
+ qspec:{n:'특별사업실 결재 서류철 (퀘스트)',s:'결재 서류철',w:1,h:1,t:'loot',price:0,quest:true,kg:0.4},qvoice:{n:'본관 회의 녹음 릴 (퀘스트)',s:'녹음 릴',w:1,h:1,t:'loot',price:0,quest:true,kg:0.3},qproto:{n:'공명 장치 설계도 (퀘스트)',s:'설계도',w:1,h:1,t:'loot',price:0,quest:true,kg:0.2},
  qliftlog:{n:'화물 승강기 운행 일지 (퀘스트)',s:'운행 일지',w:1,h:1,t:'loot',price:0,quest:true,kg:0.2},
  qlablist:{n:'피험자 선별표 (퀘스트)',s:'선별표',w:1,h:1,t:'loot',price:0,quest:true,kg:0.1},
  qlablog:{n:'표본 반입 기록 (퀘스트)',s:'반입 기록',w:1,h:1,t:'loot',price:0,quest:true,kg:0.2},
@@ -521,7 +522,7 @@ Object.assign(ITEMS,{
  k_arm:{n:'검문소 무기고 열쇠',s:'무기고 열쇠',w:1,h:1,t:'key',uses:6,map:'outskirts',price:45000,desc:'외곽 마을 검문소 무기고 문'},
  k_dorm:{n:'기숙사 관리인실 열쇠',s:'관리인실 열쇠',w:1,h:1,t:'key',map:'outskirts',price:30000,desc:'외곽 마을 기숙사 관리인실 문 (무제한)'},
  k_boss:{n:'사무동 사장실 열쇠',s:'사장실 열쇠',w:1,h:1,t:'key',uses:8,map:'factory',price:50000,desc:'공장 지대 사무동 사장실 문'},
- k_boil:{n:'보일러실 창고 열쇠',s:'보일러 열쇠',w:1,h:1,t:'key',map:'factory',price:25000,desc:'공장 지대 보일러실 북쪽 창고 문 (무제한)'},k_ammo:{n:'비행장 탄약고 열쇠',s:'탄약고 열쇠',w:1,h:1,t:'key',map:'fortress',price:45000,desc:'검문 요새 북동쪽 비행장 탄약고 문 (무제한).'},k_gold:{n:'골드라인 금고실 열쇠',s:'금고실 열쇠',w:1,h:1,t:'key',map:'mall',price:40000,desc:'교차로 쇼핑몰 신관 백화점 안쪽, 금은방 「골드라인」 금고실 문 (무제한).'},k_annex:{n:'연구 2팀 실험실 열쇠',s:'2팀 열쇠',w:1,h:1,t:'key',map:'factory',price:36000,desc:'공장 지대 남동쪽 노바텍 연구 2팀 별관, 안쪽 실험실 문 (무제한). 열쇠고리에 「서지한」 이름표.'},
+ k_boil:{n:'보일러실 창고 열쇠',s:'보일러 열쇠',w:1,h:1,t:'key',map:'factory',price:25000,desc:'공장 지대 보일러실 북쪽 창고 문 (무제한)'},k_spec:{n:'특별사업실 출입 카드',s:'특별사업실',w:1,h:1,t:'key',map:'nlab',price:70000,desc:'노바텍 제1 연구소 본관 특별사업실 문 (무제한). 카드 뒷면에 빈 동그라미가 눌려 찍혀 있다.'},k_sample:{n:'시료 보관실 카드',s:'시료 보관실',w:1,h:1,t:'key',map:'nlab',uses:3,price:60000,desc:'노바텍 제1 연구소 지하 시료 보관실 문 (3회).'},k_ammo:{n:'비행장 탄약고 열쇠',s:'탄약고 열쇠',w:1,h:1,t:'key',map:'fortress',price:45000,desc:'검문 요새 북동쪽 비행장 탄약고 문 (무제한).'},k_gold:{n:'골드라인 금고실 열쇠',s:'금고실 열쇠',w:1,h:1,t:'key',map:'mall',price:40000,desc:'교차로 쇼핑몰 신관 백화점 안쪽, 금은방 「골드라인」 금고실 문 (무제한).'},k_annex:{n:'연구 2팀 실험실 열쇠',s:'2팀 열쇠',w:1,h:1,t:'key',map:'factory',price:36000,desc:'공장 지대 남동쪽 노바텍 연구 2팀 별관, 안쪽 실험실 문 (무제한). 열쇠고리에 「서지한」 이름표.'},
  k_dock:{n:'하역장 컨테이너 열쇠',s:'컨테이너 열쇠',w:1,h:1,t:'key',uses:6,map:'factory',price:40000,desc:'공장 지대 하역장 화물 컨테이너 문'},
  k_cmd:{n:'본부 지휘관실 열쇠',s:'지휘관실 열쇠',w:1,h:1,t:'key',uses:5,map:'fortress',price:70000,desc:'검문 요새 본부 지휘관실 문'},
  k_vault:{n:'무기고 금고실 열쇠',s:'금고실 열쇠',w:1,h:1,t:'key',uses:4,map:'fortress',price:90000,desc:'검문 요새 무기고 안쪽 금고실 문'},
@@ -884,6 +885,11 @@ const QUESTS=[
  {id:'fo8',tr:'ins',n:'장교 숙소',desc:'마요: 요새 장교 숙소요. 제 고객님이 거기 지내던 분 서류를 원하세요. 숙소를 보고, 기밀 문서 하나요.',req:['m13'],obj:[{t:'visit',map:'fortress',zone:'officer',n:1},{t:'hand',item:'intel',n:1}],rw:{money:150000,items:[['milmap',1]]}},
  {id:'fo9',tr:'gun',n:'전차 정비창',desc:'후카: 요새 전차 정비창. 공구 세트 하나 떼 와. 정비창도 보고.',req:['m13'],obj:[{t:'visit',map:'fortress',zone:'depot',n:1},{t:'hand',item:'toolset',n:1}],rw:{money:85000,items:[['a545bs',40]]}},
  {id:'fo10',tr:'prap',n:'포병 진지',desc:'요리: 요새 남쪽 포병 진지요. 밤에 가 보고 살아서 와요. 밤마다 거기서 불빛이 보인대요.',req:['m13'],obj:[{t:'visit',map:'fortress',zone:'artillery',night:1,n:1},{t:'survive',map:'fortress',n:1}],rw:{money:75000,items:[['tushonka',3]]}},
+ // ===== 챕터 3 「벨로보 개발 지주」 11막 제1 연구소 =====
+ {id:'cq1',tr:'info',main:1,act:11,n:'의결록의 주소',desc:'가을: 의결록 맨 뒷장에 특별사업실 주소가 있었어. 존 북쪽 숲속, 노바텍 제1 연구소. 안으로 들어가서 정문 로비까지 보고 살아서 와.',req:['mn6'],obj:[{t:'visit',map:'nlab',zone:'gate',n:1},{t:'survive',map:'nlab',n:1}],rw:{money:350000,items:[['intel',1],['grizzly',1]]},talk:{a:[['info','의결록 맨 뒷장. 서명란 아래에 작게 주소가 찍혀 있었어. 「특별사업실 — 제1 연구소 본관」.'],['info','지도엔 없는 곳이야. 존 북쪽 숲속. 노바텍이 처음 결정을 연구한 데래. 공장보다 먼저.'],['sev','거기 가 본 적 있어. 7분 안에서. 숲 사이로 불이 켜져 있었어. 다 멈췄는데 거기만.'],['info','하역장이나 환기구로 몰래 들어가. 정문 로비 보안 검색대까지만 보고 와. 지키는 사람이 누군지, 몇 명인지.']],d:[['info','노바텍 경비대. 공장이나 갱도 애들이랑 장비가 달라. 아직 지킬 게 있다는 거야.'],['sev','불 켜져 있던 건 본관이었어. 거기부터 봐.'],['sys','11막 「제1 연구소」가 시작됐다. 지도에 「노바텍 제1 연구소」가 열렸다.']]}},
+ {id:'cq2',tr:'ins',main:1,act:11,n:'고객님의 사무실',desc:'마요: 본관 특별사업실 카드예요. 어디서 났는지는…… 이번엔 말할게요. 서류철을 가져와 주세요.',req:['cq1'],give:[['k_spec',1]],obj:[{t:'visit',map:'nlab',zone:'spec',n:1},{t:'hand',item:'qspec',n:1}],spawn:{map:'nlab',item:'qspec',at:[3970,540]},rw:{money:400000,items:[['salewa',2]]},talk:{a:[['ins','계약 하나 하실래요? 이번엔 제 계약이에요.'],['sys','마요가 흰 카드를 탁자에 올려놓는다. 뒷면에 빈 동그라미가 눌려 찍혀 있다.'],['ins','7년 전에 이걸 받았어요. 보고서는 이 주소로 보내라고. 저는 한 번도 가 본 적 없어요. 가 보면 안 될 것 같았거든요.'],['ins','특별사업실 결재 서류철. 그분이 무슨 일을 결재했는지 제 눈으로 보고 싶어요.']],d:[['sys','서류철 첫 장부터 빈 동그라미가 줄지어 있다. 「존 내 공명 관측 연장」 ○. 「봉쇄 명령 2호 대기」 ○. 「보험 중개 연락망 유지 — 담당 마요」 ○.'],['ins','……제 이름이 있네요.'],['sys','마요가 자기 이름 옆 동그라미를 손끝으로 짚는다.'],['ins','저는 보험을 판 줄 알았어요. 장비가 돌아오게 해 주는 일. 근데 저도 결재 하나였네요.'],['ins','계약 종료예요. 그분이랑.']]}},
+ {id:'cq3',tr:'doc',main:1,act:11,n:'목소리',desc:'치짱: 본관 기록 보관실에 회의 녹음 릴이 있대. 세븐이 들어 봐야 해. 그 목소리인지.',req:['cq2'],obj:[{t:'visit',map:'nlab',zone:'records',n:1},{t:'hand',item:'qvoice',n:1}],spawn:{map:'nlab',item:'qvoice',at:[620,540]},rw:{money:420000,items:[['ledx',1]]},talk:{a:[['doc','세븐이 그 목소리를 기억한대. 이륙 전에 화물칸에 서명받으러 온 사람.'],['sev','장갑을 벗지 않고 서명했어. 「조심히 다녀와요, 07」. 그게 다야. 근데 그 말투는 기억해.'],['doc','기록 보관실 서가 맨 끝. 녹음 릴이 있으면 가져와. 세븐한테 들려주자.']],d:[['sys','치짱이 릴을 걸고 재생 버튼을 누른다. 회의실 소음, 의자 끄는 소리, 그리고 한 사람의 목소리.'],['rec','"정적은 사고가 아닙니다. 견본이에요. 7분을 원하는 곳에, 원하는 때에. 그걸 파는 겁니다."'],['sev','……이 사람이야.'],['sys','세븐이 무전기를 쥔 손을 내려놓지 못한다.'],['sev','「조심히 다녀와요, 07」. 똑같은 목소리로 그랬어.'],['ins','제 고객님이에요. 7년 동안 전화로 들은 목소리예요.']]}},
+ {id:'cq4',tr:'hunt',main:1,act:11,n:'지하로',desc:'R.H: 연구소 지하 공명 실험실. 경비대 넷을 정리하고 내려가서, 설계도가 있으면 가져와라. 시료 보관실 카드는 내가 구했다.',req:['cq3'],give:[['k_sample',1]],obj:[{t:'kill',f:'nguard',map:'nlab',n:4},{t:'visit',map:'nlab',zone:'reso',n:1},{t:'hand',item:'qproto',n:1}],spawn:{map:'nlab',item:'qproto',at:[3560,4580]},rw:{money:500000,items:[['ammobox',1],['grizzly',2]]},talk:{a:[['hunt','「7분을 원하는 곳에」. 장사꾼이 하는 말이다.'],['hunt','팔려면 물건이 있어야 한다. 연구소 지하에 공명 실험실이 있다. 그 사람이 뭘 만들었는지 보고 와라.'],['hunt','시료 보관실 카드다. 경비대 장교한테서 얻었다. 어떻게 얻었는지는 묻지 마라.']],d:[['sys','설계도 표지: 「휴대형 공명 장치 — 시제 3호」. 납 상자 여섯 칸이 원 모양으로 배치된 그림.'],['info','여섯 칸. 모체 앞에서 가져간 상자가 여섯 개였어. E-1, 4, 5, 6, 8, 9.'],['sys','설계도 맨 아래, 손글씨 메모.'],['rec','"작동자 필요. 정지 중에 움직일 수 있는 사람. 후보 1명 — 07."'],['sev','……그래서 나도 받으러 온다고 했구나.'],['doc','안 보내. 너는 이제 여기 있어.'],['sys','11막 「제1 연구소」 끝 — 12막 「정적 장치」로 이어집니다']]}},
  // ===== 밤 전용 퀘스트 (밤 레이드에서만 진행) =====
  {id:'nq1',tr:'doc',n:'야간 왕진',desc:'치짱: 밤에 외곽 마을 기숙사 의무실에 다녀와 줘. 낮엔 사람이 붐벼서 못 가는 데야. 손전등 챙겨. 밤 레이드에서만 돼.',req:['m1'],obj:[{t:'visit',map:'outskirts',zone:'dorm',night:1,n:1},{t:'survive',map:'outskirts',night:1,n:1}],rw:{money:50000,items:[['salewa',1],['ai2',2]]}},
  {id:'nq2',tr:'hunt',n:'야간 사냥',desc:'R.H: 밤에 스캐브 여섯. 어디서든. 밤에는 놈들이 불을 켜고 다닌다. 그걸 보고 쏴라.',req:['m1'],obj:[{t:'kill',f:'scav',night:1,n:6}],rw:{money:60000,items:[['a545',60]]}},
@@ -1811,7 +1817,7 @@ Object.assign(ICONS,{
  tv110:RC('rig6b3',[['#465040','#3a3a3e'],['#3d4636','#323236'],['#2e3628','#26262a']]),
  commando:RC('chest',[['#3a3c28','#4a3e2c'],['#4a4c34','#5a4c36']]),
  bergen:RC('pilgrim',[['#4a5230','#4e3e2e']])});
-function iconSVG(id){const d=ITEMS[id],f=ICONS[id]||(d&&d.rec?ICONS.recdoc:null)||({q7note:ICONS.recdoc,qkoma:ICONS.qevac,qshift:ICONS.qevac,qbadge:ICONS.recdoc,qchart:ICONS.recdoc,qmedlog:ICONS.recdoc,qtags:ICONS.recdoc,qtape2:ICONS.recdoc,qdirector:ICONS.qevac,qcool:ICONS.qwater,qsjletter:ICONS.recdoc,qsjnote:ICONS.recdoc,qslag:ICONS.qlead,qsjtape:ICONS.qtape,qliftlog:ICONS.recdoc,qlablist:ICONS.recdoc,qlablog:ICONS.recdoc,qlabtags:ICONS.recdoc,qlabreport:ICONS.recdoc,qcircle:ICONS.recdoc,qroute:ICONS.recdoc,qcourier:ICONS.recdoc,qe4log:ICONS.recdoc,qminelog:ICONS.recdoc,qwork:ICONS.recdoc,qproof:ICONS.recdoc,qcase1:ICONS.qlead,qe2:ICONS.qlead,echodrive:ICONS.hdd,qamp:ICONS.crysamp})[id];if(!f)return'';return`<svg viewBox="0 0 ${d.w*40} ${d.h*40}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${f()}</svg>`;}
+function iconSVG(id){const d=ITEMS[id],f=ICONS[id]||(d&&d.rec?ICONS.recdoc:null)||({q7note:ICONS.recdoc,qkoma:ICONS.qevac,qshift:ICONS.qevac,qbadge:ICONS.recdoc,qchart:ICONS.recdoc,qmedlog:ICONS.recdoc,qtags:ICONS.recdoc,qtape2:ICONS.recdoc,qdirector:ICONS.qevac,qcool:ICONS.qwater,qsjletter:ICONS.recdoc,qsjnote:ICONS.recdoc,qslag:ICONS.qlead,qsjtape:ICONS.qtape,qliftlog:ICONS.recdoc,qlablist:ICONS.recdoc,qlablog:ICONS.recdoc,qlabtags:ICONS.recdoc,qlabreport:ICONS.recdoc,qcircle:ICONS.recdoc,qroute:ICONS.recdoc,qcourier:ICONS.recdoc,qe4log:ICONS.recdoc,qminelog:ICONS.recdoc,qwork:ICONS.recdoc,qproof:ICONS.recdoc,qcase1:ICONS.qlead,qspec:ICONS.recdoc,qvoice:ICONS.qtape,qproto:ICONS.recdoc,qe2:ICONS.qlead,echodrive:ICONS.hdd,qamp:ICONS.crysamp})[id];if(!f)return'';return`<svg viewBox="0 0 ${d.w*40} ${d.h*40}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${f()}</svg>`;}
 
 Object.assign(ICONS,{ // 아이콘이 비어 있던 아이템들 (v191 점검)
  crysamp:()=>`<rect x="13" y="6" width="14" height="28" rx="5" fill="#6d7378" stroke="#2a2d30" stroke-width="1.5"/><rect x="16" y="12" width="8" height="16" rx="3" fill="#b8c4cc" opacity=".55"/><path d="M20 15l3 4-3 5-3-5z" fill="#d8e2ea" stroke="#7d8a94" stroke-width=".8"/><rect x="15" y="4" width="10" height="4" rx="1" fill="#3e4246"/>`,
@@ -1862,7 +1868,7 @@ Object.assign(ICONS,{ // 아이콘이 비어 있던 아이템들 (v191 점검)
  ammocase:()=>`<rect x="6" y="10" width="28" height="60" rx="4" fill="#4a5a3a" stroke="#2a3220" stroke-width="2"/><rect x="6" y="10" width="28" height="10" rx="3" fill="#5a6a48"/><path d="M14 60V36l3-4 3 4v24M22 60V36l3-4 3 4v24" stroke="#d8b84a" stroke-width="3" fill="none"/>`,
  valcase:()=>`<rect x="6" y="8" width="28" height="64" rx="5" fill="#2a2a30" stroke="#c9a24a" stroke-width="2"/><rect x="12" y="30" width="16" height="10" rx="2" fill="#c9a24a"/><circle cx="20" cy="35" r="2" fill="#2a2a30"/>`,
  keycase:()=>`<rect x="8" y="14" width="64" height="58" rx="7" fill="#3b4146"/><rect x="8" y="14" width="64" height="14" rx="6" fill="#4b535a"/><rect x="30" y="6" width="20" height="10" rx="3" fill="none" stroke="#2a2e32" stroke-width="4"/><circle cx="30" cy="46" r="6" fill="none" stroke="#c9a24a" stroke-width="3"/><path d="M36 46h18M48 46v6M53 46v4" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/>`,
- nvg:()=>`<rect x="8" y="10" width="64" height="16" rx="5" fill="#2f3a30" stroke="#151a15"/><circle cx="26" cy="26" r="9" fill="#1e2a20" stroke="#0c120c"/><circle cx="54" cy="26" r="9" fill="#1e2a20" stroke="#0c120c"/><circle cx="26" cy="26" r="5" fill="#5ad07a"/><circle cx="54" cy="26" r="5" fill="#5ad07a"/>`,flashlight:()=>`<rect x="6" y="15" width="20" height="10" rx="2" fill="#3a3d42" stroke="#1a1c1e"/><path d="M26 13h6v14h-6z" fill="#55595f" stroke="#1a1c1e"/><circle cx="32" cy="20" r="4" fill="#f4e6a0"/><rect x="10" y="18" width="6" height="4" fill="#7a7f86"/>`,k_meat:()=>icKey('#c84a4a'),k_iso:()=>icKey('#9a6ae0'),k_tech:()=>icKey('#3a8ae0'),k_kiba:()=>icKey('#d8b43a'),k_cmd:()=>icKey('#b04a8a'),k_vault:()=>icKey('#e05a3a'),k_comm:()=>icKey('#4ab0c0'),k_gas:()=>icKey('#c9a24a'),k_arm:()=>icKey('#c05a3a'),k_dorm:()=>icKey('#6a9ac0'),k_boss:()=>icKey('#e0c060'),k_boil:()=>icKey('#8a8a8a'),k_annex:()=>icKey('#5ab8a8'),k_gold:()=>icKey('#e0c050'),k_ammo:()=>icKey('#8a6a3a'),k_dock:()=>icKey('#5a9a5a'),
+ nvg:()=>`<rect x="8" y="10" width="64" height="16" rx="5" fill="#2f3a30" stroke="#151a15"/><circle cx="26" cy="26" r="9" fill="#1e2a20" stroke="#0c120c"/><circle cx="54" cy="26" r="9" fill="#1e2a20" stroke="#0c120c"/><circle cx="26" cy="26" r="5" fill="#5ad07a"/><circle cx="54" cy="26" r="5" fill="#5ad07a"/>`,flashlight:()=>`<rect x="6" y="15" width="20" height="10" rx="2" fill="#3a3d42" stroke="#1a1c1e"/><path d="M26 13h6v14h-6z" fill="#55595f" stroke="#1a1c1e"/><circle cx="32" cy="20" r="4" fill="#f4e6a0"/><rect x="10" y="18" width="6" height="4" fill="#7a7f86"/>`,k_meat:()=>icKey('#c84a4a'),k_iso:()=>icKey('#9a6ae0'),k_tech:()=>icKey('#3a8ae0'),k_kiba:()=>icKey('#d8b43a'),k_cmd:()=>icKey('#b04a8a'),k_vault:()=>icKey('#e05a3a'),k_comm:()=>icKey('#4ab0c0'),k_gas:()=>icKey('#c9a24a'),k_arm:()=>icKey('#c05a3a'),k_dorm:()=>icKey('#6a9ac0'),k_boss:()=>icKey('#e0c060'),k_boil:()=>icKey('#8a8a8a'),k_annex:()=>icKey('#5ab8a8'),k_gold:()=>icKey('#e0c050'),k_ammo:()=>icKey('#8a6a3a'),k_spec:()=>icKey('#e8e8e8'),k_sample:()=>icKey('#7ad0c0'),k_dock:()=>icKey('#5a9a5a'),
  pmctrk:()=>`<rect x="9" y="8" width="22" height="26" rx="3" fill="#2e3236"/><rect x="12" y="11" width="16" height="12" rx="1" fill="#1e3a2a"/><circle cx="20" cy="17" r="4" fill="none" stroke="#5fd06a" stroke-width="1.2"/><circle cx="22" cy="15" r="1.3" fill="#e06a5a"/><rect x="23" y="3" width="2" height="6" fill="#5a5a52"/><circle cx="15" cy="28" r="2" fill="#8a8a82"/>`,
  grizzly:()=>`<rect x="8" y="18" width="64" height="52" rx="6" fill="#3a3a30"/><rect x="28" y="9" width="24" height="11" rx="3" fill="#2a2a24"/><rect x="34" y="29" width="12" height="32" fill="#e8e4d8"/><rect x="24" y="39" width="32" height="12" fill="#e8e4d8"/>`,
 });
@@ -2545,9 +2551,9 @@ function wxEffect(w){const a=[];if(w.tod==='night')a.push('시야 −38% (실내
 const mixK=()=>M&&M.mixLight&&G&&G.inMix!==undefined?G.inMix:1;
 const curDark=()=>M.mixLight?M.mixLight.dark+(M.dark-M.mixLight.dark)*mixK():M.dark;
 const viewBase=()=>{const vi=(M.view||VIEW)*(G&&G.wxK||1);if(!M.mixLight||!G)return vi;const vo=M.mixLight.view*(G.wxKo||1),k=mixK(),vin=Math.min(vi,vo);return vo+(vin-vo)*k;}; /* 밤에 건물 안이 밖보다 밝아지지 않게 */
-function applyWx(w){const ind=M.dark>0.9;const tv=ind?1-(1-TOD[w.tod].v)*0.4:TOD[w.tod].v;G.wx=w;G.wxK=tv*WXT[w.wx].v;G.wxKo=TOD[w.tod].v*WXT[w.wx].v;G.hearK=WXT[w.wx].hear||1;
+function applyWx(w){const ind=M.dark>0.9||M.lit;const tv=ind?1-(1-TOD[w.tod].v)*0.4:TOD[w.tod].v;G.wx=w;G.wxK=tv*WXT[w.wx].v;G.wxKo=TOD[w.tod].v*WXT[w.wx].v;G.hearK=WXT[w.wx].hear||1;
  G.rainP=w.wx==='rain'?Array.from({length:160},()=>({x:Math.random(),y:Math.random(),s:rand(0.8,1.3)})):null;}
-function drawWx(px,py){if(G.stOn>0){const k=Math.min(1,(G.stMax-G.stOn)/0.5,G.stOn/0.6);ctx.fillStyle=`rgba(128,128,134,${0.42*k})`;ctx.fillRect(0,0,CW,CH);}if(!G.wx)return;const td=TOD[G.wx.tod],ind=curDark()>0.9;
+function drawWx(px,py){if(G.stOn>0){const k=Math.min(1,(G.stMax-G.stOn)/0.5,G.stOn/0.6);ctx.fillStyle=`rgba(128,128,134,${0.42*k})`;ctx.fillRect(0,0,CW,CH);}if(!G.wx)return;const td=TOD[G.wx.tod],ind=curDark()>0.9||M.lit;
  if(td.tint&&!ind){ctx.fillStyle=td.tint;ctx.fillRect(0,0,CW,CH);}
  if(G.wx.wx==='fog'){const R=baseView();const g=ctx.createRadialGradient(px,py,R*0.25,px,py,R);g.addColorStop(0,'rgba(170,175,180,0)');g.addColorStop(1,'rgba(170,175,180,.38)');ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH);}
  if(G.rainP&&!indoorAt(P.x,P.y)){ctx.strokeStyle='rgba(170,190,210,.32)';ctx.lineWidth=1;ctx.beginPath();const t=G.elapsed;
@@ -2635,7 +2641,7 @@ const MAPS={
     ['wood',1500,3700],['toolbox',2300,3300],['military',3300,3700],['wood',900,3750],['jacket',1900,3750],['ration',2900,3800],['wood',600,2800],['toolbox',3200,2900],
     ['wood',4800,3500],['toolbox',5150,3800],['elec',4340,3450],['jacket',5280,3440],['medbag',5380,2860],['wood',4200,3100],['jacket',5060,3010],['wood',4700,4050],['military',5300,4100],['ration',4900,3200]])cont(...c);}},
  factory:{needQ:'m6',n:'공장 지대',tag:'어두운 공장 단지',desc:'어둡고 복잡한 공장 단지. 담장 안쪽 옛 공장 구역은 좁은 실내와 골목, 바깥은 주조 공장·철도 야적장·차량 정비고·기숙사·변전소·컨테이너 야적장·노바텍 연구 2팀 별관이 있어요. 스캐브와 PMC, 가끔 레이더와 보스 「초보자」가 나옵니다. 금고 2~3개 (위치는 매번 다름).',w:5800,h:4400,time:1560,ground:'yard',view:620,dark:0.92,botSight:520,mixLight:{dark:0.86,view:700,botSight:680},
-  extDist:1700,pmcDist:1500,scavSafe:650,safe:650,
+  extDist:1700,pmcDist:1500,scavSafe:900,safe:650,
   roads:[[20,2310,5760,80],[3780,2390,80,1990]],roadLines:[[20,2350,5780,2350],[3820,2390,3820,4380]],
   rails:[[[3230,1330],[4200,1330],[5000,1330],[5820,1330]]],
   spawns:[{x:70,y:70},{x:2930,y:70},{x:1500,y:70},{x:70,y:975},{x:80,y:3450},{x:1600,y:4330},{x:4300,y:4330},{x:5740,y:2900},{x:5740,y:1100},{x:4600,y:70}],
@@ -2648,7 +2654,7 @@ const MAPS={
    foundry:{x:3870,y:500,r:200,n:'주조 공장'},chem:{x:5150,y:500,r:180,n:'화학 처리동'},rail:{x:3450,y:1330,r:160,n:'철도 야적장'},garage:{x:4950,y:1880,r:200,n:'차량 정비고'},tools:{x:3650,y:1860,r:160,n:'공구 창고'},dorm:{x:675,y:2910,r:200,n:'직원 기숙사'},substation:{x:1830,y:2780,r:160,n:'변전소'},yard:{x:3060,y:2950,r:220,n:'컨테이너 야적장'},annex:{x:4400,y:2920,r:180,n:'연구 2팀 별관'},lab:{x:5140,y:2690,r:140,n:'연구 2팀 실험실'},water:{x:900,y:3500,r:200,n:'폐수 처리장'},gate:{x:3820,y:4150,r:160,n:'정문'},coal:{x:5050,y:3980,r:200,n:'석탄 야적장'}},
   safes:[[1398,700],[180,1350],[1600,340],[2790,560],[1980,1960],[610,842],[4440,2800],[4420,300],[1130,2520],[5640,2120],[1880,2970]],safeMore:1,contN:56,
   zoneLoot:[{x:4900,y:2496,w:484,h:384,p:0.06,items:[['nvrec',3],['labserum',2.5],['biomon',1.2],['echodrive',0.5],['intel',1],['crysamp',0.15]]}],/* 연구 2팀 실험실(열쇠 방) */
-  groups:[{f:'raider',chance:0.45,pts:[[1500,690],[1300,820],[1700,820]]},{f:'raider',chance:0.4,pts:[[4300,2920],[4700,2920],[4300,2700]]}],
+  groups:[{f:'raider',chance:0.45,pts:[[1500,690],[1340,820],[1700,820]]},{f:'raider',chance:0.4,pts:[[4300,2920],[4700,2920],[4300,2700]]}],
   boss:{f:'welder',chance:0.35,x:480,y:430,guards:[]},bossPts:[[480,430],[3700,620],[3650,1850],[1500,1010],[4900,1880],[3060,2950]],
   caches:4,
   fences:[[200,1950,660,1950],[200,1950,200,2180],[660,1950,660,2080],
@@ -2770,7 +2776,7 @@ const MAPS={
     ['desk',3920,4070],['weapon',4040,4070],['ration',2550,3850],['jacket',3100,3850],
     ['toolbox',4970,4100],['wood',5270,4240],['wood',4300,3900],['military',5650,3700],['toolbox',1470,3470],['wood',1900,3710],['wood',2150,3820]])cont(...c);}},
  mall:{needQ:'m12a',n:'교차로 쇼핑몰',tag:'정전된 대형 쇼핑몰',mapSub:true,desc:'고속도로 교차로 옆의 거대한 쇼핑몰. 본관과 동쪽 신관이 연결 통로로 이어져 있고, 남쪽엔 주차 빌딩·버스 터미널·주유소·자동차 매장·물류 창고·공사장이 있어요. 건물 안은 정전으로 어둡고 밖은 시간대를 따라요. 총포사 「키사」, 「메크라이트」 창고, 신관 금은방 금고실은 열쇠가 있어야 열려요. 금고 2~3개 (위치는 매번 다름).',w:6400,h:5000,time:2040,ground:'yard',view:660,dark:0.9,botSight:560,mixLight:{dark:0.86,view:720,botSight:700},
-  extDist:1800,pmcDist:1700,scavSafe:700,safe:750,
+  extDist:1800,pmcDist:1700,scavSafe:900,safe:750,
   roads:[[0,40,6400,140],[3380,180,110,4800],[20,4700,6360,80],[6150,180,100,4520]],roadLines:[[0,110,6400,110],[3435,180,3435,4980],[20,4740,6380,4740],[6200,180,6200,4700]],
   spawns:[{x:120,y:330},{x:3250,y:330},{x:70,y:1500},{x:1100,y:330},{x:4700,y:330},{x:6330,y:700},{x:6330,y:3000},{x:5200,y:4900},{x:3200,y:4920},{x:1500,y:4900},{x:90,y:4200},{x:90,y:2900}],
   extracts:[{n:'북쪽 고속도로 램프',x:300,y:110},{n:'서쪽 비상 계단',x:50,y:1500},{n:'고가도로 아래',x:3435,y:260},{n:'남서 배수로',x:120,y:4900},{n:'동쪽 고속도로 진입로',x:6340,y:110},{n:'동쪽 램프',x:6350,y:2500},{n:'남쪽 버스 정류장',x:2900,y:4930},{n:'남동 공사장',x:6300,y:4900}],
@@ -2778,7 +2784,7 @@ const MAPS={
    [4340,1480],[5560,1480],[4950,900],[4950,2000],[4300,1260],[5560,1000],[4190,1990],[4640,1900],[5270,1900],[5810,1970],[4500,500],[5600,400],[5600,2560],[1450,3700],[930,3510],[2000,4000],[2900,3450],[2900,4100],[4000,3100],[5200,3000],[4700,4100],[5300,4300],[6000,4200],[6000,3200],[600,4500],[2300,4500],[3800,4400]],scavN:[20,25],pmcSq:[3,4],
   roam:[[1025,1360],[1150,700],[1650,1180],[2160,1180],[2575,1100],[1060,1600],[1250,1700],[1540,2050],[2060,1730],[2575,1800],[1650,1430],[1950,1500],[1250,1500],[2350,1500],[1800,900],[1840,2000],[350,900],[350,2200],[1200,2650],[2400,2650],[3150,1000],[3150,2000],[1800,420],[600,420],[3000,420],
    [3350,1475],[4340,1480],[5560,1480],[4950,900],[4950,2000],[4300,1260],[5560,1000],[4190,1990],[4640,1900],[5270,1900],[5810,1970],[4500,500],[5600,400],[5600,2560],[1450,3700],[930,3510],[2000,4000],[2900,3450],[2900,4100],[4000,3100],[5200,3000],[4700,4100],[5300,4300],[6000,4200],[6000,3200],[600,4500],[2300,4500],[3800,4400]],
-  boss:{f:'mamu',chance:0.4,x:1800,y:1380,guards:[],patrol:[[1025,1360],[1150,700],[1650,1180],[2160,1180],[2575,1100],[1060,1600],[1250,1700],[2060,1730],[2575,1800],[1650,1430],[1950,1500],[1250,1500],[2350,1500],[1800,900],[1840,2000],[1800,1380],[3350,1475],[4340,1480],[5560,1480],[4950,900],[4950,2000],[4300,1260],[5560,1000],[4640,1900],[5270,1900]]},bossPts:[[1800,1380],[1025,1000],[2575,1100],[4300,1260],[5560,1480],[4950,2000]],
+  boss:{f:'mamu',chance:0.4,x:1800,y:1380,guards:[],patrol:[[1025,1360],[1150,700],[1650,1180],[2160,1180],[2575,1100],[1060,1600],[1250,1700],[2060,1730],[2575,1800],[1650,1430],[1950,1500],[1250,1500],[2350,1500],[1800,900],[1840,2000],[1800,1380],[3350,1475],[4340,1480],[5560,1480],[4950,900],[4950,2000],[4300,1260],[5560,1000],[4640,1900],[5270,1900]]},groups:[{f:'raider',chance:0.65,pts:[[5300,1050],[5450,1050],[5350,1250]]},{f:'raider',chance:0.5,pts:[[4400,4000],[4650,4000]]}],/* 신관 백화점·물류 창고를 터는 레이더 */bossPts:[[1800,1380],[1025,1000],[2575,1100],[4300,1260],[5560,1480],[4950,2000]],
   zones:{atrium:{x:1800,y:1475,r:130,n:'중앙 광장 안내 데스크'},goshan:{x:1025,y:1000,r:130,n:'대형 마트 「오스트코」'},kiba:{x:1537,y:1650,r:90,n:'총포사 「키사」'},idea:{x:2575,y:1000,r:130,n:'가구 매장 「이게아」'},dock:{x:2575,y:2050,r:120,n:'하역 창고'},parking:{x:1800,y:2650,r:160,n:'남쪽 주차장'},pharm:{x:1537,y:1200,r:90,n:'약국'},food:{x:2062,y:1180,r:100,n:'푸드코트'},secu:{x:1537,y:2075,r:100,n:'보안실'},sport:{x:2062,y:1725,r:90,n:'스포츠 매장'},oli:{x:1025,y:1925,r:130,n:'공구상가 「얼리」'},npark:{x:1800,y:420,r:160,n:'북쪽 주차장'},tech:{x:1440,y:725,r:50,n:'메크라이트 창고'},
    bridge:{x:3350,y:1475,r:120,n:'연결 통로'},cinema:{x:4300,y:1260,r:180,n:'영화관 「CGB」'},dept:{x:5560,y:1000,r:180,n:'백화점 「롯타」'},gold:{x:5890,y:850,r:80,n:'금은방 금고실'},arcade:{x:5270,y:1930,r:150,n:'게임 센터'},hitech:{x:5810,y:1970,r:150,n:'전자 대형점 「하이퍼텍」'},foodhall:{x:4190,y:1990,r:150,n:'푸드홀'},books:{x:4640,y:1930,r:120,n:'서점'},garage:{x:1450,y:3700,r:220,n:'주차 빌딩'},terminal:{x:2900,y:3450,r:180,n:'버스 터미널'},gas:{x:4000,y:2850,r:160,n:'주유소'},dealer:{x:5200,y:3000,r:200,n:'자동차 매장'},logi:{x:4700,y:4100,r:220,n:'물류 창고'},site:{x:6000,y:4200,r:220,n:'공사장'}},
   safes:[[1500,2236],[2050,2236],[2575,674],[1000,674],[2575,2236],[1500,1336],[5850,3120],[3240,3640],[5450,3720],[2240,4200]],safeMore:1,contN:92,lootAdd:[['goldchain',2],['cash',3],['usb',2.5],['hdd',1.5],['rolex',0.6],['intel',0.3],['gpu',0.15]],lootAddP:0.05,/* 쇼핑몰: 작은 값나가는 물건이 조금 더 (공장보다 들고 나오는 값이 높게) */
@@ -2882,7 +2888,7 @@ const MAPS={
   zones:{hq:{x:1608,y:900,r:90,n:'본부 상황실'},tower:{x:2200,y:1030,r:90,n:'통신실 앞'},armory:{x:2080,y:1410,r:90,n:'무기고'},motor:{x:2100,y:1910,r:100,n:'정비고'},gate:{x:1600,y:2300,r:110,n:'남문 검문소'},tank:{x:700,y:2318,r:140,n:'파괴된 전차'},
    hangar:{x:3980,y:820,r:200,n:'헬기 격납고'},ctower:{x:4690,y:780,r:110,n:'관제탑'},ammo:{x:5550,y:750,r:150,n:'탄약고'},radar:{x:3960,y:2750,r:160,n:'레이더 기지'},range:{x:5550,y:2200,r:200,n:'사격장'},fieldmed:{x:5260,y:2910,r:160,n:'야전 의무실'},depot:{x:4150,y:3650,r:220,n:'전차 정비창'},parade:{x:5300,y:3720,r:200,n:'연병장'},village:{x:740,y:3500,r:260,n:'마을 「노브카」'},officer:{x:2250,y:3425,r:180,n:'장교 숙소'},artillery:{x:2600,y:4050,r:150,n:'포병 진지'}},
   boss:{f:'cmdr',gf:'rogue',chance:0.35,x:1608,y:900,guards:[[1550,870],[1666,870],[1608,960]]},
-  groups:[{f:'rogue',chance:0.9,pts:[[1600,1180],[1520,1200],[1680,1200]]},{f:'rogue',chance:0.7,pts:[[2080,1610],[2160,1625]]},{f:'rogue',chance:0.6,pts:[[1150,1150],[1230,1170]]},{f:'rogue',chance:0.6,pts:[[2200,1030],[2120,1040]]},{f:'rogue',chance:0.5,pts:[[1600,2110],[1520,2120]]},{f:'rogue',chance:0.6,pts:[[3980,1150],[4060,1160],[3900,1170]]},{f:'rogue',chance:0.7,pts:[[5150,700],[5150,800]]},{f:'rogue',chance:0.5,pts:[[3960,3000],[4040,3010]]},{f:'rogue',chance:0.5,pts:[[4900,2950],[4900,3050]]},{f:'rogue',chance:0.6,pts:[[4150,3650],[4250,3660],[4050,3670]]}],
+  groups:[{f:'rogue',chance:0.75,pts:[[1600,1180],[1520,1200],[1680,1200]]},{f:'rogue',chance:0.7,pts:[[2080,1610],[2160,1625]]},{f:'rogue',chance:0.6,pts:[[1150,1150],[1230,1170]]},{f:'rogue',chance:0.6,pts:[[2200,1030],[2120,1040]]},{f:'rogue',chance:0.5,pts:[[1600,2110],[1520,2120]]},{f:'rogue',chance:0.4,pts:[[3980,1150],[4060,1160],[3900,1170]]},{f:'rogue',chance:0.55,pts:[[5150,700],[5150,800]]},{f:'rogue',chance:0.25,pts:[[3960,3000],[4040,3010]]},{f:'rogue',chance:0.25,pts:[[4900,2950],[4900,3050]]},{f:'rogue',chance:0.4,pts:[[4150,3650],[4250,3660],[4050,3670]]}],
   safes:[[1520,790],[1190,1450],[2290,1830],[2150,1460],[500,445],[2730,2520],[4320,600],[2550,3230],[3650,3330],[5470,2740],[4790,600]],safeMore:1,contN:86,
   zoneLoot:[{x:5266,y:536,w:568,h:428,p:0.2,items:[['rgd5',2],['f1',2],['a545bs',2],['a762bp',2],['ammobox',0.6],['intel',0.4],['milmap',1]]}],/* 탄약고(열쇠 방) */
   lootAdd:[['intel',1.2],['milmap',3],['usb',2],['radio',1.5],['binoc',1.2],['rgd5',1.5],['goldchain',1],['btc',0.12]],lootAddP:0.1,/* 요새: 쇼핑몰보다 들고 나오는 값이 높게 */
@@ -3151,7 +3157,7 @@ const MAPS={
   extracts:[{n:'공장 갱도 입구',x:420,y:1300},{n:'환기 수직갱 사다리',x:6600,y:620},{n:'침수 배수로',x:620,y:4250},{n:'비상 승강기',x:980,y:7550}],
   roam:[[1300,1250],[2300,1300],[3500,1350],[4700,1400],[5900,1450],[2400,2200],[1900,3550],[3250,3300],[4600,3350],[6000,3400],[2400,4300],[3400,4900],[5400,4150],[3200,6500],[2000,6600],[4800,6500],[3500,7480],[5000,7500]],
   slowZones:[{x:2400,y:4300,r:400,k:'crystal',f:0.72},{x:850,y:4180,r:330,k:'water',f:0.6},{x:3500,y:7300,r:600,k:'crystal',f:0.85}],
-  groups:[{f:'kwork',chance:1,pts:[[2300,900],[2120,1000],[2500,1000]]},{f:'kwork',chance:0.6,pts:[[3420,700],[3560,650]]},{f:'kwork',chance:0.85,pts:[[4600,900],[4450,820]]},{f:'kwork',chance:0.6,pts:[[1250,2050],[1450,2000]]},{f:'kwork',chance:0.5,pts:[[4880,2340],[5150,2380]]},
+  groups:[{f:'nguard',chance:0.6,pts:[[4800,6500],[4900,6560]]},{f:'kwork',chance:0.6,pts:[[2000,6600],[2100,6650]]},{f:'kwork',chance:1,pts:[[2300,900],[2120,1000],[2500,1000]]},{f:'kwork',chance:0.6,pts:[[3420,700],[3560,650]]},{f:'kwork',chance:0.85,pts:[[4600,900],[4450,820]]},{f:'kwork',chance:0.6,pts:[[1250,2050],[1450,2000]]},{f:'kwork',chance:0.5,pts:[[4880,2340],[5150,2380]]},
    {f:'hollow',chance:0.9,pts:[[2330,4130],[2500,4250],[2400,4450]]},{f:'hollow',chance:0.8,pts:[[800,4050],[1000,4250],[700,4300]]},{f:'hollow',chance:0.8,pts:[[5350,4220],[5650,4220]]},{f:'hollow',chance:0.7,pts:[[4450,4000],[4550,4100]]},{f:'hollow',chance:0.7,pts:[[1900,3550],[2600,3360],[3900,3500]]},{f:'hollow',chance:0.6,pts:[[1500,4900],[2000,5100]]},
    {f:'nguard',chance:1,pts:[[2650,6150],[2500,6200],[2800,6200]]},{f:'nguard',chance:1,pts:[[5150,6250],[5000,6250],[5360,6230]]},{f:'nguard',chance:0.7,pts:[[3300,7500],[3700,7500]]}],zones:{camp:{x:2300,y:900,r:300,n:'KOMA 작업 캠프'},blast:{x:3500,y:650,r:160,n:'폭약 창고'},drill:{x:4600,y:800,r:220,n:'착암기 막장'},office1:{x:1350,y:2060,r:180,n:'갱도 사무소'},vein:{x:2400,y:4300,r:320,n:'결정 맥'},oldoff:{x:4450,y:4075,r:180,n:'옛 채굴 사무소'},flood:{x:850,y:4150,r:260,n:'침수 구역'},carts:{x:5500,y:4150,r:200,n:'광차 대기소'},refine:{x:1400,y:6425,r:200,n:'정제실'},ctrl:{x:2650,y:6125,r:180,n:'작업장 통제실'},vault:{x:5150,y:6225,r:180,n:'결정 보관고'},mother:{x:3500,y:7300,r:420,n:'모체 공동'},heli:{x:5900,y:7550,r:220,n:'헬기 수직갱'}},
   safes:[[1500,2100],[4600,4100],[5300,6300]],contN:60,caches:0,lootAdd:[['veinshard',2.2],['ledx',0.25],['gpu',0.3],['intel',0.8],['hdd',2],['usb',2],['labserum',0.8],['nvrec',0.6],['goldchain',0.8]],lootAddP:0.32,lootRich:1,/* 9막 맵: 병원보다 조금 더 (v193) */
@@ -3207,6 +3213,100 @@ const MAPS={
    let prev=new Map();const rs=[];for(let yy=0;yy<gh;yy++){const cur=new Map();let xx=0;while(xx<gw){if(gr[yy*gw+xx]){xx++;continue;}let x2=xx;while(x2<gw&&!gr[yy*gw+x2])x2++;const k=xx*100000+x2;const r=prev.get(k);if(r){r.h++;cur.set(k,r);}else{const nr={x:xx,y:yy,w:x2-xx,h:1};rs.push(nr);cur.set(k,nr);}xx=x2;}prev=cur;}
    for(const r of rs)wall(r.x*C,r.y*C,r.w*C,r.h*C,1);}},
 
+ nlab:{needQ:'cq1',n:'노바텍 제1 연구소',tag:'숲속 연구동 · 지하 실험층',mapSub:true,carve:1,noScav:1,static:1,theme:'white',lit:1,desc:'존 북쪽 숲속에 숨은 노바텍 제1 연구소. 처음부터 건물 안에서 시작해요. 1층 연구동(정문 로비·사무실·특별사업실·실험동·사육실·식당·하역장)과 지하 실험층을 계단과 화물 승강기로 오가요. 아직 전기가 들어와 있어서 하얗고 환해요. 그만큼 경비대도 나를 잘 봐요. 특별사업실과 시료 보관실은 열쇠가 있어야 열려요.',w:6400,h:7600,time:2400,ground:'yard',view:660,dark:0.62,botSight:560,
+  extDist:1600,pmcDist:1600,scavSafe:700,safe:900,roads:[],roadLines:[],scav:[],scavN:[0,0],pmcSq:[2,3],
+  stairs:[{n:'실험동 B 계단',a:[5600,1300],b:[5600,4400]},{n:'화물 승강기',a:[5300,2950],b:[4300,4400]},{n:'비상 계단',a:[3590,2850],b:[2200,4400]}],
+  spawns:[{x:5000,y:2300},{x:2200,y:2950},{x:1000,y:3000},{x:5500,y:780},{x:1200,y:950},{x:4250,y:2950}],
+  extracts:[{n:'정문 회전문',x:3200,y:600},{n:'하역장 화물문',x:5650,y:3050},{n:'서쪽 환기 덕트',x:480,y:3280},{n:'비상 수직갱',x:4430,y:6650},{n:'침수 배수로',x:650,y:7150}],
+  roam:[[3200,380],[1500,380],[4900,380],[480,1100],[5920,1100],[1650,1790],[3200,1790],[4900,1790],[480,2500],[3200,2050],[5920,2500],[1500,3280],[3200,3280],[4900,3280],[3200,900],[1300,1350],[4800,1350],[1250,2300],[2500,2300],[3900,2250],[5200,2500],
+   [1000,4400],[2600,4400],[4300,4400],[5600,4400],[1000,6000],[2600,6000],[3600,6000],[5080,6050],[480,5200],[5920,5200],[3600,5000],[4930,4800],[2200,6500],[3400,6500],[5400,6500]],
+  zones:{gate:{x:3200,y:820,r:170,n:'정문 로비 보안 검색대'},armory:{x:3600,y:1360,r:140,n:'보안 장비실'},main:{x:1500,y:1350,r:220,n:'본관 사무실'},spec:{x:4250,y:770,r:120,n:'특별사업실'},records:{x:950,y:770,r:130,n:'기록 보관실'},labA:{x:1250,y:2280,r:200,n:'실험동 A'},kennel:{x:1250,y:2920,r:160,n:'사육실'},labB:{x:4800,y:1350,r:220,n:'실험동 B'},power:{x:3940,y:2240,r:180,n:'기계 설비실'},dorm:{x:2500,y:2920,r:160,n:'숙직실'},cargo:{x:5200,y:2500,r:220,n:'하역장'},cafe:{x:2500,y:2280,r:180,n:'직원 식당'},
+   vault:{x:1050,y:4900,r:160,n:'시료 보관실'},iso:{x:2100,y:4900,r:180,n:'격리 병실'},reso:{x:3620,y:5200,r:260,n:'공명 실험실'},ctrl:{x:4930,y:4800,r:150,n:'실험 제어실'},server:{x:5580,y:4900,r:140,n:'서버실'},burn:{x:1100,y:6500,r:160,n:'폐기물 소각로'},koma:{x:2200,y:6500,r:180,n:'KOMA 대기실'},cool:{x:3420,y:6500,r:180,n:'냉각 설비실'},shaft:{x:4430,y:6500,r:140,n:'비상 수직갱'}},
+  groups:[{f:'nguard',chance:1,pts:[[3000,850],[3400,850],[3200,1050]]},{f:'nguard',chance:0.8,pts:[[1400,1350],[1700,1350]]},{f:'nguard',chance:0.8,pts:[[4700,1350],[5000,1450],[4850,1250]]},{f:'nguard',chance:0.6,pts:[[1200,2340],[1400,2340]]},{f:'nguard',chance:0.6,pts:[[5100,2400],[5300,2500]]},
+   {f:'nguard',chance:0.9,pts:[[3350,5200],[3900,5200],[3600,5450]]},{f:'nguard',chance:0.8,pts:[[4900,4800],[4950,4950]]},{f:'pmc',chance:0.7,pts:[[2100,6450],[2300,6500],[2050,6650]]},{f:'nguard',chance:0.6,pts:[[1000,6000],[1200,6000]]},{f:'nguard',chance:0.8,pts:[[3600,1300],[3720,1450]]},{f:'nguard',chance:0.6,pts:[[5590,4900],[5600,5100]]},{f:'nguard',chance:0.5,pts:[[2000,4650],[2300,4650]]},{f:'nguard',chance:0.5,pts:[[3300,6600],[3600,6650]]},{f:'nguard',chance:0.5,pts:[[2400,2150],[2700,2150]]},{f:'nguard',chance:0.5,pts:[[5300,6450],[5500,6450]]}],
+  safes:[[4480,560],[5140,560],[2340,540],[640,1580],[1240,2580],[5700,5000],[1540,6800],[5940,6200]],safeMore:1,contN:84,
+  zoneLoot:[{x:600,y:4560,w:900,h:700,p:0.25,items:[['crysamp',0.6],['echodrive',1.2],['nvrec',2.5],['labserum',2.5],['biomon',1],['veinshard',1.5]]},{x:3950,y:520,w:600,h:500,p:0.2,items:[['intel',3],['usb',2],['nvrec',2],['btc',0.4],['rolex',0.8]]}],
+  lootAdd:[['nvrec',1.2],['labserum',1.5],['biomon',0.8],['echodrive',0.4],['usb',2],['hdd',2],['intel',1],['gpu',0.3],['ledx',0.2],['cms',1.2],['grizzly',1]],lootAddP:0.1,lootRich:1,caches:0,
+  build(wall,B,cover,cont,door){const O=[];
+   const R=(x,y,w,h,n)=>{O.push([x,y,w,h]);if(n)B(x,y,w,h,'-',n);return{x,y,w,h};};
+   const D=(x,y,w,h)=>{O.push([x,y,w,h]);B(x,y,w,h,'-','');};
+   // ===== 1층 연구동 =====
+   R(400,300,5600,160,'북쪽 복도');R(400,1700,5600,180,'1층 중앙 복도');R(400,3200,5600,160,'남쪽 복도');
+   R(400,460,160,1240,'서쪽 복도');R(5840,460,160,1240,'동쪽 복도');R(400,1880,160,1320,'서쪽 복도');R(5840,1880,160,1320,'동쪽 복도');R(3120,1880,160,320,'중앙 연결 복도');
+   // 북쪽 줄
+   R(600,520,700,500,'기록 보관실');D(900,460,90,60);for(const x of[640,780,920,1060])cover(x,580,40,300,'shelf');
+   R(1340,520,520,500,'회의실');D(1550,460,90,60);cover(1420,640,360,90,'table');cover(1420,880,120,40,'counter');
+   R(1900,520,560,500,'정문 경비실');D(2460,720,40,90);cover(1940,560,220,34,'counter');cover(2300,700,40,120,'elec');cover(1950,900,140,46,'desk');
+   R(2500,520,1400,480,'정문 로비');D(3150,460,100,60);R(3130,1000,140,700,'로비 복도');cover(2700,760,800,50,'counter');cover(3060,900,40,40,'barrier');cover(3300,900,40,40,'barrier');
+   R(3330,1080,570,560,'보안 장비실');D(3270,1300,60,100);for(const x of[3380,3520,3660])cover(x,1120,40,300,'shelf');cover(3780,1450,90,90,'elec');
+   R(3950,520,600,500,'특별사업실');D(3900,700,50,90);door(3900,700,50,90,'k_spec','특별사업실');cover(4100,620,220,80,'desk');for(const x of[4000,4100])cover(x,940,40,60,'shelf');
+   R(4600,520,600,500,'임원실');D(4850,460,90,60);cover(4700,650,200,70,'table');cover(5000,600,120,46,'desk');
+   R(5250,520,550,500,'비품 창고');D(5480,460,90,60);for(const x of[5290,5430,5570])cover(x,580,40,300,'shelf');
+   R(600,1080,1800,560,'본관 사무실');D(1400,1640,100,60);for(let x=700;x<=2200;x+=300)for(const y of[1180,1400])cover(x,y,160,50,'desk');
+   R(2450,1080,650,560,'복사실');D(2700,1640,100,60);cover(2500,1120,300,40,'counter');cover(2900,1300,90,90,'machine');
+   R(3950,1080,1850,560,'실험동 B');D(4800,1640,100,60);for(const x of[4050,4500,4950])cover(x,1150,320,130,'machine');for(const y of[1400,1530])cover(4050,y,900,30,'counter');B(5480,1180,300,300,'-','실험동 B 계단실');
+   // 남쪽 줄
+   R(600,1940,1300,700,'실험동 A');D(1200,1880,100,60);for(const y of[2040,2240,2440])cover(700,y,700,34,'counter');cover(1550,2000,250,140,'machine');
+   R(600,2700,1300,440,'사육실');D(560,2850,40,90);for(const x of[650,820,990,1160,1330,1500,1670])cover(x,2740,120,120,'crate');
+   R(1960,1940,1100,700,'직원 식당');D(2500,1880,100,60);for(const[x,y]of[[2050,2050],[2300,2050],[2550,2050],[2800,2050],[2050,2300],[2300,2300],[2550,2300],[2800,2300]])cover(x,y,140,60,'table');cover(2000,2520,500,40,'counter');
+   R(1960,2700,1100,440,'숙직실');D(2500,3140,100,60);for(const x of[2000,2240,2480,2720])cover(x,2740,60,110,'bed');cover(2950,3000,90,90,'locker');
+   R(3340,1940,1200,600,'기계 설비실');D(3280,2000,60,100);for(const[x,y]of[[3420,2020],[3720,2020],[4020,2020],[3420,2300]])cover(x,y,220,140,'machine');
+   R(4600,1940,1200,1200,'하역장');D(5200,1880,100,60);D(5800,2600,40,100);cover(4700,2050,240,70,'container');cover(4700,2350,70,240,'container');cover(5000,2700,200,80,'car');cover(5450,2100,90,90,'crate');cover(5600,2300,60,60,'pallet');B(5200,2850,250,250,'-','화물 승강기');
+   R(3340,2600,500,540,'비상 계단실');D(3550,3140,100,60);
+   R(3900,2600,640,540,'환기 기계실');D(4150,3140,100,60);cover(3950,2650,240,120,'machine');cover(4300,2650,200,100,'machine');
+   R(400,3360,220,120,'서쪽 환기 덕트');
+   // ===== 지하 실험층 =====
+   R(400,4300,5600,200,'지하 북쪽 복도');R(400,5900,5600,200,'지하 중앙 복도');R(400,4500,160,1400,'지하 서쪽 복도');R(5840,4500,160,1400,'지하 동쪽 복도');
+   R(600,4560,900,700,'시료 보관실');D(1000,4500,100,60);door(1000,4500,100,60,'k_sample','시료 보관실');for(const y of[4660,4820,4980])cover(680,y,600,30,'shelf');
+   R(1560,4560,1100,700,'격리 병실');D(2050,4500,100,60);D(2050,5260,100,640);for(const x of[1850,2150,2450])wall(x,4760,T,500);for(const[a,b]of[[1576,1660],[1740,1960],[2040,2260],[2340,2560]])wall(a,4760,b-a,T);for(const x of[1620,1920,2220])cover(x,4900,60,110,'bed');
+   R(2720,4560,1800,1300,'공명 실험실');D(3500,4500,120,60);D(3500,5860,120,40);cover(3420,5050,400,300,'machine');for(const[x,y]of[[2870,4700],[4220,4700],[2870,5600],[4220,5600]])cover(x,y,150,100,'elec');cover(3220,4800,30,180,'counter');cover(3990,4800,30,180,'counter');
+   R(4580,4560,700,500,'실험 제어실');D(4900,4500,100,60);cover(4640,4620,500,40,'counter');cover(4640,4860,200,40,'desk');
+   R(5340,4560,480,700,'서버실');D(5550,4500,100,60);D(5550,5260,100,640);for(const x of[5390,5510,5630])cover(x,4640,50,480,'shelf');cover(5730,4640,60,200,'elec');
+   R(600,6160,1000,700,'폐기물 소각로');D(1050,6100,100,60);D(1000,6860,100,140);cover(750,6360,300,250,'boiler');cover(1200,6360,200,120,'machine');
+   R(1660,6160,1100,700,'KOMA 대기실');D(2150,6100,100,60);for(const x of[1720,1920,2120,2320])cover(x,6220,140,34,'locker');cover(1860,6560,300,60,'table');
+   R(2820,6160,1200,700,'냉각 설비실');D(3350,6100,100,60);for(const x of[2920,3270,3620])cover(x,6310,200,160,'boiler');
+   R(4080,6160,700,700,'비상 수직갱');D(4380,6100,100,60);
+   R(4840,6160,1160,700,'지하 창고');D(5350,6100,100,60);for(const y of[6310,6560])cover(4940,y,500,34);cover(5600,6260,120,90,'crate');
+   // 긴 복도 시야 끊기: 엇갈린 기둥 (엄폐물은 시야를 못 막아서 벽으로)
+   for(const[x,y,h]of[[1250,300,88],[2800,300,88],[5150,300,88],[2200,372,88],[4000,372,88],
+    [900,1700,96],[2100,1700,96],[4300,1700,96],[5500,1700,96],[1700,1784,96],[2950,1784,96],[4500,1784,96],[5650,1784,96],
+    [2000,3200,88],[3900,3200,88],[5300,3200,88],[1200,3272,88],[2900,3272,88],[4800,3272,88],
+    [1500,4300,104],[2800,4300,104],[3800,4300,104],[5100,4300,104],[1700,4396,104],[3100,4396,104],[4600,4396,104],[5300,4396,104],[700,4396,104],[3700,372,88],[600,300,88],[1700,372,88],[4700,372,88],[5600,372,88],[800,3200,88],[3500,3272,88],[5700,3272,88],[3500,1700,96],[700,1784,96],[4050,1784,96],
+    [1500,5900,104],[2700,5900,104],[4200,5900,104],[5000,5900,104],[700,5996,104],[1800,5996,104],[3000,5996,104],[4700,5996,104],[5700,5996,104]])wall(x,y,60,h);
+   R(400,7000,1400,300,'침수 배수로');
+   for(const c of[[1300,5950,60,60,'crate'],[2500,6000,60,40,'barrel'],[4600,5950,60,60,'crate'],[5600,6020,60,40,'barrel'],[3300,4360,60,60,'crate'],[1700,4380,60,40,'pallet'],[1500,1760,60,60,'crate'],[4300,1780,60,40,'barrel'],[2000,3240,60,60,'crate'],[5000,350,60,60,'pallet']])cover(...c);
+   for(const c of[
+    ['file',620,540,0,1],['file',1240,540],['file',620,960],['desk',1360,540],['file',1800,960],
+    ['desk',1920,540],['weapon',2400,540,0,1],['jacket',2400,960],
+    ['desk',2520,540],['file',3840,540],['jacket',2520,940],['military',3840,1100],['weapon',3840,1580],['elec',3420,1580],
+    ['desk',3970,540,1,1],['file',4490,960,1,1],['file',3970,960,0,1],
+    ['desk',4620,540],['file',5140,960],['wood',5270,540],['toolbox',5740,540],['medbag',5740,960],
+    ['desk',620,1100],['file',2340,1100],['desk',1400,1580],['jacket',620,1580],['file',2340,1580],['elec',2470,1100],['file',3040,1580],
+    ['elec',3970,1100],['elec',5400,1100],['desk',3970,1580],['file',5400,1580],['toolbox',4400,1580],
+    ['med',620,1960],['medbag',1840,1960],['med',620,2580],['medbag',1840,2580],['file',1500,2580],
+    ['ration',620,2720],['wood',1840,3080],['medbag',1300,3080],
+    ['ration',1980,1960],['ration',3000,1960],['ration',2560,2580],['jacket',3000,2580],
+    ['jacket',1980,2720],['ration',3000,3080],['jacket',2300,3080],['medbag',2700,3080],
+    ['toolbox',3360,2480],['elec',4480,1960],['toolbox',4480,2480],
+    ['wood',4620,1960],['toolbox',5740,1960],['military',4620,3080],['wood',5000,3080],['toolbox',5740,2900],
+    ['toolbox',3360,2620],['elec',3920,3080],['toolbox',4480,2620],
+    ['elec',620,4580,1,1],['med',1440,4580,1,1],['elec',620,5200,0,1],['medbag',1440,5200,0,1],
+    ['medbag',1580,4580],['med',2600,4580],['medbag',1650,5200],['file',1950,5200],['jacket',2250,5200],
+    ['elec',2740,4580],['elec',4460,4580],['toolbox',2740,5800],['elec',4460,5800],['file',3560,4580],
+    ['desk',4600,5000],['file',5220,4580],['elec',5220,5000],
+    ['elec',5360,5210],['elec',5740,4880],['elec',5740,5210],['file',5560,5210],
+    ['toolbox',620,6180],['wood',1540,6180],['toolbox',620,6800],
+    ['military',1680,6180,1,1],['weapon',2700,6180,1,1],['military',2700,6800],['weapon',1680,6800],['ration',2150,6800],
+    ['toolbox',2840,6180],['elec',3960,6180],['toolbox',3960,6800],
+    ['wood',4100,6180],['toolbox',4720,6800],
+    ['wood',4860,6180],['toolbox',5940,6180],['wood',4860,6800],['military',5940,6800],['elec',5500,6800],
+    ['wood',1700,7020],['toolbox',1000,7240]])cont(...c);
+   // ===== 비어 있는 곳을 모두 막기 =====
+   const C=10,gw=Math.ceil(M.w/C),gh=Math.ceil(M.h/C),gr=new Uint8Array(gw*gh);
+   for(const[x,y,w,h]of O)for(let yy=Math.floor(y/C);yy<Math.ceil((y+h)/C);yy++)for(let xx=Math.floor(x/C);xx<Math.ceil((x+w)/C);xx++)if(xx>=0&&yy>=0&&xx<gw&&yy<gh)gr[yy*gw+xx]=1;
+   let prev=new Map();const rs=[];
+   for(let yy=0;yy<gh;yy++){const cur=new Map();let xx=0;while(xx<gw){if(gr[yy*gw+xx]){xx++;continue;}let x2=xx;while(x2<gw&&!gr[yy*gw+x2])x2++;const k=xx*100000+x2;const r=prev.get(k);if(r){r.h++;cur.set(k,r);}else{const nr={x:xx,y:yy,w:x2-xx,h:1};rs.push(nr);cur.set(k,nr);}xx=x2;}prev=cur;}
+   for(const r of rs)wall(r.x*C,r.y*C,r.w*C,r.h*C,1);}},
 };
 for(const k in MAPS)MAPS[k].key=k;
 let M=MAPS.outskirts;
@@ -3282,7 +3382,7 @@ function buildMap(){const g=G;const wall=(x,y,w,h,v)=>g.walls.push(v?{x,y,w,h,v:
  for(const k in groups){const gl=shuffle(groups[k].slice());let n=gl.length*keep;n=Math.floor(n)+(Math.random()<n-Math.floor(n)?1:0);if(gl.length>=2&&keep>0.3)n=Math.max(1,n);for(const c of gl.slice(0,n))mkCont(c.type,c.x,c.y,c.extra);}
  if(G.scav)for(const c of g.conts)c.grid.items=c.grid.items.filter(i=>ITEMS[i.id].quest||Math.random()<0.45);
  g.obs=[...g.walls,...g.cover,...g.conts,...g.tblk,...g.bord];placeExtras(g,mkCont);
- for(const c of g.cover)c.k=c.k||coverKind(c);for(const f of g.floors)f.mat=floorMat(f.name);genDecor();if(g.decor_x)G.decor.push(...g.decor_x);makeGround();if(M.carve&&!g.preview)makeVoidC();}
+ for(const c of g.cover)c.k=c.k||coverKind(c);for(const f of g.floors)f.mat=M.theme==='white'?whiteMat(f.name):floorMat(f.name);genDecor();if(g.decor_x)G.decor.push(...g.decor_x);makeGround();if(M.carve&&!g.preview)makeVoidC();}
 // ===== 지형: 강·다리·여울·울타리·숲 가장자리·랜드마크·은닉처·야영지 =====
 function crPts(P,step){const o=[];for(let i=0;i<P.length-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)];const n=Math.max(1,Math.ceil(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/step));
  for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t,f=(a,b,c,d)=>0.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);o.push([f(p0[0],p1[0],p2[0],p3[0]),f(p0[1],p1[1],p2[1],p3[1])]);}}o.push(P[P.length-1]);return o;}
@@ -3898,9 +3998,9 @@ function drawReso(px,py){const r=G.reso,k=r.t/r.T,fade=Math.max(0,Math.min(1,r.t
  ctx.restore();}
 // ===== 실내 맵(carve): 막힌 곳을 검게 · 계단실 · 벽이 많은 맵용 빠른 시야 검사 =====
 function makeVoidC(){const S4=4,c=document.createElement('canvas');c.width=Math.ceil(M.w/S4);c.height=Math.ceil(M.h/S4);const x=c.getContext('2d');x.scale(1/S4,1/S4);
- x.fillStyle='#6b7178';for(const w of G.walls)if(w.v)x.fillRect(w.x-7,w.y-7,w.w+14,w.h+14);
- x.fillStyle='#2b2f34';for(const w of G.walls)if(w.v)x.fillRect(w.x-3,w.y-3,w.w+6,w.h+6);
- x.fillStyle='#07080a';for(const w of G.walls)if(w.v)x.fillRect(w.x,w.y,w.w,w.h);G.voidC=c;}
+ const WT=M.theme==='white';x.fillStyle=WT?'#f4f6f7':'#6b7178';for(const w of G.walls)if(w.v)x.fillRect(w.x-7,w.y-7,w.w+14,w.h+14);
+ x.fillStyle=WT?'#c4cacf':'#2b2f34';for(const w of G.walls)if(w.v)x.fillRect(w.x-3,w.y-3,w.w+6,w.h+6);
+ x.fillStyle=WT?'#9aa2a8':'#07080a';for(const w of G.walls)if(w.v)x.fillRect(w.x,w.y,w.w,w.h);G.voidC=c;}
 const WGC=160;function wallGrid(){if(G._wg===G.walls&&G._wgn===G.walls.length)return G._wgm;const m=new Map();for(const b of G.walls){const x0=Math.floor(b.x/WGC),x1=Math.floor((b.x+b.w)/WGC),y0=Math.floor(b.y/WGC),y1=Math.floor((b.y+b.h)/WGC);
  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=y*4096+x;let a=m.get(k);if(!a)m.set(k,a=[]);a.push(b);}}G._wg=G.walls;G._wgn=G.walls.length;G._wgm=m;G._wst=(G._wst||1);return m;}
 function losGrid(ax,ay,bx,by){const m=wallGrid(),dx=bx-ax,dy=by-ay,st=++G._wst;let cx=Math.floor(ax/WGC),cy=Math.floor(ay/WGC);const tx=Math.floor(bx/WGC),ty=Math.floor(by/WGC);
@@ -4584,12 +4684,16 @@ function initPats(){if(VIS.pat)return;const P_={},R=srnd(7);
  P_.plank=mkPat(96,120,(x,w,h)=>{for(let c=0;c<4;c++){x.fillStyle=['#3e3022','#46352400','#3a2c1f','#433324'][c]||'#41322a';x.fillStyle=['#3e3022','#463524','#3a2c1f','#433324'][c];x.fillRect(c*24,0,24,h);x.fillStyle='rgba(0,0,0,.45)';x.fillRect(c*24+23,0,1,h);for(let k=0;k<6;k++){x.fillStyle='rgba(255,220,170,.05)';x.fillRect(c*24+R()*22,R()*h,1,R()*30+10);}x.fillStyle='rgba(0,0,0,.5)';x.fillRect(c*24+5,(c*37)%h,2,2);x.fillRect(c*24+17,(c*37)%h,2,2);}});
  P_.tile=mkPat(64,64,(x,w,h)=>{x.fillStyle='#4a4b47';x.fillRect(0,0,w,h);x.fillStyle='#41423e';x.fillRect(0,0,32,32);x.fillRect(32,32,32,32);noise(x,w,h,120,0,40,0.12);x.strokeStyle='rgba(0,0,0,.4)';x.lineWidth=1;x.beginPath();for(let i=0;i<=64;i+=32){x.moveTo(i+.5,0);x.lineTo(i+.5,h);x.moveTo(0,i+.5);x.lineTo(w,i+.5);}x.stroke();});
  P_.metal=mkPat(48,48,(x,w,h)=>{x.fillStyle='#3b3e41';x.fillRect(0,0,w,h);x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=2;const d=(cx,cy,a)=>{x.save();x.translate(cx,cy);x.rotate(a);x.beginPath();x.moveTo(-4,0);x.lineTo(4,0);x.stroke();x.restore();};for(let yy=0;yy<2;yy++)for(let xx=0;xx<2;xx++){d(xx*24+6,yy*24+6,0.78);d(xx*24+18,yy*24+18,-0.78);}x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=1;x.strokeRect(.5,.5,w,h);});
+ P_.labtile=mkPat(64,64,(x,w,h)=>{x.fillStyle='#dfe3e6';x.fillRect(0,0,w,h);x.fillStyle='#d6dbdf';x.fillRect(0,0,32,32);x.fillRect(32,32,32,32);noise(x,w,h,90,150,210,0.08);x.strokeStyle='rgba(120,130,138,.45)';x.lineWidth=1;x.beginPath();for(let i=0;i<=64;i+=32){x.moveTo(i+.5,0);x.lineTo(i+.5,h);x.moveTo(0,i+.5);x.lineTo(w,i+.5);}x.stroke();}); // 연구소: 흰 타일
+ P_.labvinyl=mkPat(128,128,(x,w,h)=>{x.fillStyle='#cfd6da';x.fillRect(0,0,w,h);noise(x,w,h,500,120,200,0.07);x.fillStyle='rgba(255,255,255,.18)';x.fillRect(0,0,w,2);x.strokeStyle='rgba(110,122,130,.3)';x.lineWidth=1;x.strokeRect(.5,.5,w,h);});
+ P_.labconc=mkPat(160,160,(x,w,h)=>{x.fillStyle='#b4babe';x.fillRect(0,0,w,h);noise(x,w,h,900,60,180,0.07);x.strokeStyle='rgba(60,66,72,.25)';x.lineWidth=1.5;x.strokeRect(.75,.75,w,h);x.fillStyle='rgba(210,180,40,.35)';x.fillRect(0,0,w,4);});
  P_.asphalt=mkPat(128,128,(x,w,h)=>{x.fillStyle='#2a2b29';x.fillRect(0,0,w,h);noise(x,w,h,1500,20,90,0.3);});
  P_.yard=mkPat(160,160,(x,w,h)=>{x.fillStyle='#262722';x.fillRect(0,0,w,h);for(let i=0;i<1700;i++){const v=R()*70+30|0;x.fillStyle=`rgba(${v},${v-4},${v-12},${R()*0.3})`;x.fillRect(R()*w,R()*h,R()*2+1,R()*2+1);}});
  P_.roof=mkPat(40,24,(x,w,h)=>{x.fillStyle='#2e2723';x.fillRect(0,0,w,h);x.fillStyle='rgba(0,0,0,.4)';x.fillRect(0,11,w,2);x.fillRect(0,23,w,1);x.fillRect(10,0,1,12);x.fillRect(30,12,1,12);x.fillStyle='rgba(255,255,255,.035)';x.fillRect(0,0,w,2);x.fillRect(0,13,w,2);});
  P_.roofM=mkPat(18,64,(x,w,h)=>{x.fillStyle='#2b3033';x.fillRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.05)';x.fillRect(2,0,4,h);x.fillStyle='rgba(0,0,0,.35)';x.fillRect(12,0,3,h);});
  VIS.pat=P_;}
 const FLOOR_MAT=[['병실','tile'],['진료','tile'],['로비','tile'],['응급','tile'],['병동','tile'],['수술','tile'],['회복','tile'],['약제','tile'],['원무','tile'],['중앙 홀','tile'],['처치','tile'],['영안','tile'],['냉동','metal'],['기계','metal'],['격리','tile'],['관찰','tile'],['당직','tile'],['휴게','tile'],['의국','tile'],['기록','tile'],['비품','concrete'],['1층','tile'],['지하 복도','concrete'],['쇼핑몰','tile'],['마트','tile'],['매장','tile'],['약국','tile'],['푸드코트','tile'],['총포사','wood'],['보안실','tile'],['관리실','tile'],['하역','metal'],['공구','concrete'],['컨테이너','metal'],['생산','metal'],['보일러','metal'],['제어','tile'],['식당','tile'],['사무','tile'],['주유','tile'],['상점','tile'],['기숙','wood'],['주택','wood'],['오두막','plank'],['헛간','plank'],['공장','metal']];
+const whiteMat=n=>/하역|기계|환기|창고|소각|냉각|수직갱|배수로|계단|승강기/.test(n||'')?'labconc':/복도|로비|식당|숙직|회의|임원|사무|경비|복사|보안|기록|특별/.test(n||'')?'labvinyl':'labtile';
 const floorMat=n=>{for(const[k,m]of FLOOR_MAT)if(n&&n.includes(k))return m;return'concrete';};
 const roofMetal=n=>/공장|창고|생산|보일러|화물|보관|하역|컨테이너/.test(n||'');
 function floorAt(x,y){let b=null;for(const f of G.floors)if(x>=f.x&&x<=f.x+f.w&&y>=f.y&&y<=f.y+f.h&&(!b||f.w*f.h<b.w*b.h))b=f;return b;}
@@ -4606,7 +4710,7 @@ function genDecor(){const D=[],A=M.w*M.h,yard=M.ground==='yard';
  else{put('weed',A/130000,out,[5,9]);put('oil',A/280000,out,[14,30]);put('debris',A/120000,out,[4,9]);put('pallet_d',A/700000,out,[18,22]);put('barrel',A/300000,out,[8,10]);put('tire',A/400000,out,[8,11]);}
  put('puddle',A/(yard?380000:450000),out,[16,34]);put('trash',A/(yard?380000:300000),out,[4,8]);
  put('crack',A/(yard?260000:220000),(x,y,r)=>onRoad(x,y)||(yard&&out(x,y,r)),[12,26]);
- put('stain',A/110000,ind,[10,24]);put('paper',A/220000,ind,[4,7]);put('debris',A/260000,ind,[3,7]);
+ put('stain',A/(M.theme==='white'?600000:110000),ind,[10,24]);put('paper',A/(M.theme==='white'?120000:220000),ind,[4,7]); /* 하얀 연구소는 얼룩이 적고 서류가 더 흩어짐 */put('debris',A/260000,ind,[3,7]);
  D.sort((a,b)=>(a.k==='tree')-(b.k==='tree'));G.decor=D;G.casings=[];G.holes=[];}
 function drawDecor(d){const r=d.r;ctx.save();ctx.translate(d.x,d.y);ctx.rotate(d.rot);
  switch(d.k){
@@ -4742,7 +4846,7 @@ function render(){ctx.setTransform(dpr*Z,0,0,dpr*Z,0,0);
  if(near){ctx.strokeStyle='#e8d38a';ctx.lineWidth=2;if(near.r){ctx.beginPath();ctx.arc(near.x,near.y,near.r+4,0,Math.PI*2);ctx.stroke();}else ctx.strokeRect(near.x-3,near.y-3,near.w+6,near.h+6);
   ctx.fillStyle='#e8d38a';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText(near.name,near.r?near.x:near.x+near.w/2,(near.r?near.y-near.r:near.y)-8);}
  if(G.voidC){const q=4;ctx.drawImage(G.voidC,Math.max(0,cam.x/q),Math.max(0,cam.y/q),CW/q,CH/q,Math.max(0,cam.x),Math.max(0,cam.y),CW,CH);}ctx.fillStyle='rgba(0,0,0,.35)';for(const w of G.walls)if(!w.door&&!w.v&&inView(w.x,w.y,w.w,w.h))ctx.fillRect(w.x+3,w.y+4,w.w,w.h);
- for(const w of G.walls){if(w.door||w.v||!inView(w.x,w.y,w.w,w.h))continue;if(M.key==='fortress'&&Math.max(w.w,w.h)>=700){drawRampart(w);continue;}ctx.fillStyle='#34373a';ctx.fillRect(w.x,w.y+w.h,w.w,6);ctx.fillStyle='#565a5e';ctx.fillRect(w.x,w.y,w.w,w.h);ctx.fillStyle='#71767b';ctx.fillRect(w.x,w.y,w.w,Math.min(3,w.h));ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(w.x,w.y+w.h-2,w.w,2);}
+ for(const w of G.walls){if(w.door||w.v||!inView(w.x,w.y,w.w,w.h))continue;if(M.key==='fortress'&&Math.max(w.w,w.h)>=700){drawRampart(w);continue;}const WT=M.theme==='white';ctx.fillStyle=WT?'#8e979e':'#34373a';ctx.fillRect(w.x,w.y+w.h,w.w,6);ctx.fillStyle=WT?'#e8ebed':'#565a5e';ctx.fillRect(w.x,w.y,w.w,w.h);ctx.fillStyle=WT?'#ffffff':'#71767b';ctx.fillRect(w.x,w.y,w.w,Math.min(3,w.h));ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(w.x,w.y+w.h-2,w.w,2);}
  for(const d of G.doors||[])if(inView(d.x,d.y,d.w,d.h))drawDoor(d);drawStairs();if(G.lab)labDraw();if(M.slowZones)drawSlowZones();
  if(G.holes){ctx.fillStyle='rgba(10,10,10,.75)';for(const h of G.holes)if(inView(h.x,h.y,1,1)){ctx.beginPath();ctx.arc(h.x,h.y,1.6,0,7);ctx.fill();}}
  for(const e of G.bots){if(e.body.dead||!canSee(e))continue;const F=FACTIONS[e.f];
@@ -4798,7 +4902,7 @@ function mapPreview(key){const sG=G,sM=M,sP=P,sC=ctx,sx=cam.x,sy=cam.y,sW=CW,sH=
   for(const f of G.floors){ctx.fillStyle=VIS.pat[f.mat||'concrete'];ctx.fillRect(f.x,f.y,f.w,f.h);}
   for(const d of G.decor)if(d.k!=='tree'&&d.k!=='bush')drawDecor(d);
   for(const c of G.cover)drawCover(c);drawFences();drawLandmarks('mid');for(const d of G.decor)if(d.k==='tree'||d.k==='bush')drawDecor(d);drawEdge();
-  for(const w of G.walls){if(w.door)continue;if(w.v){ctx.fillStyle='#07080a';ctx.fillRect(w.x,w.y,w.w,w.h);continue;}if(M.key==='fortress'&&Math.max(w.w,w.h)>=700){drawRampart(w);continue;}ctx.fillStyle='#34373a';ctx.fillRect(w.x,w.y+w.h,w.w,6);ctx.fillStyle='#565a5e';ctx.fillRect(w.x,w.y,w.w,w.h);}
+  const WT=M.theme==='white';for(const w of G.walls){if(w.door)continue;if(w.v){ctx.fillStyle=WT?'#9aa2a8':'#07080a';ctx.fillRect(w.x,w.y,w.w,w.h);continue;}if(M.key==='fortress'&&Math.max(w.w,w.h)>=700){drawRampart(w);continue;}ctx.fillStyle=WT?'#8e979e':'#34373a';ctx.fillRect(w.x,w.y+w.h,w.w,6);ctx.fillStyle=WT?'#e8ebed':'#565a5e';ctx.fillRect(w.x,w.y,w.w,w.h);}
   for(const d of G.doors||[])drawDoor(d);drawStairs();drawLandmarks('over');
   ctx.textAlign='center';ctx.lineJoin='round';const lab=(t,x,y,px,col)=>{ctx.font=`bold ${px}px sans-serif`;const hw=ctx.measureText(t).width/2+8;x=clamp(x,hw,M.w-hw);ctx.lineWidth=px/3.2;ctx.strokeStyle='rgba(0,0,0,.8)';ctx.strokeText(t,x,y);ctx.fillStyle=col;ctx.fillText(t,x,y);};
   for(const e of M.extracts){ctx.beginPath();ctx.arc(e.x,e.y,70,0,7);ctx.fillStyle='rgba(95,208,106,.15)';ctx.fill();ctx.strokeStyle='#5fd06a';ctx.lineWidth=5;ctx.stroke();lab(e.n,e.x,e.y<200?e.y+110:e.y-88,34,'#9fe8a8');}
@@ -5057,7 +5161,8 @@ const PATCHES=[ // 오래된 것 → 최신. 못 본 소식을 모두 모아 보
  {id:'2026-12-07l',items:[['쇼핑몰 확장','쇼핑몰이 세 배쯤 넓어졌어요(레이드 34분). 동쪽에 신관(영화관·백화점·금은방 금고실·게임 센터·전자 대형점·푸드홀·서점)이 연결 통로로 이어지고, 남쪽에 주차 빌딩·버스 터미널·패스트푸드 식당·주유소·자동차 매장·물류 창고·공사장이 생겼어요.'],['쇼핑몰 탈출구 바뀜','남쪽 주차장 출구·동쪽 서비스 도로는 없어졌어요. 새 탈출구: 동쪽 고속도로 진입로, 동쪽 램프, 남쪽 버스 정류장, 남동 공사장. 남서 배수로는 맵 남서쪽 끝으로 옮겼어요.'],['일직선 복도','본관과 신관 복도에 기둥·광고판을 엇갈리게 세워서 끝에서 끝까지 한 번에 보이지 않아요. 마무치도 판마다 다른 곳에서 시작해요.'],['쇼핑몰 전리품','작은 값나가는 물건(금목걸이·현금·USB 등)이 조금 더 나와요. 신관 금은방 금고실은 새 열쇠가 필요해요(마요 퀘스트 「백화점」 보상).'],['공장 낮 밝기','공장 건물 밖은 이제 외곽 마을처럼 낮엔 밝고 밤엔 어두워요. 건물 안은 그대로 늘 어두워요. 쇼핑몰도 같아요.'],['새 퀘스트','쇼핑몰 새 구역 일반 퀘스트 11개가 생겼어요.'],['적 움직임','넓은 맵에서 적이 먼 길을 못 찾고 서 있던 문제를 고쳤고, 좁은 문틀·선반 사이에 덜 걸려요.'],['공백자','공백자가 환자복 차림으로 바뀌었어요. 1호는 더 눈에 띄어요.']]},
  {id:'2026-12-07m',items:[['검문 요새 확장','요새가 세 배쯤 넓어졌어요(레이드 35분). 강 건너 북동쪽에 비행장(헬기 격납고·관제탑·탄약고), 남동쪽에 레이더 기지·사격장·야전 의무실·전차 정비창·연병장·훈련장, 남서쪽에 버려진 마을 「노브카」·장교 숙소·포병 진지가 생겼어요. 로그 경비조도 새 구역마다 있어요.'],['요새 탈출구 바뀜','남쪽 검문소는 맵 남쪽 끝으로 옮겼고, 동쪽 철조망 틈은 없어졌어요. 새 탈출구: 활주로 끝, 동쪽 도로, 남동 숲길.'],['요새 전리품','군용 소품(군용 지도·무전기·쌍안경·수류탄·기밀 문서 등)이 조금 더 나와요. 비행장 탄약고는 새 열쇠가 필요해요(후카 퀘스트 「탄약고 열쇠」).'],['새 퀘스트','요새 새 구역 일반 퀘스트 10개가 생겼어요.'],['병원 전리품','병원 상자에 물건이 하나씩 더 들어 있고, 비싼 의료품(CMS·그리즐리·드물게 LEDX)과 환자 소지품(금목걸이·현금·롤렉스)이 더 자주 나와요. 공백자도 가끔 소지품을 지니고 있어요.']]},
  {id:'2026-12-07n',items:[['도트 vs 배율 조준경','조준에 들어가는 시간이 생겼어요. 도트·홀로·코브라는 0.1초 안팎으로 바로 모이고 지향 사격(조준 없이 쏘기)도 7~12% 정확해져요. 배율 조준경은 0.3~0.45초 걸려요. 배율 조준경으로 조준하면 옆쪽이 30% 덜 보이고, 조준한 채 걷기가 느리고 더 흔들려요. 가까운 실내는 도트, 먼 거리는 배율 조준경이 유리해요.'],['장전','가방 속 탄약통 같은 보관함에 넣어 둔 탄으로도 장전돼요. 전에는 보관함 안 탄을 못 찾아 장전이 안 됐어요.'],['기관단총·권총','권총탄(9x19·9x18)은 25m 밖부터 피해와 관통이 줄고, 45m쯤부터는 크게 약해져요. 기관단총은 조준해도 소총보다 덜 모여요. 멀리서는 소총이 유리해요.'],['아이콘','결정 시료·실험 데이터·생체 모니터·혈청·퓨즈·승강기 카드·결정 맥 파편·양날 도끼·플레셰트탄과 여러 퀘스트 문서에 아이콘이 비어 있던 걸 채웠어요.'],['병원 금고','병원 기계실 근처 금고 하나가 벽 속에 박혀 있어 열 수 없던 문제를 고쳤어요.'],['적 순찰','공장·쇼핑몰에서 적이 물건 사이에 끼어 순찰하던 지점 몇 곳을 옮겼어요.']]},
- {id:'2026-12-07o',items:[['제2 갱도 전리품','제2 갱도 상자에 물건이 하나씩 더 들어 있고, 결정 맥 파편·기밀 문서·실험 기록철 같은 값나가는 작은 물건이 더 자주 나와요. 이제 병원보다 조금 더 벌어요.'],['업데이트 소식','며칠 만에 들어오면 그동안 못 본 업데이트 소식을 한 번에 모아서 보여 줘요.']]}];
+ {id:'2026-12-07o',items:[['제2 갱도 전리품','제2 갱도 상자에 물건이 하나씩 더 들어 있고, 결정 맥 파편·기밀 문서·실험 기록철 같은 값나가는 작은 물건이 더 자주 나와요. 이제 병원보다 조금 더 벌어요.'],['업데이트 소식','며칠 만에 들어오면 그동안 못 본 업데이트 소식을 한 번에 모아서 보여 줘요.']]},
+ {id:'2026-12-07p',items:[['챕터 3 시작','제2 갱도 이야기(10막)를 끝내면 챕터 3 「벨로보 개발 지주」 11막이 열려요. 새 맵 「노바텍 제1 연구소」: 처음부터 건물 안에서 시작해요. 1층 연구동과 계단·화물 승강기로 내려가는 지하 실험층. 노바텍 경비대가 지키고 아주 어두워요.'],['새 열쇠','특별사업실 출입 카드, 시료 보관실 카드(3회). 첫 장은 11막 퀘스트에서 받아요.'],['연구소 분위기','연구소는 아직 전기가 들어와 하얗고 환해요. 흰 타일과 흰 벽. 멀리 보이는 만큼 경비대도 나를 멀리서 봐요. 긴 복도엔 기둥이 엇갈려 있어요.'],['적 조정','공장·쇼핑몰은 시작 직후 스캐브가 들이닥치지 않게 했어요. 쇼핑몰 신관엔 레이더가 생겼고, 요새 로그는 조금 줄었고, 제2 갱도 아래층은 조금 늘었어요.']]}];
 const PATCH=PATCHES[PATCHES.length-1];
 function showPatch(){if(S.seenPatch===PATCH.id)return;const fresh=!S.seenTut;const k=PATCHES.findIndex(p=>p.id===S.seenPatch);S.seenPatch=PATCH.id;save();if(fresh)return;
  const list=(k<0?PATCHES.slice(-3):PATCHES.slice(k+1)).filter(p=>p.items.length).reverse(); /* 최신이 위 */
