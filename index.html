@@ -521,7 +521,7 @@ Object.assign(ITEMS,{
  k_arm:{n:'검문소 무기고 열쇠',s:'무기고 열쇠',w:1,h:1,t:'key',uses:6,map:'outskirts',price:45000,desc:'외곽 마을 검문소 무기고 문'},
  k_dorm:{n:'기숙사 관리인실 열쇠',s:'관리인실 열쇠',w:1,h:1,t:'key',map:'outskirts',price:30000,desc:'외곽 마을 기숙사 관리인실 문 (무제한)'},
  k_boss:{n:'사무동 사장실 열쇠',s:'사장실 열쇠',w:1,h:1,t:'key',uses:8,map:'factory',price:50000,desc:'공장 지대 사무동 사장실 문'},
- k_boil:{n:'보일러실 창고 열쇠',s:'보일러 열쇠',w:1,h:1,t:'key',map:'factory',price:25000,desc:'공장 지대 보일러실 북쪽 창고 문 (무제한)'},k_gold:{n:'골드라인 금고실 열쇠',s:'금고실 열쇠',w:1,h:1,t:'key',map:'mall',price:40000,desc:'교차로 쇼핑몰 신관 백화점 안쪽, 금은방 「골드라인」 금고실 문 (무제한).'},k_annex:{n:'연구 2팀 실험실 열쇠',s:'2팀 열쇠',w:1,h:1,t:'key',map:'factory',price:36000,desc:'공장 지대 남동쪽 노바텍 연구 2팀 별관, 안쪽 실험실 문 (무제한). 열쇠고리에 「서지한」 이름표.'},
+ k_boil:{n:'보일러실 창고 열쇠',s:'보일러 열쇠',w:1,h:1,t:'key',map:'factory',price:25000,desc:'공장 지대 보일러실 북쪽 창고 문 (무제한)'},k_ammo:{n:'비행장 탄약고 열쇠',s:'탄약고 열쇠',w:1,h:1,t:'key',map:'fortress',price:45000,desc:'검문 요새 북동쪽 비행장 탄약고 문 (무제한).'},k_gold:{n:'골드라인 금고실 열쇠',s:'금고실 열쇠',w:1,h:1,t:'key',map:'mall',price:40000,desc:'교차로 쇼핑몰 신관 백화점 안쪽, 금은방 「골드라인」 금고실 문 (무제한).'},k_annex:{n:'연구 2팀 실험실 열쇠',s:'2팀 열쇠',w:1,h:1,t:'key',map:'factory',price:36000,desc:'공장 지대 남동쪽 노바텍 연구 2팀 별관, 안쪽 실험실 문 (무제한). 열쇠고리에 「서지한」 이름표.'},
  k_dock:{n:'하역장 컨테이너 열쇠',s:'컨테이너 열쇠',w:1,h:1,t:'key',uses:6,map:'factory',price:40000,desc:'공장 지대 하역장 화물 컨테이너 문'},
  k_cmd:{n:'본부 지휘관실 열쇠',s:'지휘관실 열쇠',w:1,h:1,t:'key',uses:5,map:'fortress',price:70000,desc:'검문 요새 본부 지휘관실 문'},
  k_vault:{n:'무기고 금고실 열쇠',s:'금고실 열쇠',w:1,h:1,t:'key',uses:4,map:'fortress',price:90000,desc:'검문 요새 무기고 안쪽 금고실 문'},
@@ -578,21 +578,21 @@ Object.assign(ITEMS,{
 });
 const CAL_BASIC={'9x39':'a939sp5','9x18':'a918','9x19':'a919','5.45':'a545','7.62':'a762','12g':'g12buck','7.62R':'a762r','5.56':'a556'};
 const LOOT={
-  hollow:[['flashlight',0.3],['bandage',3],['pills',3],['syringe',2],['alcohol',2],['medtape',2],['cigs',3],['lighter',1.5],['crackers',1.5],['ai2',1],['esmarch',0.8],['k_iso',0.25]],
+  hollow:[['flashlight',0.3],['bandage',3],['pills',3],['syringe',2],['alcohol',2],['medtape',2],['cigs',3],['lighter',1.5],['crackers',1.5],['ai2',1],['esmarch',0.8],['k_iso',0.25],['goldchain',0.5],['cash',0.6],['rolex',0.15]],
  airdrop:[['ak12',0.8],['hk416',0.4],['rpk16',0.6],['vss',0.4],['sv98',0.6],['vector',0.5],['acog',0.5],['vudu',0.25],['osprey',0.3],['brake',0.6],['stockP',0.5],['agrip',0.6],['laser',0.5],['gen4',0.8],['slick',0.15],['fast',0.5],['tv110',0.4],['bergen',0.25],['a939sp6',1],['f1',1.6],['rgd5',2],['rdg2',1.2],['ak74',2],['akm',1.6],['m4',0.8],['sks',1.5],['svd',0.4],['b23',2],['b13',1],['zsh',1.2],['kolpak',1.5],['a545',4],['a545bs',1.5],['a762',3],['a762bp',1],['a762r',2],['a919ap',2],['g12slug',2],['dot',1.2],['holo',0.8],['comp',1],['drum',0.3],['salewa',3],['grizzly',0.8],['cms',1],['ibu',2],['esmarch',3],['mre',3],['edrink',2],['wparts',3],['gunpowder',2],['milmap',1.5],['intel',0.6],['gpu',0.12],['btc',0.25],['ledx',0.15]],
  wood:[['fabric',1],['paracord',0.6],['scavrig',0.8],['bolts',17],['nails',5],['scrap',6],['ducttape',3],['hose',2],['matches',5],['cigs',4],['lighter',3],['tp',3],['soap',2],['water',3],['tushonka',4],['crackers',3],['wires',4],['battery',3],['fuel',4],['propane',2.5],['a918',4],['a545',2],['a919',2],['bandage',1.5],['hdd',1],['gasan',1],['mbss',0.8]],
  toolbox:[['flashlight',1.2],['bolts',16],['nails',6],['wrench',6],['screwdriver',6],['pliers',5],['ducttape',6],['hose',3],['scrap',4],['wires',4],['motoroil',3],['drill',1.2],['toolset',0.5],['fuel',1.5],['propane',1.5]],
  elec:[['wires',7],['battery',7],['capacitor',5],['circuit',4],['powercord',6],['bulb',6],['cpufan',3],['phone',3],['hdd',3],['radio',0.8],['gasan',1],['carbattery',0.4],['usb',1],['gpu',0.06]],
  ration:[['mre',0.8],['edrink',0.6],['water',7],['crackers',7],['tushonka',7],['sugar',5],['coffee',5],['vodka',2],['matches',4],['cigs',4],['soap',3],['tp',3],['lighter',2]],
  medbag:[['esmarch',3],['ibu',1],['cms',0.4],['grizzly',0.12],['bandage',5],['ai2',2.5],['splint',2.5],['syringe',5],['alcohol',5],['medtape',6],['pills',3],['salewa',0.5],['ledx',0.04]],
- desk:[['k_tech',0.03],['k_kiba',0.008],['k_cmd',0.015],['k_vault',0.01],['k_comm',0.025],['k_gas',0.06],['k_dorm',0.05],['k_boil',0.05],['k_annex',0.025],['k_gold',0.025],['k_arm',0.025],['k_boss',0.025],['k_dock',0.03],['usb',3],['phone',3],['battery',3],['bulb',2],['milmap',1.5],['compass',1],['intel',0.3],['cash',0.4],['cigs',3],['lighter',3],['coffee',3],['hdd',1.5],['matches',2]],
+ desk:[['k_tech',0.03],['k_kiba',0.008],['k_cmd',0.015],['k_vault',0.01],['k_comm',0.025],['k_gas',0.06],['k_dorm',0.05],['k_boil',0.05],['k_annex',0.025],['k_gold',0.025],['k_ammo',0.025],['k_arm',0.025],['k_boss',0.025],['k_dock',0.03],['usb',3],['phone',3],['battery',3],['bulb',2],['milmap',1.5],['compass',1],['intel',0.3],['cash',0.4],['cigs',3],['lighter',3],['coffee',3],['hdd',1.5],['matches',2]],
 military:[['kobra',0.5],['flash',0.5],['grip',0.5],['stockL',0.4],['trooper',0.4],['commando',0.4],['a939sp5',0.5],['rgd5',1.4],['rdg2',0.8],['f1',0.5],['paracord',1.2],['wparts',5],['gunpowder',3],['compass',3],['binoc',1.5],['milmap',2.5],['a545',5],['a762',4],['a919',3],['g12buck',3],['a762r',1],['ssh68',1],['scavrig',1],['dot',0.6],['extmag',0.4],['radio',1],['crackers',2],['fuel',1]],
- file:[['k_tech',0.03],['k_kiba',0.008],['k_cmd',0.015],['k_vault',0.01],['k_comm',0.025],['k_gas',0.06],['k_dorm',0.05],['k_boil',0.05],['k_annex',0.025],['k_gold',0.025],['k_arm',0.025],['k_boss',0.025],['k_dock',0.03],['gssh',0.5],['usb',1.5],['cash',1],['intel',1],['hdd',4],['milmap',1.5],['phone',2],['battery',2],['matches',4],['cigs',4],['rolex',0.4],['btc',0.12],['gpu',0.12],['wires',4]],
+ file:[['k_tech',0.03],['k_kiba',0.008],['k_cmd',0.015],['k_vault',0.01],['k_comm',0.025],['k_gas',0.06],['k_dorm',0.05],['k_boil',0.05],['k_annex',0.025],['k_gold',0.025],['k_ammo',0.025],['k_arm',0.025],['k_boss',0.025],['k_dock',0.03],['gssh',0.5],['usb',1.5],['cash',1],['intel',1],['hdd',4],['milmap',1.5],['phone',2],['battery',2],['matches',4],['cigs',4],['rolex',0.4],['btc',0.12],['gpu',0.12],['wires',4]],
  weapon:[['mp443',0.8],['vector',0.06],['ak12',0.12],['hk416',0.04],['rpk16',0.08],['vss',0.05],['sv98',0.12],['a939sp5',1],['a939sp6',0.2],['kobra',1.2],['acog',0.15],['vudu',0.05],['flash',1.2],['brake',0.4],['osprey',0.08],['stockL',1],['stockP',0.25],['magQ',0.4],['grip',1],['agrip',0.6],['laser',0.4],['trooper',1],['gen4',0.25],['ulach',0.4],['fast',0.15],['commando',0.8],['izh',0.6],['a762rhp',1.2],['pp19',0.7],['aks74u',0.3],['saiga',0.15],['holo',0.3],['comp',0.6],['drum',0.08],['mp133',1.1],['sks',0.77],['mosin',0.28],['m4',0.14],['g12buck',3],['g12slug',1],['a762r',0.8],['a762rsnb',0.15],['a556',0.5],['a556m995',0.08],['dot',1],['stock',1],['extmag',1],['scope28',0.5],['pso',0.25],['supp',0.3],['ssh68',1.5],['kolpak',0.6],['scavrig',1.5],['gssh',0.7],['rig6b5',0.4],['pm',2.2],['glock',1.1],['mp5',1.1],['ak74',0.55],['akm',0.55],['a918',6],['a919',5],['a919ap',2],['a545',4],['a545bs',1],['a762',3],['a762bp',1],['paca',2],['b23',1]],
  med:[['esmarch',4],['ibu',1.5],['cms',0.6],['grizzly',0.2],['bandage',8],['splint',6],['ai2',6],['salewa',3],['syringe',3],['alcohol',3],['medtape',3],['pills',2],['ledx',0.12]],
- jacket:[['flashlight',0.5],['k_tech',0.03],['k_kiba',0.008],['k_cmd',0.015],['k_vault',0.01],['k_comm',0.025],['k_gas',0.06],['k_dorm',0.05],['k_boil',0.05],['k_annex',0.025],['k_gold',0.025],['k_arm',0.025],['k_boss',0.025],['k_dock',0.03],['fabric',1.5],['thread',1],['matches',5],['cigs',5],['lighter',4],['phone',2],['battery',2],['crackers',2],['bandage',2],['a918',3],['cash',0.6],['goldchain',0.3],['rolex',0.12],['btc',0.04],['intel',0.15]],
+ jacket:[['flashlight',0.5],['k_tech',0.03],['k_kiba',0.008],['k_cmd',0.015],['k_vault',0.01],['k_comm',0.025],['k_gas',0.06],['k_dorm',0.05],['k_boil',0.05],['k_annex',0.025],['k_gold',0.025],['k_ammo',0.025],['k_arm',0.025],['k_boss',0.025],['k_dock',0.03],['fabric',1.5],['thread',1],['matches',5],['cigs',5],['lighter',4],['phone',2],['battery',2],['crackers',2],['bandage',2],['a918',3],['cash',0.6],['goldchain',0.3],['rolex',0.12],['btc',0.04],['intel',0.15]],
  safe:[['cash',5],['goldchain',4],['usb',5],['rolex',2],['intel',1.2],['hdd',3],['btc',0.5],['gpu',0.6],['ledx',0.4]],
- body:[['k_tech',0.03],['k_kiba',0.008],['k_cmd',0.015],['k_vault',0.01],['k_comm',0.025],['k_gas',0.06],['k_dorm',0.05],['k_boil',0.05],['k_annex',0.025],['k_gold',0.025],['k_arm',0.025],['k_boss',0.025],['k_dock',0.03],['fabric',0.6],['thread',0.4],['bolts',5],['cash',0.4],['cigs',5],['lighter',3],['crackers',3],['water',2],['vodka',1.5],['battery',2],['phone',1],['tushonka',5],['bandage',3],['ai2',1.2],['wires',3],['hdd',1],['rolex',0.08],['btc',0.02],['gpu',0.02]],
+ body:[['k_tech',0.03],['k_kiba',0.008],['k_cmd',0.015],['k_vault',0.01],['k_comm',0.025],['k_gas',0.06],['k_dorm',0.05],['k_boil',0.05],['k_annex',0.025],['k_gold',0.025],['k_ammo',0.025],['k_arm',0.025],['k_boss',0.025],['k_dock',0.03],['fabric',0.6],['thread',0.4],['bolts',5],['cash',0.4],['cigs',5],['lighter',3],['crackers',3],['water',2],['vodka',1.5],['battery',2],['phone',1],['tushonka',5],['bandage',3],['ai2',1.2],['wires',3],['hdd',1],['rolex',0.08],['btc',0.02],['gpu',0.02]],
 };
 const CONT_DEF={toolbox:{n:'공구함',w:50,h:40,gw:4,gh:3,cnt:[1,3],col:'#8a3a2a'},elec:{n:'전자부품 상자',w:50,h:40,gw:4,gh:3,cnt:[1,3],col:'#33566a'},ration:{n:'식량 상자',w:50,h:40,gw:4,gh:3,cnt:[1,3],col:'#6a6a34'},military:{n:'군용 상자',w:50,h:40,gw:5,gh:3,cnt:[1,3],col:'#4c5a2e'},desk:{n:'사무용 책상',w:40,h:30,gw:4,gh:2,cnt:[1,2],col:'#6a5038'},medbag:{n:'의료 가방',w:44,h:36,gw:3,gh:3,cnt:[1,2],col:'#2e6a5a'},safe:{n:'금고',w:40,h:40,gw:3,gh:3,cnt:[1,3],col:'#3b4048',search:1.3},wood:{n:'나무 상자',w:50,h:40,gw:4,gh:4,cnt:[1,3],col:'#6b5032'},file:{n:'서류함',w:40,h:30,gw:3,gh:3,cnt:[1,2],col:'#56606b'},weapon:{n:'무기 상자',w:60,h:36,gw:6,gh:4,cnt:[1,3],col:'#3f5236'},med:{n:'의료 상자',w:44,h:36,gw:4,gh:3,cnt:[1,2],col:'#7a3a3a'},jacket:{n:'재킷',w:30,h:30,gw:2,gh:2,cnt:[0,2],col:'#4a4560'},cache:{n:'은닉처',w:34,h:26,gw:4,gh:3,cnt:[2,4],col:'#4a3d2a',search:1.2},airdrop:{n:'보급 상자',w:58,h:58,gw:6,gh:5,cnt:[5,8],col:'#4d5a34',search:1.5}};
 const SLOTS={primary:{n:'주무기 1',acc:d=>d.t==='weapon'&&d.cls==='rifle',w:180,h:84},primary2:{n:'주무기 2',acc:d=>d.t==='weapon'&&d.cls==='rifle',w:180,h:84},secondary:{n:'보조무기',acc:d=>d.t==='weapon'&&d.cls==='pistol',w:180,h:84},
@@ -637,7 +637,7 @@ const TRADERS={
    {out:['scope28',1],in:[['vodka',2],['compass',1]],ll:2},{out:['svd',1],in:[['tushonka',5],['wparts',2],['binoc',1]],ll:3}]},
  ins:{n:'마요',role:'보험 중개인',desc:'조금 비싸지만 맡긴 장비는 반드시 돌려줍니다. 대신 3번의 레이드 뒤에 돌아옵니다.',shop:[],barter:[]},
  info:{n:'가을',role:'정보상',desc:'열쇠와 정보를 팝니다. 돈만 내면 다음 레이드에 쓸 정보를 알려 줍니다.',shop:[
-   ['장비',[['keytool',1],['pmctrk',2],['keycase',3],['valcase',3]]],['열쇠',[['k_gas',1],['k_boil',1],['k_annex',3],['k_gold',3],['k_dorm',2],['k_arm',2],['k_comm',2],['k_boss',3],['k_dock',3],['k_cmd',4],['k_vault',4],['k_tech',2],['k_kiba',4]]]],
+   ['장비',[['keytool',1],['pmctrk',2],['keycase',3],['valcase',3]]],['열쇠',[['k_gas',1],['k_boil',1],['k_annex',3],['k_gold',3],['k_ammo',4],['k_dorm',2],['k_arm',2],['k_comm',2],['k_boss',3],['k_dock',3],['k_cmd',4],['k_vault',4],['k_tech',2],['k_kiba',4]]]],
   services:[{id:'scout',n:'적 규모 보고',desc:'다음 레이드 시작 때 스캐브·PMC 수와 보스·로그·레이더 등장 여부를 알려 줘요.',price:12000,ll:1},
    {id:'safe',n:'금고 위치 제보',desc:'다음 레이드에서 금고 위치가 지도(M)에 표시돼요.',price:30000,ll:1}],
   barter:[{out:['k_gas',1],in:[['cigs',6],['matches',5],['wires',2]],ll:1},{out:['k_dock',1],in:[['usb',4],['milmap',3]],ll:2},{out:['k_cmd',1],in:[['intel',2],['rolex',2]],ll:3},{out:['k_vault',1],in:[['intel',3],['goldchain',3]],ll:3}]},
@@ -873,6 +873,17 @@ const QUESTS=[
  {id:'mx9',tr:'gun',n:'대성 모터스',desc:'후카: 쇼핑몰 남쪽 자동차 매장. 배터리 하나 떼 와. 차 시동 걸 일이 생길지도 몰라서.',req:['m12a'],obj:[{t:'visit',map:'mall',zone:'dealer',n:1},{t:'hand',item:'carbattery',n:1}],rw:{money:65000,items:[['a545bs',40]]}},
  {id:'mx10',tr:'tail',n:'물류 창고',desc:'에노키: 쇼핑몰 물류 창고에 옷감 상자가 들어왔었대요. 창고를 보고, 천 셋만 구해 줘요.',req:['m12a'],obj:[{t:'visit',map:'mall',zone:'logi',n:1},{t:'hand',item:'fabric',n:3}],rw:{money:55000,items:[['sling',1]]}},
  {id:'mx11',tr:'hunt',n:'공사장',desc:'R.H: 쇼핑몰 남동쪽 공사장. 크레인 위에서 누가 망을 본다는 소문이 있다. 공사장을 확인하고 PMC 하나를 정리해라.',req:['m12a'],obj:[{t:'visit',map:'mall',zone:'site',n:1},{t:'kill',f:'pmc',map:'mall',n:1}],rw:{money:70000,items:[['a762bp',30]]}},
+ // ===== 요새 확장 구역 일반 퀘스트 =====
+ {id:'fo1',tr:'gun',n:'격납고',desc:'후카: 요새 강 건너 비행장. 헬기 격납고에 정비 중이던 기체가 있대. 보고 살아서 와.',req:['m13'],obj:[{t:'visit',map:'fortress',zone:'hangar',n:1},{t:'survive',map:'fortress',n:1}],rw:{money:80000,items:[['a762bp',40]]}},
+ {id:'fo2',tr:'hunt',n:'관제탑',desc:'R.H: 비행장 관제탑에서 로그가 망을 본다. 로그 셋을 정리하고 관제탑을 확인해라.',req:['m13'],obj:[{t:'kill',f:'rogue',map:'fortress',n:3},{t:'visit',map:'fortress',zone:'ctower',n:1}],rw:{money:110000,items:[['a545bs',60]]},talk:{a:[['hunt','관제탑은 비행장 전체가 내려다보이는 자리다.'],['hunt','로그가 거기 올라가 있으면 활주로를 건너는 것 자체가 도박이 된다. 정리해라.']],d:[['hunt','됐다. 이제 그 자리는 비었다. 오래가진 않겠지만.']]}},
+ {id:'fo3',tr:'gun',n:'탄약고 열쇠',desc:'후카: 비행장 탄약고 열쇠를 구했어. 대신 탄약고를 보고 와서 수류탄 둘을 나눠 줘.',req:['fo1'],give:[['k_ammo',1]],obj:[{t:'visit',map:'fortress',zone:'ammo',n:1},{t:'hand',item:'rgd5',n:2}],rw:{money:90000,items:[['ammobox',1]]},talk:{a:[['gun','옛 동료가 열쇠를 넘겨줬어. 비행장 탄약고.'],['gun','혼자 다 쓰지 말고 수류탄 둘만 나한테 가져와. 나머진 네 거야.']],d:[['gun','딱 둘. 정직하네.'],['gun','열쇠는 네가 가져. 나보다 네가 더 자주 갈 테니까.']]}},
+ {id:'fo4',tr:'info',n:'레이더',desc:'가을: 요새 남동쪽 레이더 기지. 아직 돌고 있는지 보고 와. 무전에 가끔 잡음이 섞여.',req:['m13'],obj:[{t:'visit',map:'fortress',zone:'radar',n:1},{t:'survive',map:'fortress',n:1}],rw:{money:85000,items:[['radio',1]]}},
+ {id:'fo5',tr:'doc',n:'야전 의무실',desc:'치짱: 요새 야전 의무실에 의료품이 남아 있을지 몰라. 의무실을 보고, 지혈대 둘.',req:['m13'],obj:[{t:'visit',map:'fortress',zone:'fieldmed',n:1},{t:'hand',item:'esmarch',n:2}],rw:{money:80000,items:[['salewa',2]]}},
+ {id:'fo6',tr:'hunt',n:'사격장',desc:'R.H: 요새 사격장. 표적 대신 사람을 쏘는 놈들이 있다. 사격장을 보고, 60m 밖에서 PMC 하나.',req:['fo2'],obj:[{t:'visit',map:'fortress',zone:'range',n:1},{t:'kill',f:'pmc',map:'fortress',minD:600,n:1}],rw:{money:120000,items:[['a762bp',40]]}},
+ {id:'fo7',tr:'tail',n:'노브카',desc:'에노키: 요새 남서쪽에 버려진 마을이 있대요. 「노브카」. 집에 천이 남아 있으면 둘만요.',req:['m13'],obj:[{t:'visit',map:'fortress',zone:'village',n:1},{t:'hand',item:'fabric',n:2}],rw:{money:70000,items:[['sling',1]]}},
+ {id:'fo8',tr:'ins',n:'장교 숙소',desc:'마요: 요새 장교 숙소요. 제 고객님이 거기 지내던 분 서류를 원하세요. 숙소를 보고, 기밀 문서 하나요.',req:['m13'],obj:[{t:'visit',map:'fortress',zone:'officer',n:1},{t:'hand',item:'intel',n:1}],rw:{money:150000,items:[['milmap',1]]}},
+ {id:'fo9',tr:'gun',n:'전차 정비창',desc:'후카: 요새 전차 정비창. 공구 세트 하나 떼 와. 정비창도 보고.',req:['m13'],obj:[{t:'visit',map:'fortress',zone:'depot',n:1},{t:'hand',item:'toolset',n:1}],rw:{money:85000,items:[['a545bs',40]]}},
+ {id:'fo10',tr:'prap',n:'포병 진지',desc:'요리: 요새 남쪽 포병 진지요. 밤에 가 보고 살아서 와요. 밤마다 거기서 불빛이 보인대요.',req:['m13'],obj:[{t:'visit',map:'fortress',zone:'artillery',night:1,n:1},{t:'survive',map:'fortress',n:1}],rw:{money:75000,items:[['tushonka',3]]}},
  // ===== 밤 전용 퀘스트 (밤 레이드에서만 진행) =====
  {id:'nq1',tr:'doc',n:'야간 왕진',desc:'치짱: 밤에 외곽 마을 기숙사 의무실에 다녀와 줘. 낮엔 사람이 붐벼서 못 가는 데야. 손전등 챙겨. 밤 레이드에서만 돼.',req:['m1'],obj:[{t:'visit',map:'outskirts',zone:'dorm',night:1,n:1},{t:'survive',map:'outskirts',night:1,n:1}],rw:{money:50000,items:[['salewa',1],['ai2',2]]}},
  {id:'nq2',tr:'hunt',n:'야간 사냥',desc:'R.H: 밤에 스캐브 여섯. 어디서든. 밤에는 놈들이 불을 켜고 다닌다. 그걸 보고 쏴라.',req:['m1'],obj:[{t:'kill',f:'scav',night:1,n:6}],rw:{money:60000,items:[['a545',60]]}},
@@ -1061,7 +1072,7 @@ function openSkills(){openModal('스킬',c=>{$('#modalBox').style.width='min(760
 function rngSeed(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296;};}
 const dayKey=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
 const weekKey=()=>{const d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return`W${t.getFullYear()}-${t.getMonth()+1}-${t.getDate()}`;};
-const TK_MAPS=['outskirts','factory','mall','fortress','hospital','mine2','lab'],TK_MV={outskirts:9000,factory:21000,mall:22000,fortress:22000,hospital:28000,mine2:34000,lab:70000};
+const TK_MAPS=['outskirts','factory','mall','fortress','hospital','mine2','lab'],TK_MV={outskirts:9000,factory:21000,mall:22000,fortress:30000,hospital:28000,mine2:34000,lab:70000};
 const TK_F={scav:{n:[6,10],v:3500,maps:['outskirts','factory','mall','fortress']},pmc:{n:[2,4],v:14000,maps:TK_MAPS},raider:{n:[2,3],v:13000,maps:['factory','lab']},rogue:{n:[3,5],v:15000,maps:['fortress']},hollow:{n:[5,9],v:5500,maps:['hospital','mine2']},kwork:{n:[3,5],v:12000,maps:['mine2']},nguard:{n:[2,4],v:22000,maps:['mine2','lab']}};
 const TK_HAND=['bolts','wires','nails','ducttape','matches','cigs','tushonka','hdd','pliers','battery','fabric','salewa','ai2','splint','gasan','motoroil','propane','toolset','crackers','water','screws','thread','paracord','sugar','vodka'];
 const TK_RW=[['bandage',2],['ai2',2],['salewa',1],['a545',60],['a762',60],['a919',60],['rgd5',1],['rdg2',1],['tushonka',2],['splint',2]];
@@ -1070,7 +1081,7 @@ function taskObj(rnd,type){const pk=a=>a[Math.floor(rnd()*a.length)],ri=(a,b)=>a
  if(type==='kill'){const fs=Object.keys(TK_F).filter(k=>TK_F[k].maps.some(OPEN));const f=pk(fs.length?fs:['scav']),F=TK_F[f],FM=F.maps.filter(OPEN).length?F.maps.filter(OPEN):F.maps,map=rnd()<0.6||FM.length<F.maps.length?pk(FM):(F.maps.length===1?F.maps[0]:null),n=ri(F.n[0],F.n[1]),head=f!=='scav'?false:rnd()<0.2;
   return{o:{t:'kill',f,n,...(map?{map}:{}),...(head?{head:true}:{})},v:F.v*n*(head?1.8:1)*(map?TK_MV[map]/14000:1),nm:`${map?MAPS[map].n+' ':''}${FACTIONS[f].n} 사냥`};}
  if(type==='survive'){const map=pk(TKM),n=rnd()<0.3?2:1;return{o:{t:'survive',map,n},v:TK_MV[map]*n,nm:`${MAPS[map].n} 왕복`};}
- if(type==='visit'){const map=pk(TKM),zs=Object.keys(MAPS[map].zones||{}).filter(z=>z!=='tech'&&z!=='kiba'&&z!=='iso'&&!(map==='factory'&&z==='lab')&&!(map==='mall'&&z==='gold'));const zone=pk(zs);return{o:{t:'visit',map,zone,n:1},v:TK_MV[map]*0.9,nm:`${MAPS[map].zones[zone].n} 정찰`};}
+ if(type==='visit'){const map=pk(TKM),zs=Object.keys(MAPS[map].zones||{}).filter(z=>z!=='tech'&&z!=='kiba'&&z!=='iso'&&!(map==='factory'&&z==='lab')&&!(map==='mall'&&z==='gold')&&!(map==='fortress'&&z==='ammo'));const zone=pk(zs);return{o:{t:'visit',map,zone,n:1},v:TK_MV[map]*0.9,nm:`${MAPS[map].zones[zone].n} 정찰`};}
  const pool=TK_HAND.filter(id=>ITEMS[id]&&ITEMS[id].price<=30000),id=pk(pool),n=ITEMS[id].price>12000?ri(1,2):ri(2,4);return{o:{t:'hand',item:id,n},v:ITEMS[id].price*n*0.75,nm:`${ITEMS[id].s} 조달`};}
 const TK_TYPES=[['kill',40],['survive',20],['visit',20],['hand',20]];
 function genTask(seed,weekly){const rnd=rngSeed(seed),pk=a=>a[Math.floor(rnd()*a.length)];const tr=pk(TRADER_IDS);
@@ -1843,7 +1854,7 @@ Object.assign(ICONS,{
  ammocase:()=>`<rect x="6" y="10" width="28" height="60" rx="4" fill="#4a5a3a" stroke="#2a3220" stroke-width="2"/><rect x="6" y="10" width="28" height="10" rx="3" fill="#5a6a48"/><path d="M14 60V36l3-4 3 4v24M22 60V36l3-4 3 4v24" stroke="#d8b84a" stroke-width="3" fill="none"/>`,
  valcase:()=>`<rect x="6" y="8" width="28" height="64" rx="5" fill="#2a2a30" stroke="#c9a24a" stroke-width="2"/><rect x="12" y="30" width="16" height="10" rx="2" fill="#c9a24a"/><circle cx="20" cy="35" r="2" fill="#2a2a30"/>`,
  keycase:()=>`<rect x="8" y="14" width="64" height="58" rx="7" fill="#3b4146"/><rect x="8" y="14" width="64" height="14" rx="6" fill="#4b535a"/><rect x="30" y="6" width="20" height="10" rx="3" fill="none" stroke="#2a2e32" stroke-width="4"/><circle cx="30" cy="46" r="6" fill="none" stroke="#c9a24a" stroke-width="3"/><path d="M36 46h18M48 46v6M53 46v4" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/>`,
- nvg:()=>`<rect x="8" y="10" width="64" height="16" rx="5" fill="#2f3a30" stroke="#151a15"/><circle cx="26" cy="26" r="9" fill="#1e2a20" stroke="#0c120c"/><circle cx="54" cy="26" r="9" fill="#1e2a20" stroke="#0c120c"/><circle cx="26" cy="26" r="5" fill="#5ad07a"/><circle cx="54" cy="26" r="5" fill="#5ad07a"/>`,flashlight:()=>`<rect x="6" y="15" width="20" height="10" rx="2" fill="#3a3d42" stroke="#1a1c1e"/><path d="M26 13h6v14h-6z" fill="#55595f" stroke="#1a1c1e"/><circle cx="32" cy="20" r="4" fill="#f4e6a0"/><rect x="10" y="18" width="6" height="4" fill="#7a7f86"/>`,k_meat:()=>icKey('#c84a4a'),k_iso:()=>icKey('#9a6ae0'),k_tech:()=>icKey('#3a8ae0'),k_kiba:()=>icKey('#d8b43a'),k_cmd:()=>icKey('#b04a8a'),k_vault:()=>icKey('#e05a3a'),k_comm:()=>icKey('#4ab0c0'),k_gas:()=>icKey('#c9a24a'),k_arm:()=>icKey('#c05a3a'),k_dorm:()=>icKey('#6a9ac0'),k_boss:()=>icKey('#e0c060'),k_boil:()=>icKey('#8a8a8a'),k_annex:()=>icKey('#5ab8a8'),k_gold:()=>icKey('#e0c050'),k_dock:()=>icKey('#5a9a5a'),
+ nvg:()=>`<rect x="8" y="10" width="64" height="16" rx="5" fill="#2f3a30" stroke="#151a15"/><circle cx="26" cy="26" r="9" fill="#1e2a20" stroke="#0c120c"/><circle cx="54" cy="26" r="9" fill="#1e2a20" stroke="#0c120c"/><circle cx="26" cy="26" r="5" fill="#5ad07a"/><circle cx="54" cy="26" r="5" fill="#5ad07a"/>`,flashlight:()=>`<rect x="6" y="15" width="20" height="10" rx="2" fill="#3a3d42" stroke="#1a1c1e"/><path d="M26 13h6v14h-6z" fill="#55595f" stroke="#1a1c1e"/><circle cx="32" cy="20" r="4" fill="#f4e6a0"/><rect x="10" y="18" width="6" height="4" fill="#7a7f86"/>`,k_meat:()=>icKey('#c84a4a'),k_iso:()=>icKey('#9a6ae0'),k_tech:()=>icKey('#3a8ae0'),k_kiba:()=>icKey('#d8b43a'),k_cmd:()=>icKey('#b04a8a'),k_vault:()=>icKey('#e05a3a'),k_comm:()=>icKey('#4ab0c0'),k_gas:()=>icKey('#c9a24a'),k_arm:()=>icKey('#c05a3a'),k_dorm:()=>icKey('#6a9ac0'),k_boss:()=>icKey('#e0c060'),k_boil:()=>icKey('#8a8a8a'),k_annex:()=>icKey('#5ab8a8'),k_gold:()=>icKey('#e0c050'),k_ammo:()=>icKey('#8a6a3a'),k_dock:()=>icKey('#5a9a5a'),
  pmctrk:()=>`<rect x="9" y="8" width="22" height="26" rx="3" fill="#2e3236"/><rect x="12" y="11" width="16" height="12" rx="1" fill="#1e3a2a"/><circle cx="20" cy="17" r="4" fill="none" stroke="#5fd06a" stroke-width="1.2"/><circle cx="22" cy="15" r="1.3" fill="#e06a5a"/><rect x="23" y="3" width="2" height="6" fill="#5a5a52"/><circle cx="15" cy="28" r="2" fill="#8a8a82"/>`,
  grizzly:()=>`<rect x="8" y="18" width="64" height="52" rx="6" fill="#3a3a30"/><rect x="28" y="9" width="24" height="11" rx="3" fill="#2a2a24"/><rect x="34" y="29" width="12" height="32" fill="#e8e4d8"/><rect x="24" y="39" width="32" height="12" fill="#e8e4d8"/>`,
 });
@@ -2851,21 +2862,27 @@ const MAPS={
     ['wood',3920,3720],['toolbox',5450,3720],['wood',3920,4440],['toolbox',4650,4440],['wood',5450,4440],['military',5100,4000],
     ['toolbox',5800,3750],['wood',6100,4150],['toolbox',5800,4550],
     ['ration',2470,4170],['ration',3040,4470],['wood',400,4600],['jacket',3600,4100],['wood',6000,2900]])cont(...c);}},
- fortress:{needQ:'m13',n:'검문 요새',tag:'성벽 안의 요새',desc:'성벽으로 둘러싸인 요새 단지를 로그 경비조가 지킵니다. 가끔 본부 상황실에 보스 「소피피」가 있어요. 열쇠방 3곳, 금고 1~2개 (위치는 매번 다름).',w:3200,h:2800,time:1500,extDist:1400,pmcDist:1500,scavSafe:650,safe:700,
-  roads:[[1560,0,80,2800],[0,2380,3200,80]],roadLines:[[1600,0,1600,2800],[0,2420,3200,2420]],
-  spawns:[{x:100,y:100},{x:3100,y:100},{x:100,y:2700},{x:3100,y:2700},{x:1300,y:2740},{x:100,y:1400},{x:3100,y:1400},{x:1900,y:70}],
-  extracts:[{n:'남쪽 검문소',x:1600,y:2750},{n:'북쪽 도로',x:1600,y:50},{n:'서쪽 숲길',x:50,y:1000},{n:'동쪽 철조망 틈',x:3150,y:1800},{n:'북동 헬기장',x:2950,y:250},{n:'남서 배수로',x:250,y:2650}],
-  scav:[[450,620],[400,1200],[300,2300],[1100,520],[2150,520],[2950,760],[2900,1300],[2850,2000],[1000,2550],[2200,2600],[900,1000],[2380,1210],[1100,2060],[2000,2110],[1450,1660],[600,1550],[2650,1600]],scavN:[6,9],pmcSq:[2,3],
-  roam:[[440,380],[1600,950],[1160,1500],[1570,1340],[2080,1410],[2100,1910],[2200,1030],[1600,1660],[900,900],[2380,1210],[450,1600],[2650,1500],[1600,2300],[2850,2470],[1505,2580],[1000,520],[2200,450],[1100,2060],[2000,2110]],
-  zones:{hq:{x:1608,y:900,r:90,n:'본부 상황실'},tower:{x:2200,y:1030,r:90,n:'통신실 앞'},armory:{x:2080,y:1410,r:90,n:'무기고'},motor:{x:2100,y:1910,r:100,n:'정비고'},gate:{x:1600,y:2300,r:110,n:'남문 검문소'},tank:{x:700,y:2318,r:140,n:'파괴된 전차'}},
+ fortress:{needQ:'m13',n:'검문 요새',tag:'성벽 안의 요새',desc:'성벽으로 둘러싸인 요새 단지를 로그 경비조가 지킵니다. 가끔 본부 상황실에 보스 「소피피」가 있어요. 강 건너 북동쪽엔 비행장(격납고·관제탑·탄약고), 남동쪽엔 레이더 기지·사격장·야전 의무실·전차 정비창·연병장, 남서쪽엔 버려진 마을 「노브카」·장교 숙소·포병 진지가 있어요. 열쇠방 4곳, 금고 2~3개 (위치는 매번 다름).',w:6000,h:4800,time:2100,extDist:1800,pmcDist:1700,scavSafe:650,safe:700,
+  roads:[[1560,0,80,4800],[0,2380,6000,80],[4800,0,80,4800],[3500,250,2300,140]],roadLines:[[1600,0,1600,4800],[0,2420,6000,2420],[4840,0,4840,4800],[3500,320,5800,320]],
+  spawns:[{x:100,y:100},{x:100,y:2700},{x:100,y:1400},{x:1900,y:70},{x:3500,y:70},{x:5920,y:1100},{x:5920,y:2000},{x:5920,y:3800},{x:4300,y:4740},{x:2600,y:4740},{x:90,y:3600},{x:900,y:4740}],
+  extracts:[{n:'북쪽 도로',x:1600,y:50},{n:'서쪽 숲길',x:50,y:1000},{n:'북동 헬기장',x:2950,y:250},{n:'남서 배수로',x:250,y:2650},{n:'남쪽 검문소',x:1600,y:4750},{n:'활주로 끝',x:5950,y:320},{n:'동쪽 도로',x:5950,y:2420},{n:'남동 숲길',x:5900,y:4700}],
+  scav:[[450,620],[400,1200],[300,2300],[1100,520],[2150,520],[2950,760],[2900,1300],[2850,2000],[1000,2550],[2200,2600],[900,1000],[2380,1210],[1100,2060],[2000,2110],[1450,1660],[600,1550],[2650,1600],
+   [3700,450],[4400,450],[5200,450],[3980,1180],[4700,950],[5100,1250],[3800,2400],[4400,2250],[5300,2500],[3960,3050],[4300,3100],[5650,3300],[4150,4150],[5000,4000],[5600,4300],[700,3500],[1150,3700],[2250,3800],[2600,4400],[1300,4300],[3300,4500],[3400,3600]],scavN:[12,16],pmcSq:[3,4],
+  roam:[[440,380],[1600,950],[1160,1500],[1570,1340],[2080,1410],[2100,1910],[2200,1030],[1600,1660],[900,900],[2380,1210],[450,1600],[2650,1500],[1600,2300],[2850,2470],[1505,2580],[1000,520],[2200,450],[1100,2060],[2000,2110],
+   [3700,450],[4400,450],[5200,450],[3980,1180],[4700,950],[5100,1250],[3800,2400],[4400,2250],[5300,2500],[3960,3050],[4300,3100],[5650,3300],[4150,4150],[5000,4000],[5600,4300],[700,3500],[1150,3700],[2250,3800],[2600,4400],[1300,4300],[3300,4500],[3400,3600],[4840,1100],[4840,3000],[1600,3500]],
+  zones:{hq:{x:1608,y:900,r:90,n:'본부 상황실'},tower:{x:2200,y:1030,r:90,n:'통신실 앞'},armory:{x:2080,y:1410,r:90,n:'무기고'},motor:{x:2100,y:1910,r:100,n:'정비고'},gate:{x:1600,y:2300,r:110,n:'남문 검문소'},tank:{x:700,y:2318,r:140,n:'파괴된 전차'},
+   hangar:{x:3980,y:820,r:200,n:'헬기 격납고'},ctower:{x:4690,y:780,r:110,n:'관제탑'},ammo:{x:5550,y:750,r:150,n:'탄약고'},radar:{x:3960,y:2750,r:160,n:'레이더 기지'},range:{x:5550,y:2200,r:200,n:'사격장'},fieldmed:{x:5260,y:2910,r:160,n:'야전 의무실'},depot:{x:4150,y:3650,r:220,n:'전차 정비창'},parade:{x:5300,y:3720,r:200,n:'연병장'},village:{x:740,y:3500,r:260,n:'마을 「노브카」'},officer:{x:2250,y:3425,r:180,n:'장교 숙소'},artillery:{x:2600,y:4050,r:150,n:'포병 진지'}},
   boss:{f:'cmdr',gf:'rogue',chance:0.35,x:1608,y:900,guards:[[1550,870],[1666,870],[1608,960]]},
-  groups:[{f:'rogue',chance:0.9,pts:[[1600,1180],[1520,1200],[1680,1200]]},{f:'rogue',chance:0.7,pts:[[2080,1610],[2160,1625]]},{f:'rogue',chance:0.6,pts:[[1150,1150],[1230,1170]]},{f:'rogue',chance:0.6,pts:[[2200,1030],[2120,1040]]},{f:'rogue',chance:0.5,pts:[[1600,2110],[1520,2120]]}],
-  safes:[[1520,790],[1190,1450],[2290,1830],[2150,1460],[500,445],[2730,2520]],contN:42,
-  forest:true,caches:3,camps:[1,1],
-  rivers:[{w:62,pts:[[2830,-40],[2770,400],[2830,800],[2770,1200],[2810,1600],[2770,2000],[2870,2250],[3240,2290]]}],
-  bridges:[[2725,560,150,44,'wood'],[2715,1372,160,56,'wood'],[3028,2205,44,130,'wood']],fords:[{x:2776,y:1950,r:56}],
+  groups:[{f:'rogue',chance:0.9,pts:[[1600,1180],[1520,1200],[1680,1200]]},{f:'rogue',chance:0.7,pts:[[2080,1610],[2160,1625]]},{f:'rogue',chance:0.6,pts:[[1150,1150],[1230,1170]]},{f:'rogue',chance:0.6,pts:[[2200,1030],[2120,1040]]},{f:'rogue',chance:0.5,pts:[[1600,2110],[1520,2120]]},{f:'rogue',chance:0.6,pts:[[3980,1150],[4060,1160],[3900,1170]]},{f:'rogue',chance:0.7,pts:[[5150,700],[5150,800]]},{f:'rogue',chance:0.5,pts:[[3960,3000],[4040,3010]]},{f:'rogue',chance:0.5,pts:[[4900,2950],[4900,3050]]},{f:'rogue',chance:0.6,pts:[[4150,3650],[4250,3660],[4050,3670]]}],
+  safes:[[1520,790],[1190,1450],[2290,1830],[2150,1460],[500,445],[2730,2520],[4320,600],[2550,3230],[3650,3330],[5470,2740],[4790,600]],safeMore:1,contN:86,
+  zoneLoot:[{x:5266,y:536,w:568,h:428,p:0.2,items:[['rgd5',2],['f1',2],['a545bs',2],['a762bp',2],['ammobox',0.6],['intel',0.4],['milmap',1]]}],/* 탄약고(열쇠 방) */
+  lootAdd:[['intel',1.2],['milmap',3],['usb',2],['radio',1.5],['binoc',1.2],['rgd5',1.5],['goldchain',1],['btc',0.12]],lootAddP:0.1,/* 요새: 쇼핑몰보다 들고 나오는 값이 높게 */
+  forest:true,caches:5,camps:[1,2],
+  thickets:[[3300,3100,240],[2950,4450,300],[1250,4150,220],[6250,4950,700],[6250,-200,560],[-200,4950,650],[5600,1300,180],[2100,4600,200]],
+  rivers:[{w:62,pts:[[2830,-40],[2770,400],[2830,800],[2770,1200],[2810,1600],[2770,2000],[2870,2250],[3240,2290],[3700,2150],[4300,1850],[5100,1650],[6100,1500]]}],
+  bridges:[[2725,560,150,44,'wood'],[2715,1372,160,56,'wood'],[3028,2205,44,130,'wood'],[4790,1640,100,160,'wood'],[5560,1500,60,160,'wood']],fords:[{x:2776,y:1950,r:56},{x:3550,y:2196,r:56}],
   fences:[[3060,1180,3060,1760],[3060,1840,3060,2215]],
-  landmarks:[{k:'helipad',x:2950,y:250,n:'헬기장'},{k:'tank',x:700,y:2318,n:'파괴된 전차'},{k:'mast',x:2420,y:760,n:'통신탑'}],
+  landmarks:[{k:'helipad',x:2950,y:250,n:'헬기장'},{k:'tank',x:700,y:2318,n:'파괴된 전차'},{k:'mast',x:2420,y:760,n:'통신탑'},{k:'helipad',x:4950,y:1050,n:'헬기 착륙장'},{k:'mast',x:4920,y:620,n:'관제 안테나'},{k:'tanks',pts:[[3900,1330],[4100,1330],[4300,1330]],x:4100,y:1330,n:'연료 탱크',noLoot:1},{k:'mast',x:4350,y:2600,n:'레이더'},{k:'tank',x:3850,y:4250,n:'정비 대기 전차'},{k:'tank',x:4250,y:4300,n:'정비 대기 전차'},{k:'mast',x:5300,y:3600,n:'연병장 깃대'}],
   mapLines:[[700,600,1560,600],[1640,600,2500,600],[700,2200,1560,2200],[1640,2200,2500,2200],[700,600,700,1360],[700,1440,700,2200],[2500,600,2500,1360],[2500,1440,2500,2200]],
   build(wall,B,cover,cont,door){
    // 성벽 (남·북 정문, 동·서 쪽문)
@@ -2921,7 +2938,45 @@ const MAPS={
     // 연료 창고
     ['toolbox',2730,2380],['wood',2950,2380],['elec',2950,2520],['ration',2850,2520],
     // 주차장 · 밖
-    ['wood',120,1850],['wood',600,1660],['military',2650,1720],['wood',2660,1000],['wood',300,1120],['wood',2470,2610],['wood',870,2610],['ration',1250,2330],['wood',1950,2330],['jacket',3000,700],['wood',200,700]])cont(...c);}},
+    ['wood',120,1850],['wood',600,1660],['military',2650,1720],['wood',2660,1000],['wood',300,1120],['wood',2470,2610],['wood',870,2610],['ration',1250,2330],['wood',1950,2330],['jacket',3000,700],['wood',200,700]])cont(...c);
+   // ===== 확장 (v189) =====
+   // 북동 비행장: 격납고 · 관제탑 · 탄약고(잠김)
+   B(3600,560,760,520,'sw','헬기 격납고');cover(3700,660,260,120,'machine');cover(4050,700,90,90,'crate');cover(4150,900,120,60,'pallet');cover(3680,920,60,60,'barrel');cover(3750,920,60,60,'barrel');B(4180,576,164,150,'-','격납고 사무실');wall(4180,576,T,104);wall(4180,726,164,T);
+   B(4550,560,280,280,'sw','관제탑');cover(4600,600,160,30,'counter');cover(4740,700,40,90,'elec');
+   B(5250,520,600,460,'-','탄약고');wall(5250,520,600,T);wall(5250,980-T,600,T);wall(5850-T,520,T,460);wall(5250,520,T,190);door(5250,710,T,80,'k_ammo','탄약고');wall(5250,790,T,190);
+   for(const y of[580,700,820])cover(5420,y,300,30,'shelf');cover(5760,880,60,60,'crate');
+   // 남동: 레이더 기지 · 사격장 · 야전 의무실 · 전차 정비창 · 연병장 · 훈련장
+   B(3700,2550,520,400,'nw','레이더 기지');cover(3780,2640,180,60,'elec');cover(4050,2800,120,80,'machine');
+   B(5000,2080,260,300,'e','사격장 통제소');cover(5040,2120,40,180,'counter');
+   for(const[x,y]of[[5450,2060],[5650,2160],[5850,2060],[5450,2260],[5850,2260]])cover(x,y,30,80,'sandbag');for(const x of[5550,5750])cover(x,2030,60,16,'barrier');
+   B(5000,2700,520,420,'nw','야전 의무실');for(const[x,y]of[[5060,2780],[5060,2900],[5060,3020]])cover(x,y,110,46,'bed');for(const y of[2700,2900,3100])cover(5600,y,130,95,'tent');
+   B(3600,3300,1100,700,'nw','전차 정비창');cover(3700,3420,220,120,'machine');cover(4050,3420,220,120,'machine');cover(4400,3700,180,90,'machine');for(const x of[3700,3900])cover(x,3800,60,60,'oil');wall(4300,3316,T,240);
+   for(const[x,y]of[[5050,3850],[5450,3850]])cover(x,y,200,30,'counter');
+   for(const c of[[5300,4050,180,40,'log'],[5550,4150,30,120,'sandbag'],[5700,4000,140,30,'barrier'],[5400,4300,160,40,'log'],[5650,4450,30,120,'sandbag'],[5850,4250,40,160,'barrier']])cover(...c);
+   // 남서: 마을 「노브카」 · 장교 숙소 · 포병 진지 · 남쪽 검문 초소
+   B(300,3200,360,300,'se','노브카 주택 1');cover(330,3230,60,110,'bed');cover(500,3400,90,50,'table');
+   B(820,3150,380,320,'sw','노브카 주택 2');cover(1130,3180,60,110,'bed');cover(900,3260,90,50,'table');
+   B(300,3760,380,300,'ne','노브카 주택 3');cover(330,3930,110,60,'bed');cover(480,3800,90,50,'table');
+   B(870,3800,360,300,'nw','노브카 주택 4');cover(1160,3830,60,110,'bed');cover(950,3950,90,50,'table');
+   B(1900,3200,700,450,'nw','장교 숙소');wall(2150,3216,T,180);wall(2380,3216,T,180);wall(1916,3440,234,T);wall(2230,3440,354,T);cover(1950,3480,60,110,'bed');cover(2450,3480,60,110,'bed');
+   for(const c of[[2450,3900,300,30],[2450,4170,120,30],[2640,4170,110,30],[2450,3900,30,300],[2720,3900,30,300]])cover(...c,'sandbag');cover(2540,4000,120,80,'machine');
+   B(1440,4450,220,160,'e','남쪽 검문 초소');cover(1560,4640,70,20,'barrier');cover(1660,4640,70,20,'barrier');
+   // 바깥 잡동사니
+   for(const c of[[3400,1000,60,40],[3300,2600,60,50],[4600,2900,60,40],[3300,4000,50,60],[5800,3500,60,50],[2100,2900,60,40],[1300,3000,50,50],[500,4400,60,40],[2000,4300,60,50],[4500,4500,60,40],[5200,1300,50,50]])cover(...c);
+   for(const c of[
+    ['toolbox',3620,580],['military',3620,1030],['wood',4290,1030],['desk',4200,620,0,1],['file',4290,680,0,1],
+    ['desk',4570,580],['elec',4790,790],
+    ['military',5280,550,1,1],['weapon',5280,930,1,1],['military',5790,550,0,1],['weapon',5790,800,0,1],
+    ['elec',3720,2570],['desk',4160,2570],['file',3720,2900],
+    ['desk',5020,2340],['weapon',5200,2100],
+    ['med',5020,2720],['medbag',5460,2720],['med',5460,3080],['medbag',5650,2820],
+    ['toolbox',3620,3320],['toolbox',4640,3320],['wood',3620,3950],['military',4640,3950],['toolbox',4350,3600],
+    ['military',5150,3900],['wood',5800,4600],
+    ['jacket',320,3220],['ration',600,3440],['jacket',840,3170],['ration',1140,3410],['jacket',600,3780],['ration',320,4010],['jacket',890,3820],['ration',1170,4040],
+    ['desk',1920,3220],['file',2110,3220],['desk',2560,3220],['jacket',1920,3600],['military',2560,3600],['file',2330,3220],
+    ['military',2480,3940],['wood',2680,4120],
+    ['desk',1460,4470],['file',1600,4560],
+    ['wood',3450,1100],['wood',4500,2500],['military',3300,3800],['wood',1600,3900],['wood',200,4200],['military',5850,1300]])cont(...c);}},
  hospital:{needQ:'n2',n:'성 라파엘 병원',tag:'정전된 대형 병원',mapSub:true,carve:1,noScav:1,static:1,desc:'노바텍이 공백증 환자들을 옮겨 간 대형 병원. 정전된 실내는 거의 보이지 않아요. 지상층과 지하층은 계단실(F)로 오가요. 스캐브는 없고, 공백자와 PMC가 있어요. 지하 격리 실험 구역은 출입 카드가 있어야 열려요. 스캐브로는 들어갈 수 없어요.',w:7200,h:7800,time:2100,ground:'yard',view:600,dark:0.95,botSight:500,
   extDist:1800,pmcDist:1500,scavSafe:700,safe:900,
   roads:[],roadLines:[],scav:[],scavN:[0,0],pmcSq:[2,3],
@@ -2949,6 +3004,7 @@ const MAPS={
    {f:'hollow',chance:1,pts:[[4600,6880],[5500,6950],[6200,6700],[4500,7320],[5100,7320],[5700,7320],[6200,7320]]}],
   zones:{lobby:{x:3700,y:3100,r:220,n:'로비'},er:{x:1775,y:3000,r:200,n:'응급실'},clinic:{x:1800,y:1900,r:220,n:'외래 진료동'},office:{x:1650,y:1225,r:200,n:'원무과'},records:{x:2475,y:1225,r:110,n:'기록실'},hall:{x:3700,y:1650,r:220,n:'중앙 홀'},pharm:{x:3700,y:1010,r:150,n:'약제실'},ward:{x:5600,y:1425,r:200,n:'병동 복도'},surgery:{x:5600,y:2580,r:180,n:'수술실'},roof:{x:6760,y:840,r:100,n:'옥상 계단'},morgue:{x:1650,y:6290,r:200,n:'영안실'},cold:{x:1650,y:7025,r:200,n:'냉동 보관실'},mech:{x:3000,y:6340,r:200,n:'기계실'},dock:{x:3275,y:7150,r:220,n:'하역장'},obs:{x:5375,y:6190,r:200,n:'관찰실'},iso:{x:5375,y:6860,r:240,n:'격리 실험 구역'}},
   safes:[[1040,940],[1800,420],[4730,420],[2380,6020]],safeFix:[[6440,6680]],contN:70,
+  lootAdd:[['cms',2],['grizzly',1.5],['salewa',2],['ledx',0.25],['labserum',0.5],['goldchain',1.5],['cash',2],['rolex',0.6],['usb',1.5],['nvrec',0.3]],lootAddP:0.22,lootRich:1,/* 병원: 비싼 의료품·환자 소지품이 조금 더 (요새보다 높게) */
   zoneLoot:[{x:4250,y:6560,w:2250,h:900,p:0.012,items:[['nvrec',3],['labserum',3],['biomon',1.5],['echodrive',0.6],['crysamp',0.35]]}],/* 격리 실험 구역 상자에서만 아주 드물게 */
   caches:0,
   build(wall,B,cover,cont,door){const O=[];
@@ -3146,8 +3202,8 @@ const MAPS={
 for(const k in MAPS)MAPS[k].key=k;
 let M=MAPS.outskirts;
 const CAL_GOOD={'9x39':'a939sp6','9x18':'a918','9x19':'a919ap','5.45':'a545bs','7.62':'a762bp','12g':'g12slug','7.62R':'a762rsnb','5.56':'a556m995'};
-LOOT.pmc=[['k_tech',0.05],['k_kiba',0.015],['k_cmd',0.03],['k_vault',0.02],['k_comm',0.05],['k_gas',0.1],['k_dorm',0.08],['k_boil',0.08],['k_annex',0.04],['k_gold',0.04],['k_arm',0.05],['k_boss',0.05],['k_dock',0.05],['compass',0.8],['binoc',0.4],['wparts',0.6],['radio',0.4],['water',2],['crackers',2],['dot',0.4],['supp',0.2],['extmag',0.3],['cash',1],['usb',0.6],['goldchain',0.4],['salewa',1.2],['ai2',2.5],['bandage',2.5],['splint',1.5],['btc',0.15],['gpu',0.12],['rolex',0.3],['intel',0.4],['hdd',2],['a545bs',0.6],['a762bp',0.6],['cigs',3],['bolts',2],['wires',2],['matches',2]];
-LOOT.cache=[['a545bs',2],['a762bp',2],['a919ap',1.5],['g12slug',1],['salewa',2],['ai2',3],['esmarch',2],['ibu',1],['grizzly',0.25],['cash',3],['goldchain',1.5],['rolex',0.5],['btc',0.15],['dot',0.6],['extmag',0.5],['vodka',1.5],['cigs',2],['tushonka',2],['water',2],['compass',0.8],['k_gas',0.15],['k_dorm',0.12],['k_boil',0.12],['k_annex',0.06],['k_gold',0.06],['k_arm',0.08]];
+LOOT.pmc=[['k_tech',0.05],['k_kiba',0.015],['k_cmd',0.03],['k_vault',0.02],['k_comm',0.05],['k_gas',0.1],['k_dorm',0.08],['k_boil',0.08],['k_annex',0.04],['k_gold',0.04],['k_ammo',0.04],['k_arm',0.05],['k_boss',0.05],['k_dock',0.05],['compass',0.8],['binoc',0.4],['wparts',0.6],['radio',0.4],['water',2],['crackers',2],['dot',0.4],['supp',0.2],['extmag',0.3],['cash',1],['usb',0.6],['goldchain',0.4],['salewa',1.2],['ai2',2.5],['bandage',2.5],['splint',1.5],['btc',0.15],['gpu',0.12],['rolex',0.3],['intel',0.4],['hdd',2],['a545bs',0.6],['a762bp',0.6],['cigs',3],['bolts',2],['wires',2],['matches',2]];
+LOOT.cache=[['a545bs',2],['a762bp',2],['a919ap',1.5],['g12slug',1],['salewa',2],['ai2',3],['esmarch',2],['ibu',1],['grizzly',0.25],['cash',3],['goldchain',1.5],['rolex',0.5],['btc',0.15],['dot',0.6],['extmag',0.5],['vodka',1.5],['cigs',2],['tushonka',2],['water',2],['compass',0.8],['k_gas',0.15],['k_dorm',0.12],['k_boil',0.12],['k_annex',0.06],['k_gold',0.06],['k_ammo',0.06],['k_arm',0.08]];
 LOOT.boss=[['slick',0.2],['vudu',0.3],['osprey',0.3],['a939sp6',0.8],['ledx',0.15],['btc',0.15],['gpu',0.25],['rolex',0.6],['intel',0.8],['goldchain',0.6], // 귀중품은 드물게
  ['a545bs',2],['a762bp',2.5],['a919ap',1.5],['g12slug',1],['a556m995',0.6],['a762rsnb',0.5],['salewa',1.5],['grizzly',0.8],['cms',1],['ibu',0.8],['holo',1],['scope28',0.8],['supp',0.8],['drum',0.5],['pso',0.4],['f1',1],['rgd5',1],['rdg2',1]];
 // 팩션: team이 같으면 아군. AI 진영(스캐브/보스/경호원/레이더/로그)은 서로 우호적, PMC는 자기 분대 외 모두 적대.
@@ -4978,15 +5034,12 @@ if(raidRestored)setTimeout(()=>toast('레이드 도중 페이지가 새로고침
 syncSortMode();
 renderHideout();
 // ===== 업데이트 소식: 새 버전을 처음 열면 한 번 보여 줌 =====
-const PATCH={id:'2026-12-07l',title:'업데이트 소식',items:[
- ['쇼핑몰 확장','쇼핑몰이 세 배쯤 넓어졌어요(레이드 34분). 동쪽에 신관(영화관·백화점·금은방 금고실·게임 센터·전자 대형점·푸드홀·서점)이 연결 통로로 이어지고, 남쪽에 주차 빌딩·버스 터미널·패스트푸드 식당·주유소·자동차 매장·물류 창고·공사장이 생겼어요.'],
- ['쇼핑몰 탈출구 바뀜','남쪽 주차장 출구·동쪽 서비스 도로는 없어졌어요. 새 탈출구: 동쪽 고속도로 진입로, 동쪽 램프, 남쪽 버스 정류장, 남동 공사장. 남서 배수로는 맵 남서쪽 끝으로 옮겼어요.'],
- ['일직선 복도','본관과 신관 복도에 기둥·광고판을 엇갈리게 세워서 끝에서 끝까지 한 번에 보이지 않아요. 마무치도 판마다 다른 곳에서 시작해요.'],
- ['쇼핑몰 전리품','작은 값나가는 물건(금목걸이·현금·USB 등)이 조금 더 나와요. 신관 금은방 금고실은 새 열쇠가 필요해요(마요 퀘스트 「백화점」 보상).'],
- ['공장 낮 밝기','공장 건물 밖은 이제 외곽 마을처럼 낮엔 밝고 밤엔 어두워요. 건물 안은 그대로 늘 어두워요. 쇼핑몰도 같아요.'],
- ['새 퀘스트','쇼핑몰 새 구역 일반 퀘스트 11개가 생겼어요.'],
- ['적 움직임','넓은 맵에서 적이 먼 길을 못 찾고 서 있던 문제를 고쳤고, 좁은 문틀·선반 사이에 덜 걸려요.'],
- ['공백자','공백자가 환자복 차림으로 바뀌었어요. 1호는 더 눈에 띄어요.']]};
+const PATCH={id:'2026-12-07m',title:'업데이트 소식',items:[
+ ['검문 요새 확장','요새가 세 배쯤 넓어졌어요(레이드 35분). 강 건너 북동쪽에 비행장(헬기 격납고·관제탑·탄약고), 남동쪽에 레이더 기지·사격장·야전 의무실·전차 정비창·연병장·훈련장, 남서쪽에 버려진 마을 「노브카」·장교 숙소·포병 진지가 생겼어요. 로그 경비조도 새 구역마다 있어요.'],
+ ['요새 탈출구 바뀜','남쪽 검문소는 맵 남쪽 끝으로 옮겼고, 동쪽 철조망 틈은 없어졌어요. 새 탈출구: 활주로 끝, 동쪽 도로, 남동 숲길.'],
+ ['요새 전리품','군용 소품(군용 지도·무전기·쌍안경·수류탄·기밀 문서 등)이 조금 더 나와요. 비행장 탄약고는 새 열쇠가 필요해요(후카 퀘스트 「탄약고 열쇠」).'],
+ ['새 퀘스트','요새 새 구역 일반 퀘스트 10개가 생겼어요.'],
+ ['병원 전리품','병원 상자에 물건이 하나씩 더 들어 있고, 비싼 의료품(CMS·그리즐리·드물게 LEDX)과 환자 소지품(금목걸이·현금·롤렉스)이 더 자주 나와요. 공백자도 가끔 소지품을 지니고 있어요.']]};
 function showPatch(){if(S.seenPatch===PATCH.id)return;const fresh=!S.seenTut;S.seenPatch=PATCH.id;save();if(fresh)return;
  openModal(PATCH.title,c=>{c.innerHTML=`<div class="card" style="max-width:640px"><div class="dim" style="margin-bottom:8px">게임이 업데이트됐어요. 진행 상황은 그대로예요.</div>${PATCH.items.map(([t,d])=>`<div style="margin:9px 0"><b style="color:#e8d38a">${t}</b><div style="font-size:13px;line-height:1.55;margin-top:2px">${d}</div></div>`).join('')}<div style="text-align:right;margin-top:10px"><button class="primary" id="patchOk">확인</button></div></div>`;c.querySelector('#patchOk').onclick=closeModal;});}
 if(!S.seenTut){S.seenPatch=PATCH.id;save();openGuide('flow');}else setTimeout(showPatch,raidRestored?8500:600);
