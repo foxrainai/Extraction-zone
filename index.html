@@ -2144,7 +2144,7 @@ function bagsEl(){openBags=openBags.filter(b=>bagHost(b));const wrap=document.cr
  for(const b of openBags){const box=document.createElement('div');box.style.cssText='border:1px solid #3a3f2e;border-radius:4px;padding:6px 8px 2px;margin-bottom:8px;background:#161911;display:inline-block;margin-right:8px;vertical-align:top';
   const h=document.createElement('div');h.style.cssText='display:flex;gap:8px;align-items:center;margin-bottom:4px;font-size:12px';
   h.innerHTML=`<b>${ITEMS[b.id].n}</b><span class="dim">${catTag(b,true)}</span><span class="grow"></span>`;
-  const x=document.createElement('button');x.textContent='닫기';x.style.padding='2px 8px';x.onclick=()=>{openBags=openBags.filter(o=>o!==b);changed();};h.appendChild(x);
+  const so=document.createElement('button');so.textContent='정리';so.title='이 상자 정리 (마우스를 올리고 Q)';so.style.padding='2px 8px';so.onclick=ev=>{ev.stopPropagation();sortGrid(b.grid,S.sortMode||'type');ui('click');changed();};h.appendChild(so);const x=document.createElement('button');x.textContent='닫기';x.style.padding='2px 8px';x.onclick=()=>{openBags=openBags.filter(o=>o!==b);changed();};h.appendChild(x);
   box.append(h,gridEl(b.grid,null));wrap.appendChild(box);}
  return wrap;}
 // ----- 툴팁 -----
@@ -5214,7 +5214,8 @@ const PATCHES=[ // 오래된 것 → 최신. 못 본 소식을 모두 모아 보
  {id:'2026-12-07t',items:[['탄 무게','5.45 이골닉·7.62 MAI AP 탄이 한 발에 100g으로 잘못 들어가 있던 문제를 고쳤어요. 이제 같은 구경 탄과 무게가 같아요(5.45 16g, 7.62 18g).']]},
  {id:'2026-12-07u',items:[['보급품이 귀해졌어요','공장부터는 상자와 적 시체에서 약품과 탄이 덜 나와요(공장·쇼핑몰 약 35%, 요새 45%, 제2 갱도·메아리 정원 50%, 노바텍 제1 연구소 55% 줄어듦). 시체의 여분 탄은 몇 발뿐이고, 총의 탄창도 쏘다 남은 만큼만 차 있어요. 상자에서 나오는 탄 묶음도 절반 크기예요. 외곽 마을과 병원은 그대로예요. 오래 버티려면 상점에서 약과 탄을 챙겨 가세요.'],['적 시체의 탄','적은 예전처럼 좋은 탄으로 쏘지만, 시체에서 나오는 여분 탄은 기본탄이에요(제2 갱도부터는 좋은 탄). 관통탄은 탄창에 남은 몇 발 정도만 건질 수 있어요.'],['PMC가 맵에 더 오래 남아요','레이드 중간에 PMC 분대가 2~3번 더 들어와요(외곽 마을 1~2번, 메아리 정원 제외). AI끼리 싸울 때는 피해가 줄어 PMC가 스캐브·레이더·로그한테 금방 몰살당하지 않아요. 레이더·로그·작업조·경비대는 PMC가 가까이 오거나 먼저 쏘기 전엔 덤비지 않아요. 레이드 후반까지 살아 움직이는 PMC를 만나게 될 거예요.'],['값비싼 전리품','공장부터 상자에서 비싼 물건이 조금 덜 나와요(병원 제외). 탄은 상인이 싸게 사 가요(장비 값의 36% → 22%).']]},
  {id:'2026-12-07v',items:[['노바텍 퓨즈','차단기가 있는 방에서만 나오던 노바텍 퓨즈가 메아리 정원·노바텍 제1 연구소 상자에서도 가끔 나와요.']]},
- {id:'2026-12-08a',items:[['창고 종류별 보기','창고 위에 무기·부착물·탄약·방어구·헬멧·조끼·가방·의료·음식·투척·열쇠·전리품 버튼이 생겼어요. 누르면 그 종류만 밝게 보이고 나머지는 흐려져요. 가방·조끼·케이스 안에 들어 있는 것도 세어서, 그 물건이 든 가방은 초록 점선 테두리와 개수로 표시돼요. 가방 속 물건은 창고 위에 가방별로 꺼내서 보여 주고, 거기서 바로 끌어 옮기거나 Ctrl+클릭할 수 있어요. 물건 자리는 그대로이고, 같은 버튼을 다시 누르면 전체 보기로 돌아가요.']]}];
+ {id:'2026-12-08a',items:[['창고 종류별 보기','창고 위에 무기·부착물·탄약·방어구·헬멧·조끼·가방·의료·음식·투척·열쇠·전리품 버튼이 생겼어요. 누르면 그 종류만 밝게 보이고 나머지는 흐려져요. 가방·조끼·케이스 안에 들어 있는 것도 세어서, 그 물건이 든 가방은 초록 점선 테두리와 개수로 표시돼요. 가방 속 물건은 창고 위에 가방별로 꺼내서 보여 주고, 거기서 바로 끌어 옮기거나 Ctrl+클릭할 수 있어요. 물건 자리는 그대로이고, 같은 버튼을 다시 누르면 전체 보기로 돌아가요.']]},
+ {id:'2026-12-08b',items:[['상자 정리','탄약통·의료품 상자 같은 케이스와 가방을 열면 제목 옆에 「정리」 버튼이 생겨요. 창고 정리 방식(종류별·칸당 가치순·공간 절약)을 그대로 따라요.']]}];
 const PATCH=PATCHES[PATCHES.length-1];
 function showPatch(){if(S.seenPatch===PATCH.id)return;const fresh=!S.seenTut;const k=PATCHES.findIndex(p=>p.id===S.seenPatch);S.seenPatch=PATCH.id;save();if(fresh)return;
  const list=(k<0?PATCHES.slice(-3):PATCHES.slice(k+1)).filter(p=>p.items.length).reverse(); /* 최신이 위 */
