@@ -74,6 +74,9 @@ header .hsep{width:1px;height:26px;background:#3a3f2e;margin:0 2px}
 .panel h2{font-size:12px;color:#a7ae90;margin-bottom:8px;font-weight:700}
 .gwrap{margin-bottom:10px;width:fit-content}
 .gtitle{font-size:11px;color:#8b927a;margin-bottom:3px}
+.item.fdim{opacity:.12;filter:grayscale(1)}.item.fhas{outline:2px dashed #8fae5a;outline-offset:-2px}.scatin{margin:0 0 8px;padding:6px 8px;border:1px dashed #5d7040;border-radius:6px;background:#151a10}.scatin .sh{font-size:11px;color:#a9c27a;margin:2px 0 4px}.scatin .row{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:4px}.scatin .row .item{position:relative!important;left:auto!important;top:auto!important}
+.item .fcnt{position:absolute;right:2px;top:2px;background:#8fae5a;color:#10140c;font-size:10px;font-weight:700;border-radius:8px;padding:0 5px;line-height:15px;z-index:3;pointer-events:none}
+.scat{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}.scat button{padding:3px 9px;font-size:12px;background:#1b1f22;border:1px solid #3a4248;border-radius:12px;color:#c9c3a8}.scat button.on{background:#3d4a2a;border-color:#8fae5a;color:#fff}.scat button i{font-style:normal;opacity:.6;margin-left:3px;font-size:11px}.scat button.zero{opacity:.4}
 .grid{position:relative;background-color:#12150e;background-image:linear-gradient(#323a28 1px,transparent 1px),linear-gradient(90deg,#323a28 1px,transparent 1px);background-size:var(--cell,40px) var(--cell,40px);border:1px solid #363d2c}
 .item{position:absolute;border:1px solid #6b705c;border-left-width:2px;border-radius:2px;overflow:hidden;cursor:grab;padding:2px 3px;display:flex;flex-direction:column;justify-content:space-between}
 .item .nm{display:block;font-size:10px;font-weight:700;line-height:1.1;color:#f2eddb;text-shadow:0 1px 2px #000,0 0 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1985,7 +1988,7 @@ function equipValue(){const e=S.equip;let v=0;for(const k of GEAR_SLOTS)if(e[k])
 let mode='hideout',REG={},invOpen=false;
 function toast(t,ms){const el=$('#toast');el.textContent=t;el.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.opacity=0,ms||1700);}
 function note(t){if(mode==='raid'&&G)msg(t);else toast(t);}
-function itemEl(it,src,inSlot){const d=ITEMS[it.id];const e=document.createElement('div');
+function itemEl(it,src,inSlot){const d=ITEMS[it.id];const e=document.createElement('div');e._it=it;
  e.className='item t-'+d.t+(d.t==='loot'&&d.price>=80000?' rare':'')+(it.hid?' hid':'');
  if(!inSlot){const[w,h]=dims(it);e.style.left=it.x*CELL+1+'px';e.style.top=it.y*CELL+1+'px';e.style.width=w*CELL-2+'px';e.style.height=h*CELL-2+'px';}
  if(it.hid){e.innerHTML='<span class="q">?</span>';e._tip={hid:true};return e;}
@@ -2019,12 +2022,32 @@ function unpackAll(){const e=S.equip;const r1={moved:0,val:0,left:0};
  toast(n?`${n}개를 창고로 옮기고 정리했어요 (${fmt(v)}₽)${l?` · 창고가 꽉 차서 ${l}개는 남았어요`:''}`:'옮길 물건이 없어요 (의료품과 내 총에 맞는 탄약은 그대로 둬요)');changed();}
 function unpackGrid(g){const r=moveToStash([g]);if(r.moved)sortGrid(S.stash,S.sortMode||'type');ui(r.moved?'zip':'click');toast(r.moved?`${r.moved}개를 창고로 옮겼어요${r.left?` · ${r.left}개는 자리가 없어 남았어요`:''}`:'옮길 물건이 없어요');changed();}
 const hasUnpack=()=>{const e=S.equip;return [e.backpack&&e.backpack.grid,e.rig&&e.rig.grid,e.pockets].filter(Boolean).some(g=>g.items.some(i=>!keepKit(i)));};
+/* 창고 종류별 보기: 고른 종류만 밝게, 나머지는 흐리게(자리는 그대로) */
+const STASH_CAT=[['all','전체'],['weapon','무기'],['mod','부착물'],['ammo','탄약'],['armor','방어구'],['helmet','헬멧'],['gear','조끼·가방'],['med','의료'],['food','음식'],['grenade','투척'],['key','열쇠·케이스'],['loot','전리품']];
+const CAT_T={weapon:'weapon',mod:'mod',scope:'mod',muzzle:'mod',stock:'mod',ammo:'ammo',armor:'armor',helmet:'helmet',headset:'helmet',rig:'gear',backpack:'gear',med:'med',grenade:'grenade',key:'key',case:'key',gadget:'key'};
+const catOf=it=>FOOD[it.id]?'food':CAT_T[ITEMS[it.id].t]||'loot';let stashCat='all';
+const catIn=(g,k)=>{let n=0;if(g)for(const x of g.items){if(catOf(x)===k)n++;n+=catIn(x.grid,k);}return n;}; /* 가방·케이스 안까지 */
+const inStash=c=>{if(c===S.stash)return true;const walk=g=>g.items.some(x=>x.grid&&(x.grid===c||walk(x.grid)));return walk(S.stash);};
+function catMark(el,it){el.classList.remove('fdim','fhas');const old=el.querySelector('.fcnt');if(old)old.remove();if(stashCat==='all'||catOf(it)===stashCat)return;
+ const n=catIn(it.grid,stashCat);if(n){el.classList.add('fhas');const b=document.createElement('span');b.className='fcnt';b.textContent=n;el.appendChild(b);}else el.classList.add('fdim');}
+/* 고른 종류가 가방·케이스 안에 있으면 창고 위에 꺼내서 보여 줌(끌어서 옮기거나 Ctrl+클릭 가능) */
+function stashCatIn(){const box=document.createElement('div');box.id='scatin';if(stashCat==='all')return box;
+ const groups=[];const walk=(g,path)=>{for(const x of g.items)if(x.grid){const hit=x.grid.items.filter(y=>catOf(y)===stashCat);const nm=[...path,ITEMS[x.id].s||ITEMS[x.id].n].join(' › ');if(hit.length)groups.push([nm,x.grid,hit]);walk(x.grid,[...path,ITEMS[x.id].s||ITEMS[x.id].n]);}};walk(S.stash,[]);
+ if(!groups.length)return box;box.className='scatin';
+ for(const[nm,g,hit]of groups){const h=document.createElement('div');h.className='sh';h.textContent=`${nm} 안 (${hit.length})`;box.appendChild(h);const r=document.createElement('div');r.className='row';REG[g.cid]=g;
+  for(const it of hit){const el=itemEl(it,{type:'grid',cont:g});const[w,hh]=dims(it);el.style.width=w*CELL-2+'px';el.style.height=hh*CELL-2+'px';r.appendChild(el);}box.appendChild(r);}
+ return box;}
+function stashCatBar(){const bar=document.createElement('div');bar.className='scat';const cnt={all:0};const walk=g=>{for(const it of g.items){const k=catOf(it);cnt[k]=(cnt[k]||0)+1;cnt.all++;if(it.grid)walk(it.grid);}};walk(S.stash);
+ for(const[k,n]of STASH_CAT){const b=document.createElement('button');b.innerHTML=`${n}<i>${cnt[k]||0}</i>`;if(k===stashCat)b.classList.add('on');if(!cnt[k])b.classList.add('zero');
+  b.onclick=()=>{stashCat=stashCat===k?'all':k;bar.querySelectorAll('button').forEach((x,i)=>x.classList.toggle('on',STASH_CAT[i][0]===stashCat));
+   {const o=document.getElementById('scatin');if(o)o.replaceWith(stashCatIn());}for(const g of document.querySelectorAll('.grid')){const c=REG[g.dataset.cid];if(!c||!inStash(c))continue;for(const el of g.querySelectorAll(':scope>.item'))if(el._it)catMark(el,el._it);}ui('click');};bar.appendChild(b);}
+ return bar;}
 function gridEl(c,title){const wrap=document.createElement('div');wrap.className='gwrap';
  if(title){const h=document.createElement('div');h.className='gtitle';h.appendChild(document.createTextNode(title));if(c!==S.stash&&mode!=='raid'&&(c===S.equip.pockets||(S.equip.rig&&c===S.equip.rig.grid)||(S.equip.backpack&&c===S.equip.backpack.grid))){const ub=document.createElement('button');ub.className='gsort';ub.textContent='창고로';ub.title='이 칸의 물건을 전부 창고로';ub.onclick=ev=>{ev.stopPropagation();unpackGrid(c);};h.appendChild(ub);}
   if(c!==S.stash){const sb=document.createElement('button');sb.className='gsort';sb.textContent='정리';sb.title='이 칸 정리 (마우스를 올리고 Q)';sb.onclick=ev=>{ev.stopPropagation();sortGrid(c,S.sortMode||'type');ui('click');refreshInv();};h.appendChild(sb);}wrap.appendChild(h);}
  const g=document.createElement('div');g.className='grid';g.dataset.cid=c.cid;g.style.width=c.w*CELL+2+'px';g.style.height=c.h*CELL+2+'px';
  g.addEventListener('mousedown',ev=>{if(!ev.ctrlKey&&!ev.metaKey&&ev.button===0)lastGrid=c;});
- REG[c.cid]=c;for(const it of c.items)g.appendChild(itemEl(it,{type:'grid',cont:c}));
+ REG[c.cid]=c;for(const it of c.items){const el=itemEl(it,{type:'grid',cont:c});if(stashCat!=='all'&&mode!=='raid'&&inStash(c))catMark(el,it);g.appendChild(el);}
  wrap.appendChild(g);return wrap;}
 function slotEl(k){const s=SLOTS[k];const el=document.createElement('div');el.className='slot';el.dataset.slot=k;el.style.width=Math.round(s.w*CELL/40)+'px';el.style.height=Math.round(s.h*CELL/40)+'px';
  const it=S.equip[k];if(it)el.appendChild(itemEl(it,{type:'slot',slot:k},true));else{const l=document.createElement('div');l.className='lbl';l.textContent=s.n;el.appendChild(l);}return el;}
@@ -2423,7 +2446,7 @@ function renderHideout(){setTimeout(markMore,0);REG={};if(!S.ach){S.ach={};const
    if(ready.length){const b=document.createElement('button');b.textContent='모두 받기';b.className='primary';b.style.padding='3px 10px';b.onclick=()=>{let n=0;S.insQ=S.insQ.filter(q=>{if(q.at>S.stats.raids)return true;if(addTo(S.stash,q.it)){n++;return false;}return true;});toast(n?`보험 반환품 ${n}개 수령`:'창고 공간이 부족합니다');changed();};bx.appendChild(b);}
    sb.appendChild(bx);}}
  if(openBags.length)sb.appendChild(bagsEl());
- sb.appendChild(gridEl(S.stash,null));
+ sb.appendChild(stashCatBar());sb.appendChild(stashCatIn());sb.appendChild(gridEl(S.stash,null));
  const sv=S.stash.items.reduce((a,i)=>a+value(i),0);
  $('#stashInfo').innerHTML=`보관 가치 <b style="color:#f0d270;font-family:ui-monospace,monospace">${fmt(sv)}₽</b>`;
  const st=S.stats;$('#stats').innerHTML=`<span>레이드 <b>${st.raids}</b></span><span>생존 <b style="color:#8fd49a">${st.surv}</b></span><span>사망 <b style="color:#e08a7a">${st.kia}</b></span><span>사살 <b>${st.kills}</b></span><span>착용 장비 <b style="color:#f0d270">${fmt(equipValue())}₽</b></span>`;
@@ -5190,7 +5213,8 @@ const PATCHES=[ // 오래된 것 → 최신. 못 본 소식을 모두 모아 보
  {id:'2026-12-07s',items:[['요새 상자 위치','노브카 주택 1의 옷가지 상자가 침대에 파묻혀 열 수 없던 문제를 고쳤어요. 같은 문제가 있던 장교 숙소 군용 상자와 관제탑 전자 부품 상자도 옮겼어요.']]},
  {id:'2026-12-07t',items:[['탄 무게','5.45 이골닉·7.62 MAI AP 탄이 한 발에 100g으로 잘못 들어가 있던 문제를 고쳤어요. 이제 같은 구경 탄과 무게가 같아요(5.45 16g, 7.62 18g).']]},
  {id:'2026-12-07u',items:[['보급품이 귀해졌어요','공장부터는 상자와 적 시체에서 약품과 탄이 덜 나와요(공장·쇼핑몰 약 35%, 요새 45%, 제2 갱도·메아리 정원 50%, 노바텍 제1 연구소 55% 줄어듦). 시체의 여분 탄은 몇 발뿐이고, 총의 탄창도 쏘다 남은 만큼만 차 있어요. 상자에서 나오는 탄 묶음도 절반 크기예요. 외곽 마을과 병원은 그대로예요. 오래 버티려면 상점에서 약과 탄을 챙겨 가세요.'],['적 시체의 탄','적은 예전처럼 좋은 탄으로 쏘지만, 시체에서 나오는 여분 탄은 기본탄이에요(제2 갱도부터는 좋은 탄). 관통탄은 탄창에 남은 몇 발 정도만 건질 수 있어요.'],['PMC가 맵에 더 오래 남아요','레이드 중간에 PMC 분대가 2~3번 더 들어와요(외곽 마을 1~2번, 메아리 정원 제외). AI끼리 싸울 때는 피해가 줄어 PMC가 스캐브·레이더·로그한테 금방 몰살당하지 않아요. 레이더·로그·작업조·경비대는 PMC가 가까이 오거나 먼저 쏘기 전엔 덤비지 않아요. 레이드 후반까지 살아 움직이는 PMC를 만나게 될 거예요.'],['값비싼 전리품','공장부터 상자에서 비싼 물건이 조금 덜 나와요(병원 제외). 탄은 상인이 싸게 사 가요(장비 값의 36% → 22%).']]},
- {id:'2026-12-07v',items:[['노바텍 퓨즈','차단기가 있는 방에서만 나오던 노바텍 퓨즈가 메아리 정원·노바텍 제1 연구소 상자에서도 가끔 나와요.']]}];
+ {id:'2026-12-07v',items:[['노바텍 퓨즈','차단기가 있는 방에서만 나오던 노바텍 퓨즈가 메아리 정원·노바텍 제1 연구소 상자에서도 가끔 나와요.']]},
+ {id:'2026-12-08a',items:[['창고 종류별 보기','창고 위에 무기·부착물·탄약·방어구·헬멧·조끼·가방·의료·음식·투척·열쇠·전리품 버튼이 생겼어요. 누르면 그 종류만 밝게 보이고 나머지는 흐려져요. 가방·조끼·케이스 안에 들어 있는 것도 세어서, 그 물건이 든 가방은 초록 점선 테두리와 개수로 표시돼요. 가방 속 물건은 창고 위에 가방별로 꺼내서 보여 주고, 거기서 바로 끌어 옮기거나 Ctrl+클릭할 수 있어요. 물건 자리는 그대로이고, 같은 버튼을 다시 누르면 전체 보기로 돌아가요.']]}];
 const PATCH=PATCHES[PATCHES.length-1];
 function showPatch(){if(S.seenPatch===PATCH.id)return;const fresh=!S.seenTut;const k=PATCHES.findIndex(p=>p.id===S.seenPatch);S.seenPatch=PATCH.id;save();if(fresh)return;
  const list=(k<0?PATCHES.slice(-3):PATCHES.slice(k+1)).filter(p=>p.items.length).reverse(); /* 최신이 위 */
