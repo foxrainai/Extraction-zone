@@ -240,7 +240,8 @@ header .hsep{width:1px;height:26px;background:#3a3f2e;margin:0 2px}
 .endbox h1{font-size:34px;margin-bottom:6px;letter-spacing:1px}
 .endbox p{color:#8b927a;margin-bottom:16px}
 #endD{text-align:left;margin:0 auto 20px;line-height:1.9;font-size:14px;max-width:400px}
-#endD div{display:flex;justify-content:space-between;gap:20px}#endD div span.dim:first-child{white-space:nowrap}#endD .hl{display:block}#endD .hl>div{gap:14px}
+#endD div{display:flex;justify-content:space-between;gap:20px}#endD div span.dim:first-child{white-space:nowrap}#endD .hl{display:block}
+#endD div.lg{display:block;line-height:1.55;margin:4px 0 6px}#endD div.lg span.dim{display:block;font-size:13px}#endD div.lg b{display:block;font-weight:600;font-size:13px;text-align:left}#endD .hl>div{gap:14px}
 
 .item .nm{font-size:calc(10px*var(--k,1))}.item.n1 .nm{font-size:calc(9.5px*var(--k,1))}.item.n1l:not(.s1) .nm{font-size:calc(8.5px*var(--k,1))}.item.s1w .nm{font-size:calc(9px*var(--k,1))}
 .item .ct{font-size:calc(9.5px*var(--k,1));line-height:calc(11px*var(--k,1))}.item .tg{font-size:calc(9px*var(--k,1))}.slot .item .nm{font-size:calc(11px*var(--k,1))}.slot .item .tg{font-size:calc(10px*var(--k,1))}
@@ -2161,7 +2162,8 @@ function tipHTML(t){if(t.hid)return'<div class="tn">???</div><div class="th">수
  if(d.cls&&d.t!=='weapon'){h+=L('방호 등급',d.cls+'등급');if(d.t==='helmet')h+=L('보호 범위',Math.round(d.cov*100)+'%');if(d.t==='armor'||d.armored)h+=L('보호 부위','흉부 · 복부');
   const r=it.dur/d.dur;h+=L('내구도',`${Math.ceil(it.dur)} / ${d.dur}`)+`<div class="tb"><i style="width:${r*100}%;background:${r>0.6?'#8fd49a':r>0.3?'#d8c86a':'#e06a5a'}"></i></div>`;
   if(d.view)h+=`<div class="tf" style="color:#e0964a">시야 거리 ${d.view>=250?'크게 ':''}감소 (−${Math.round(d.view/10)}m)</div>`;if(d.fov)h+=`<div class="tf" style="color:#e0764a">앞쪽 ${d.fov}°만 보임 (옆·뒤는 어두움)</div>`;if(d.deaf)h+=`<div class="tf" style="color:#e0764a">소리 듣는 거리 −${Math.round((1-d.deaf)*100)}% · 소리 방향이 흐려짐</div>`;if(d.noHeadset)h+='<div class="tf" style="color:#e0964a">헤드셋과 함께 착용 불가</div>';if(d.armored)h+='<div class="tf" style="color:#e0964a">방탄복과 함께 착용 불가</div>';}
- if(d.gw){h+=L('수납',`${d.gw} x ${d.gh} (${d.gw*d.gh}칸)`);if(it.grid&&!t.shop&&it.grid.items.length)h+=L('들어 있는 것',it.grid.items.length+'개');if(d.t==='rig')h+='<div class="tf" style="color:#8fd49a">여기 있는 탄으로 장전하면 30% 빠름</div>';}
+ if(d.gw){h+=L('수납',`${d.gw} x ${d.gh} (${d.gw*d.gh}칸)`);if(it.grid&&!t.shop&&it.grid.items.length){const cn={};for(const x of it.grid.items){const k=x.hid?'???':(ITEMS[x.id].s||ITEMS[x.id].n);cn[k]=(cn[k]||0)+(ITEMS[x.id].t==='ammo'?0:1);if(ITEMS[x.id].t==='ammo')cn[k+'@a']=(cn[k+'@a']||0)+(x.n||1);}
+  const ls=Object.keys(cn).filter(k=>!k.endsWith('@a')).map(k=>cn[k+'@a']?`${k} ${cn[k+'@a']}발`:cn[k]>1?`${k} ×${cn[k]}`:k);h+=L('들어 있는 것',`${it.grid.items.length}개`)+`<div class="tf" style="color:#c9c3a8;line-height:1.5">${ls.slice(0,8).join(' · ')}${ls.length>8?` 외 ${ls.length-8}종`:''}</div>`;}if(d.t==='rig')h+='<div class="tf" style="color:#8fd49a">여기 있는 탄으로 장전하면 30% 빠름</div>';}
  h+='<div class="tsec">'+L('크기',`${d.w} x ${d.h}`)+L('무게',(t.shop&&d.t==='ammo'?(d.kg*30):weightOf(it)).toFixed(2)+'kg')+(t.shop?'':L('가치',`약 ${fmt(value(it))}₽`)+(mode==='hideout'?L('판매가',`${fmt(sellPrice(it))}₽ <span style="color:#8b927a;font-weight:400">(${TRADERS[sellInfo(it).tr].n})</span>`):''))+'</div>';
  const nd=NEED[it.id];
  if(nd){h+=`<div class="tsec"><div class="th">필요한 곳 · 보유 ${nd.have}개</div>`;for(const[k,arr]of[['q',nd.q],['h',nd.h]])for(const x of arr)h+=`<div class="tl"><span style="color:${k==='q'?'#e8c84a':'#6cc6e8'}">${k==='q'?'':'시설 '}${x.t}</span><b class="${nd.have>=x.n?'ok':'no'}">${Math.min(nd.have,x.n)}/${x.n}</b></div>`;h+='</div>';}
@@ -4018,7 +4020,7 @@ const SEV_IDLE=['8년 동안 걸은 길이야. 어디가 시끄러운지는 알�
 function sevForced(k){return k==='mall'&&S.quests.m12b&&S.quests.m12b.st==='active';}
 function sevRoll(){const b={};for(const[k,m]of Object.entries(MAPS)){if(m.locked||m.hidden||!m.boss)continue;b[k]=sevForced(k)||Math.random()<m.boss.chance;}return b;}
 function renderSev(el){const b=S.sevBrief;
- el.innerHTML=`<div class="sevrow"><img src="${SEV_IMG}" alt=""><div class="sevt"><b>정찰 브리핑</b><small>맵 네 곳을 미리 둘러보고, 다음 레이드에 보스가 나오는지 알려 줘요. 결과는 다음 출격 한 번에만 맞아요. 위쪽 맵 버튼에도 표시돼요.</small>
+ el.innerHTML=`<div class="sevrow"><img src="${SEV_IMG}" alt=""><div class="sevt"><b>정찰 브리핑</b><small>맵 ${Object.values(MAPS).filter(m=>!m.locked&&!m.hidden&&m.boss).length}곳을 미리 둘러보고, 다음 레이드에 보스가 나오는지 알려 줘요. 결과는 다음 출격 한 번에만 맞아요. 위쪽 맵 버튼에도 표시돼요.</small>
  ${b?`<div class="sevres">${Object.keys(b).map(k=>`<span class="${b[k]?'y':'n'}">${MAPS[k].n}: ${BOSS_NM[k]} ${b[k]?'있음':'없음'}</span>`).join('')}${S.map==='outskirts'&&S.diff==='easy'?'<span class="n">외곽 쉬움에서는 보스가 안 나와요</span>':''}</div>`:''}
  <small style="margin-top:4px"><b style="color:#b8bcc8">공명 감지</b> · 레이드 중 가끔 세븐이 퀘스트 아이템이나 귀한 물건이 있는 방향을 알려 줘요. 화면에 회색 파동이나 「공명」 화살표가 보이면 그쪽이에요. (자동, 무료)</small></div>
  <button class="sevbtn">${b?'✓ 정찰 완료':`정찰 부탁<br><small>${fmt(SEV_PRICE)}₽</small>`}</button></div>`;
@@ -4031,7 +4033,12 @@ function resoTargets(){const want=new Set();for(const q of QUESTS){const st=S.qu
 function resoHum(x,y){const sp=spat(x,y,2400);const g=sp?Math.max(0.35,sp.g):0.35,pan=sp?sp.pan:0;vTone({f:98,f2:92,dur:1.8,gain:0.1*g,type:'sine',pan,att:0.4});vTone({f:196,f2:184,dur:1.6,gain:0.035*g,type:'sine',pan,att:0.5});}
 function resoTick(dt){if(G.scav||G.over)return;if(G.reso&&G.reso.t>0)G.reso.t-=dt;if(G.resoNext==null)G.resoNext=G.elapsed+rand(45,75);if(G.elapsed<G.resoNext)return;
  G.resoNext=G.elapsed+rand(80,120);const T=resoTargets();if(!T.length)return;const fresh=T.filter(t=>!t.c.sevPing);const t=(fresh.length?fresh:T).sort((a,b)=>a.d-b.d)[0];t.c.sevPing=1;
- G.reso={x:t.x,y:t.y,t:5,T:5};resoHum(t.x,t.y);msg('[세븐] '+pick(['저쪽에서 뭔가 울려.','느껴져? 저쪽이야.','이 근처에 뭔가 있어. 귀가 웅웅거려.','저쪽. 돌이 우는 소리랑 비슷해.']));}
+ G.reso={x:t.x,y:t.y,t:5,T:5};G.resoC={c:t.c,until:G.elapsed+120};resoHum(t.x,t.y);msg('[세븐] '+pick(['저쪽에서 뭔가 울려.','느껴져? 저쪽이야.','이 근처에 뭔가 있어. 귀가 웅웅거려.','저쪽. 돌이 우는 소리랑 비슷해.']));}
+/* 공명 받은 상자: 화면 안에 들어오면 테두리로 표시(어두워도 보이게). 열어 보고 닫거나 2분 지나면 사라짐 */
+function drawResoMark(){const R=G.resoC,c=R.c;if(G.elapsed>R.until||(R.seen&&G.loot!==c)){G.resoC=null;return;}if(G.loot===c)R.seen=1;
+ const sx=c.x-cam.x,sy=c.y-cam.y,w=c.w||40,h=c.h||40;if(sx+w<0||sy+h<0||sx>CW||sy>CH)return;const pul=0.55+0.45*Math.sin(G.elapsed*4);
+ ctx.save();ctx.strokeStyle=`rgba(225,228,238,${0.5+0.4*pul})`;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.lineDashOffset=-G.elapsed*12;ctx.strokeRect(sx-5,sy-5,w+10,h+10);ctx.setLineDash([]);
+ if(Math.hypot(c.x+w/2-P.x,c.y+h/2-P.y)>140){ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(10,12,16,.8)';ctx.strokeText('공명',sx+w/2,sy-10);ctx.fillStyle='rgba(225,227,235,.95)';ctx.fillText('공명',sx+w/2,sy-10);}ctx.restore();}
 function drawReso(px,py){const r=G.reso,k=r.t/r.T,fade=Math.max(0,Math.min(1,r.t/0.8,(r.T-r.t)/0.4));const sx=r.x-cam.x,sy=r.y-cam.y;ctx.save();
  if(sx>30&&sx<CW-30&&sy>30&&sy<CH-30){for(let i=0;i<3;i++){const ph=((1-k)*2.2+i/3)%1;ctx.beginPath();ctx.arc(sx,sy,12+ph*70,0,7);ctx.strokeStyle=`rgba(210,212,222,${0.8*(1-ph)*fade})`;ctx.lineWidth=3;ctx.stroke();}}
  else{const a=Math.atan2(sy-py,sx-px),m=60;const dx=Math.cos(a),dy=Math.sin(a);const fx=dx>0?(CW-m-px)/dx:dx<0?(m-px)/dx:1e9,fy=dy>0?(CH-m-py)/dy:dy<0?(m-py)/dy:1e9;const f=Math.min(fx,fy);const ex=px+dx*f,ey=py+dy*f;
@@ -4484,8 +4491,10 @@ function endRaid(res){if(G.over)return;G.over=true;if(G.stOn>0){G.stOn=0;if(SND.
  else{if(G.giftSent)rows.push(['우편함','요리에게서 무장 선물이 도착했어요']);rows.push(['잃은 장비',fmt(before-secV)+'₽'],['보안 컨테이너에서 지킨 가치',fmt(secV)+'₽']);if(insBack||insLost||(typeof insB!=='undefined'&&insB))rows.push(['보험',[insBack?`${insBack}개 반환 예정 (다음 레이드 후)`:'',insB?`중개 보험 ${insB}개 (3레이드 후)`:'',insLost?`${insLost}개 회수 실패`:''].filter(Boolean).join(' · ')]);}
  const hitLogHTML=(res!=='survived'&&P.hitLog&&P.hitLog.length)?'<div class="hl" style="margin-top:10px;border-top:1px solid #2e3328;padding-top:8px"><div class="dim" style="font-size:12px;margin-bottom:4px">피격 기록 (최근 순)</div>'+P.hitLog.slice().reverse().map(h=>`<div style="display:flex;justify-content:space-between;gap:14px;font-size:12px"><span><b style="color:${h.part==='head'||h.part==='thorax'?'#e88a7a':'#d8d4c4'}">${PART_NAME[h.part]} −${h.dmg}</b> <span class="dim">${!h.ab?'보호 없음':h.pen?h.ab+' 관통':h.ab+'이 막음'}</span></span><span class="dim">${h.am} · ${h.by}${h.z>=5?` · <span style="color:#e8a070">${h.z}초 노출</span>`:''}</span></div>`).join('')+((P.hitLog[P.hitLog.length-1]||{}).part==='head'&&(P.hitLog[P.hitLog.length-1].z||0)>=6?`<div style="font-size:12px;color:#e8a070;margin-top:6px">같은 적에게 ${P.hitLog[P.hitLog.length-1].z}초 동안 노출돼서 조준이 맞춰졌어요. 오래 버티지 말고 엄폐했다가 다시 나오면 머리에 맞을 확률이 내려가요.</div>`:'')+'</div>':'';
  {const sk=skApply(res);if(sk.gains.length)rows.push([sk.scav?'스캐브 스킬 경험치':'스킬 경험치',sk.gains.join(' · ')+(sk.mul<1?' (죽어서 절반)':'')+(sk.ups.length?` · <span style="color:#9cd88a">${sk.ups.join(', ')} 달성!</span>`:'')]);}
- rows.push(['이번 레이드 등장',G.spawned.join(', ')+(G.waves?` · PMC 증원 ${G.waves}회`:'')+(G.left?` · 먼저 탈출한 PMC ${G.left}명`:'')]);
- $('#endD').innerHTML=rows.map(r=>`<div><span class="dim">${r[0]}</span><b style="text-align:right">${r[1]}</b></div>`).join('')+hitLogHTML;
+ {const agg=new Map();for(const s0 of G.spawned){const m=/^(.*?) (\d+)$/.exec(s0);if(m)agg.set(m[1],(agg.get(m[1])||0)+(+m[2]));else agg.set(s0,-1);} /* 같은 세력 묶음은 합쳐서 */
+  const sp=[...agg].filter(([k,v])=>v!==0).map(([k,v])=>v<0?k:`${k} ${v}`);
+  rows.push(['이번 레이드 등장',sp.join(', ')+(G.pmcWaves?` · 중간 합류 PMC ${G.pmcWaves}개 분대`:'')+(G.waves?` · PMC 증원 ${G.waves}회`:'')+(G.left?` · 먼저 탈출한 PMC ${G.left}명`:'')]);}
+ $('#endD').innerHTML=rows.map(r=>String(r[1]).replace(/<[^>]*>/g,'').length>34?`<div class="lg"><span class="dim">${r[0]}</span><b>${r[1]}</b></div>`:`<div><span class="dim">${r[0]}</span><b style="text-align:right">${r[1]}</b></div>`).join('')+hitLogHTML;
  $('#btnBack').textContent=G.transitTo&&res==='survived'?'메아리 정원으로 내려가기':'은신처로 돌아가기';if(G.transitTo&&res==='survived')$('#endD').insertAdjacentHTML('afterbegin','<div><span class="dim">이동</span><b style="text-align:right;color:#e8c84a">화물 승강기를 타고 메아리 정원으로 내려가요. 지금 장비 그대로 이어서 들어가요.</b></div>');
  $('#end').style.display='flex';}
 
@@ -4915,7 +4924,7 @@ function render(){ctx.setTransform(dpr*Z,0,0,dpr*Z,0,0);
  fctx.beginPath();fctx.arc(px,py,28,0,Math.PI*2);fctx.fillStyle='#000';fctx.fill();
  {const hm=S.equip.helmet&&ITEMS[S.equip.helmet.id];if(hm&&hm.fov&&!G.scav){const hf=hm.fov*Math.PI/360;fctx.globalCompositeOperation='source-over';fctx.fillStyle=`rgba(4,5,6,${Math.min(0.97,(curDark()||0.86)+0.06)})`;fctx.beginPath();fctx.moveTo(px,py);fctx.arc(px,py,4000,P.a+hf,P.a-hf+Math.PI*2);fctx.closePath();fctx.fill();fctx.globalCompositeOperation='destination-out';fctx.beginPath();fctx.arc(px,py,34,0,Math.PI*2);fctx.fillStyle='#000';fctx.fill();}}
  ctx.setTransform(dpr*Z,0,0,dpr*Z,0,0);drawWx(px,py);
- ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(fogC,0,0);ctx.setTransform(dpr*Z,0,0,dpr*Z,0,0);if(P.nvg){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(40,120,55,.16)';ctx.fillRect(0,0,CW,CH);ctx.restore();}if(P.light){const R=baseView()+lightExt();ctx.save();ctx.beginPath();ctx.moveTo(pts[0]+ox,pts[1]+oy);for(let i=2;i<pts.length;i+=2)ctx.lineTo(pts[i]+ox,pts[i+1]+oy);ctx.closePath();ctx.clip();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(px,py,20,px,py,R);g.addColorStop(0,'rgba(255,238,190,.16)');g.addColorStop(0.6,'rgba(255,230,170,.07)');g.addColorStop(1,'rgba(255,220,150,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(px,py);ctx.arc(px,py,R,P.a-0.5,P.a+0.5);ctx.closePath();ctx.fill();ctx.restore();}if(G.reso&&G.reso.t>0)drawReso(px,py);
+ ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(fogC,0,0);ctx.setTransform(dpr*Z,0,0,dpr*Z,0,0);if(P.nvg){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(40,120,55,.16)';ctx.fillRect(0,0,CW,CH);ctx.restore();}if(P.light){const R=baseView()+lightExt();ctx.save();ctx.beginPath();ctx.moveTo(pts[0]+ox,pts[1]+oy);for(let i=2;i<pts.length;i+=2)ctx.lineTo(pts[i]+ox,pts[i+1]+oy);ctx.closePath();ctx.clip();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(px,py,20,px,py,R);g.addColorStop(0,'rgba(255,238,190,.16)');g.addColorStop(0.6,'rgba(255,230,170,.07)');g.addColorStop(1,'rgba(255,220,150,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(px,py);ctx.arc(px,py,R,P.a-0.5,P.a+0.5);ctx.closePath();ctx.fill();ctx.restore();}if(G.reso&&G.reso.t>0)drawReso(px,py);if(G.resoC)drawResoMark();
  drawDropWorld(ox,oy);drawNades(ox,oy);drawSmokes(ox,oy);
  // 발소리: 대략적인 위치만 흐릿하게
  for(const s of G.sounds){if(s.k!=='step'||(s.src&&s.src.body&&s.src.body.dead))continue;const a=Math.min(1,s.t/s.max*1.6),x=s.x+ox,y=s.y+oy,m=26;
@@ -5215,7 +5224,8 @@ const PATCHES=[ // 오래된 것 → 최신. 못 본 소식을 모두 모아 보
  {id:'2026-12-07u',items:[['보급품이 귀해졌어요','공장부터는 상자와 적 시체에서 약품과 탄이 덜 나와요(공장·쇼핑몰 약 35%, 요새 45%, 제2 갱도·메아리 정원 50%, 노바텍 제1 연구소 55% 줄어듦). 시체의 여분 탄은 몇 발뿐이고, 총의 탄창도 쏘다 남은 만큼만 차 있어요. 상자에서 나오는 탄 묶음도 절반 크기예요. 외곽 마을과 병원은 그대로예요. 오래 버티려면 상점에서 약과 탄을 챙겨 가세요.'],['적 시체의 탄','적은 예전처럼 좋은 탄으로 쏘지만, 시체에서 나오는 여분 탄은 기본탄이에요(제2 갱도부터는 좋은 탄). 관통탄은 탄창에 남은 몇 발 정도만 건질 수 있어요.'],['PMC가 맵에 더 오래 남아요','레이드 중간에 PMC 분대가 2~3번 더 들어와요(외곽 마을 1~2번, 메아리 정원 제외). AI끼리 싸울 때는 피해가 줄어 PMC가 스캐브·레이더·로그한테 금방 몰살당하지 않아요. 레이더·로그·작업조·경비대는 PMC가 가까이 오거나 먼저 쏘기 전엔 덤비지 않아요. 레이드 후반까지 살아 움직이는 PMC를 만나게 될 거예요.'],['값비싼 전리품','공장부터 상자에서 비싼 물건이 조금 덜 나와요(병원 제외). 탄은 상인이 싸게 사 가요(장비 값의 36% → 22%).']]},
  {id:'2026-12-07v',items:[['노바텍 퓨즈','차단기가 있는 방에서만 나오던 노바텍 퓨즈가 메아리 정원·노바텍 제1 연구소 상자에서도 가끔 나와요.']]},
  {id:'2026-12-08a',items:[['창고 종류별 보기','창고 위에 무기·부착물·탄약·방어구·헬멧·조끼·가방·의료·음식·투척·열쇠·전리품 버튼이 생겼어요. 누르면 그 종류만 밝게 보이고 나머지는 흐려져요. 가방·조끼·케이스 안에 들어 있는 것도 세어서, 그 물건이 든 가방은 초록 점선 테두리와 개수로 표시돼요. 가방 속 물건은 창고 위에 가방별로 꺼내서 보여 주고, 거기서 바로 끌어 옮기거나 Ctrl+클릭할 수 있어요. 물건 자리는 그대로이고, 같은 버튼을 다시 누르면 전체 보기로 돌아가요.']]},
- {id:'2026-12-08b',items:[['상자 정리','탄약통·의료품 상자 같은 케이스와 가방을 열면 제목 옆에 「정리」 버튼이 생겨요. 창고 정리 방식(종류별·칸당 가치순·공간 절약)을 그대로 따라요.']]}];
+ {id:'2026-12-08b',items:[['상자 정리','탄약통·의료품 상자 같은 케이스와 가방을 열면 제목 옆에 「정리」 버튼이 생겨요. 창고 정리 방식(종류별·칸당 가치순·공간 절약)을 그대로 따라요.']]},
+ {id:'2026-12-09a',items:[['제보 수정','세븐 정찰 브리핑이 실제로 둘러보는 맵 수(5곳)를 맞게 표시해요. 케이스·가방에 마우스를 올리면 개수만이 아니라 무엇이 들었는지(붕대 ×3 · AI-2 ×2 …)도 보여요. 레이드 결과 화면에서 긴 줄(등장한 적, 스킬 경험치)이 겹치던 문제를 고치고, 같은 세력은 합쳐서 보여 줘요.'],['공명 표시','세븐이 공명을 알려 준 상자는 화면에 들어오면 점선 테두리와 「공명」 글자로 표시돼요. 어둡거나 작은 상자(옷걸이·서류함 등)라 빈 곳처럼 보이던 문제를 고쳤어요. 상자를 열어 보고 닫거나 2분이 지나면 사라져요.']]}];
 const PATCH=PATCHES[PATCHES.length-1];
 function showPatch(){if(S.seenPatch===PATCH.id)return;const fresh=!S.seenTut;const k=PATCHES.findIndex(p=>p.id===S.seenPatch);S.seenPatch=PATCH.id;save();if(fresh)return;
  const list=(k<0?PATCHES.slice(-3):PATCHES.slice(k+1)).filter(p=>p.items.length).reverse(); /* 최신이 위 */
