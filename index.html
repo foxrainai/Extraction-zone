@@ -3400,7 +3400,7 @@ const MAPS={
   roadLines:[[140,240,4180,240],[130,1400,480,1400],[3720,1500,4070,1500],[2100,2830,2100,3380]],
   rails:[[[-40,3445],[4240,3445]]],
   scav:[],scavN:[0,0],noScav:1,pmcSq:[2,3],
-  spawns:[{x:60,y:420},{x:60,y:2250},{x:60,y:3250},{x:1300,y:60},{x:3000,y:60},{x:4140,y:900},{x:4140,y:2600},{x:893,y:3463},{x:3293,y:3463},{x:4140,y:3300}],
+  spawns:[{x:60,y:420},{x:60,y:2250},{x:60,y:3250},{x:1300,y:60},{x:3000,y:60},{x:4140,y:900},{x:4140,y:2600},{x:893,y:3463},{x:2543,y:3463},{x:4140,y:3300}],
   extracts:[{n:'북서 숲길',x:60,y:140},{n:'서쪽 배수로',x:50,y:2900},{n:'남쪽 철교',x:2117,y:3459},{n:'활주로 동쪽 끝',x:4150,y:240},{n:'남동 검문소',x:4130,y:3440}],
   roam:[[1000,240],[2100,240],[3200,240],[2100,430],[515,1400],[3685,1500],[2100,2790],[515,500],[3685,500],[515,2790],[3685,2790],[800,3000],[2750,3330],[3550,3300],[330,1250],[3860,1300],[3900,2600],[330,2850],[2126,1681],[1160,1634],[3042,1643],[2119,1008],[2119,2324]],
   zones:{runway:{x:2100,y:240,r:240,n:'활주로'},tower:{x:3890,y:670,r:110,n:'관제탑'},h7:{x:3890,y:1050,r:170,n:'7번 격납고'},pad:{x:900,y:430,r:150,n:'헬기 착륙장'},barracks:{x:310,y:746,r:180,n:'막사'},mess:{x:2060,y:2517,r:200,n:'본부 식당'},med:{x:818,y:1250,r:170,n:'본부 의무실'},comm:{x:820,y:715,r:150,n:'본부 통신실'},hq:{x:2124,y:1677,r:260,n:'본부 상황실'},ops:{x:2935,y:1634,r:150,n:'본부 작전실'},yard2:{x:1035,y:1700,r:200,n:'본부 중정'},alarm:{x:3782,y:1929,r:70,n:'경보탑'},motor:{x:325,y:2460,r:180,n:'정비고'},ammo:{x:3870,y:2250,r:110,n:'탄약고'},fuel:{x:305,y:1940,r:170,n:'연료 저장소'},yard:{x:800,y:3120,r:300,n:'컨테이너 야적장'},cargo:{x:2750,y:3095,r:250,n:'화물 적재장'},rail:{x:2120,y:3440,r:240,n:'철도 인입선'},motorpool:{x:3550,y:3080,r:240,n:'차량 대기장'},wgate:{x:295,y:1545,r:130,n:'서문 위병소'},egate:{x:3903,y:1668,r:130,n:'동문 위병소'},sgate:{x:1920,y:3230,r:130,n:'남문 위병소'}},
@@ -4060,9 +4060,9 @@ function findPath(sx,sy,tx,ty,rr=12){const N=G.nav;if(!N)return null;const{gw,gh
 function goTo(e,dest){e.path=findPath(e.x,e.y,dest.x,dest.y,Math.min(15,(e.rad||13)+1)); /* 봇 크기만큼 여유를 두고 지름길을 잡아 문틀 모서리에 덜 걸림 */e.pi=0;e.dest=dest;return!!e.path;}
 function nextNode(e){if(!e.path)return null;while(e.pi<e.path.length&&Math.hypot(e.path[e.pi].x-e.x,e.path[e.pi].y-e.y)<14)e.pi++;if(e.pi>=e.path.length){e.path=null;return null;}return e.path[e.pi];}
 
-/* 카메라: 조준 안 할 땐 마우스 쪽으로 조금(최대 18m). 우클릭하면 마우스를 화면 끝까지 당겼을 때 그 방향 화면 끝이 정확히 '지금 그 방향으로 보이는 거리'(조준경·헬멧·밤·날씨 반영)에 닿음. 모니터 크기와 상관없음 */
+/* 카메라: 조준 안 할 땐 마우스 쪽으로 조금(최대 18m). 우클릭하면 마우스를 화면 끝까지 당겼을 때 그 방향 화면 끝이 정확히 '지금 그 방향으로 보이는 거리'(조준경·헬멧·밤·날씨 반영)에 닿음. 단 최소 25m는 밀림. 모니터 크기와 상관없음 */
 function camAt(){const rx=mouse.cx/Z-CW/2,ry=mouse.cy/Z-CH/2,L=Math.hypot(rx,ry);let hx=rx*0.25,hy=ry*0.25;const hl=Math.hypot(hx,hy);if(hl>180){hx*=180/hl;hy*=180/hl;}
- const k=P.camK||0;if(k<=0.001||L<1)return{x:P.x-CW/2+hx,y:P.y-CH/2+hy};const ux=rx/L,uy=ry/L,edge=Math.min(Math.abs(ux)>1e-6?(CW/2)/Math.abs(ux):1e9,Math.abs(uy)>1e-6?(CH/2)/Math.abs(uy):1e9),f=Math.min(1,L/edge),D=viewR(Math.atan2(uy,ux)),off=f*Math.max(0,D-edge+20);
+ const k=P.camK||0;if(k<=0.001||L<1)return{x:P.x-CW/2+hx,y:P.y-CH/2+hy};const ux=rx/L,uy=ry/L,edge=Math.min(Math.abs(ux)>1e-6?(CW/2)/Math.abs(ux):1e9,Math.abs(uy)>1e-6?(CH/2)/Math.abs(uy):1e9),f=Math.min(1,L/edge),D=viewR(Math.atan2(uy,ux)),off=f*Math.max(250,D-edge+20); /* 최소 25m는 밀림: 조준 안 할 때(18m)보다 짧아지지 않게 */
  return{x:P.x-CW/2+hx+(ux*off-hx)*k,y:P.y-CH/2+hy+(uy*off-hy)*k};}
 function onPScreen(x,y,m=40){const c=camAt();return x>c.x-m&&x<c.x+CW+m&&y>c.y-m&&y<c.y+CH+m;}
 // 시야 대칭: 스캐브가 아닌 적은 플레이어가 그쪽을 볼 수 있는 거리(맵 시야 × 날씨 + 조준 시 확장)만큼은 플레이어를 볼 수 있음
@@ -4071,8 +4071,8 @@ const ZONE_F={raider:1,rogue:1,kwork:1,nguard:1,guard:1,cmdr:1,mamu:1,welder:1,b
 /* PMC와 구역 세력(레이더·로그·작업조·경비대·보스)은 가까이(24m) 오거나 먼저 쏘기 전엔 서로 노리지 않음: PMC가 구역에 들어가자마자 몰살당해 맵에 PMC가 안 남던 문제 */
 const truce=(e,c)=>e!==P&&c!==P&&((e.f==='pmc'&&ZONE_F[c.f])||(c.f==='pmc'&&ZONE_F[e.f]))&&dist(e,c)>160&&e.lastAtk!==c&&c.lastAtk!==e;
 function scanTarget(e,F){let best=null,bd=Infinity;const cs=[P,...G.bots];
- for(const c of cs){if(c===e||c.body.dead||!hostile(e,c)||truce(e,c)||(c===P&&G.elapsed<5))continue;const d=dist(e,c);const mixOut=M.mixLight&&!indoorAt(e.x,e.y)&&!indoorAt(c.x,c.y);if(d>Math.max((e.f==='ewelder'?F.sight:mixOut?Math.min(F.sight,M.mixLight.botSight)*(G.wxKo||1):Math.min(F.sight,M.botSight||9999)*(G.wxK||1))*(c===P?1:0.9),(e.alertT>G.elapsed&&e.lastAtk===c)?Math.max(820,e.revD||0):0,c===P&&(e.f!=='scav'||P.light)?pViewTo(e):0)||d>=bd)continue; // 총에 맞은 직후엔 쏜 사람을 82m까지 알아챔if(c===P&&d>300&&!onPScreen(e.x,e.y))continue;
-  const a=Math.atan2(c.y-e.y,c.x-e.x);if(d>110&&Math.abs(angDiff(a,e.a))>(e.state==='combat'?Math.PI:1.1))continue;
+ for(const c of cs){if(c===e||c.body.dead||!hostile(e,c)||truce(e,c)||(c===P&&G.elapsed<(e.f==='ksniper'?30:5)))continue;const d=dist(e,c);const mixOut=M.mixLight&&!indoorAt(e.x,e.y)&&!indoorAt(c.x,c.y);if(d>Math.max((e.f==='ewelder'?F.sight:mixOut?Math.min(F.sight,M.mixLight.botSight)*(G.wxKo||1):Math.min(F.sight,M.botSight||9999)*(G.wxK||1))*(c===P?1:0.9),(e.alertT>G.elapsed&&e.lastAtk===c)?Math.max(820,e.revD||0):0,c===P&&(e.f!=='scav'||P.light)?pViewTo(e):0)||d>=bd)continue; // 총에 맞은 직후엔 쏜 사람을 82m까지 알아챔if(c===P&&d>300&&!onPScreen(e.x,e.y))continue;
+  const a=Math.atan2(c.y-e.y,c.x-e.x);if(d>110&&Math.abs(angDiff(a,e.a))>(e.state==='combat'?Math.PI:e.f==='ksniper'?0.7:1.1))continue; /* 저격수는 조준경 너머 좁게 봄 */
   if(!los(e.x,e.y,c.x,c.y))continue;best=c;bd=d;}
  if(!best&&e.state!=='combat'){for(const c of cs){if(c===e||c.body.dead||!hostile(e,c)||truce(e,c))continue;
   const run=c===P?P.sprint:c.running,mv=c===P?P.moving:c.moving;const hr=(run?420:mv?(c===P&&P.ads?100:190):0)*(c===P?(1-0.0075*skLv('stealth'))*(skEl('stealth')?0.6:1):1);
@@ -4422,6 +4422,8 @@ function kbaseTick2(dt){
  if(G.kspecT!=null){G.kspecT-=dt;if(G.kspecT<=0){G.kspecT=null;for(const R of (M.kspecRoutes||[])){let bi=0,bd=-1;R.forEach((q,i)=>{const d=Math.hypot(q[0]-P.x,q[1]-P.y);if(d>bd){bd=d;bi=i;}});const[x,y]=R[bi];
    const L=mkBot('kspec',x,y,'ai');L.route=R;L.wpi=bi;L.flashes=2;G.bots.push(L);for(let k=0;k<2;k++){const f=mkBot('kspec',x+(k?30:-30),y+rand(-20,20),'ai',L);f.side=k?1:-1;f.flashes=1;G.bots.push(f);}}
   G.spawned.push('KOMA 특임대 「흑조」 2개 분대');setTimeout(()=>{if(G&&!G.over&&M.key==='kbase')msg('무전 잡음 사이로 짧은 교신. 「흑조 1, 흑조 2. 순찰 들어간다.」');},9000);}}
+ // 저격수: 자리를 지키며 기지 안쪽(본부 쪽)만 천천히 훑음 — 철조망 밖 스폰 지점을 등지게
+ for(const e of G.bots){if(e.body.dead||e.f!=='ksniper'||e.state!=='patrol')continue;if(e.snA0==null)e.snA0=Math.atan2(1640-e.y,2100-e.x);e.waitT=99;e.path=null;e.a=e.snA0+Math.sin(G.elapsed*0.22+e.x*0.01)*0.35;}
  // 분대 공유: 한 명이 보면 같은 분대 모두가 그 자리로
  for(const e of G.bots){if(e.body.dead||e.f!=='kspec')continue;const L=e.leader||e;
   if(e.leader&&e.state==='patrol'&&dist(e,L)>320){e.cuT=(e.cuT||0)-dt;if(e.cuT<=0){e.cuT=1.5;goTo(e,{x:L.x+rand(-40,40),y:L.y+rand(-40,40)});}}
@@ -5497,7 +5499,8 @@ const PATCHES=[ // 오래된 것 → 최신. 못 본 소식을 모두 모아 보
  {id:'2026-12-09b',items:[['노바텍 제1 연구소 보스','지하 실험층에 보스 「회수 표본 B-12」가 40% 확률로 나와요(격리 병실·폐기물 소각로·냉각 설비실 중 한 곳, 노바텍 경비대 2명 호위). 쇠 긁는 소리와 그릇 두드리는 소리가 들리면 근처에 있어요. 체력이 절반 아래로 떨어지면 칼을 들고 붙어 오고, 주변에 발이 느려지는 안개가 깔려요. 그때는 등 뒤에 드러나는 결정을 노리세요. 세븐 정찰 브리핑에도 나와요.'],['곁가지 「복냥」','요리에게서 시작하는 5편짜리 이야기예요(노바텍 제1 연구소가 열린 뒤). 외곽 정육점 냉동실의 외상 장부부터 시작해, 사라진 정육점 아저씨가 어디로 갔는지 따라가요. 기록 보관함에 새 기록 하나가 추가돼요.']]},
  {id:'2026-12-09c',items:[['메인 12막 「정적 장치」','11막 다음 이야기 5편이 열렸어요(가을·치짱·마요·메아·R.H). 시제 장치가 이미 한 번 존 어딘가에서 2분 동안 시간을 멈췄다는 흔적을 따라가요. 노바텍 제1 연구소와 외곽 마을을 오가요. 13막은 준비 중이에요.'],['제2 갱도 보스 「똑딱이」','1층 KOMA 작업층에 35% 확률로 KOMA 발파 1조 반장이 나와요(작업 캠프·폭약 창고·착암기 막장 중 한 곳, 작업조 2명 호위). 숫자를 세고 다이너마이트를 던지고, 가까이 붙으면 발밑에 폭약을 두고 물러나요. 체력이 절반 아래면 더 자주, 두 개씩 던져요. 새 투척물 「발파용 다이너마이트」와 R.H 퀘스트 「초 세는 사람」도 추가됐어요.'],['노바텍 제1 연구소 퀘스트','연구소 일반 퀘스트 15개가 생겼고, 일일·주간 의뢰에도 연구소가 나와요.']]},
  {id:'2026-12-10',items:[['새 맵 「KOMA 전진 기지」','메인 13막과 함께 열리는 5단계 맵이에요. 맵은 작고, 철조망 안을 기지 본부 건물이 거의 다 차지해요. 위병소 세 곳과 막사·격납고·관제탑·탄약고 같은 작은 건물이 본부를 둘러싸고, 본부 안은 정문 홀, 가운데 상황실을 도는 복도, 서쪽 의무 구역과 중정, 동쪽 보안실 뒤 무기고와 잠긴 작전실로 얽혀 있어요. 기지 보안대는 연구소 경비대보다 한 수 위이고, 관제탑과 남동 감시탑에는 저격수가 있어요.'],['감시 방송','본부 복도 곳곳에 카메라가 돌아가요. 카메라에 잠깐이라도 찍히면 본부 스피커에서 누군가가 내 위치를 불러 주고, 근처 보안대와 특임대가 그쪽으로 몰려와요. 카메라는 쏘면 부서지고, 보안실 콘솔 앞에 4초 서 있으면 전부 꺼져요. 대신 끄는 순간 특임대가 보안실로 와요.'],['KOMA 특임대 「흑조」','3명씩 두 분대가 기지를 순찰해요. 한 분대는 본부 안, 한 분대는 본부 둘레를 돌아요. 고관통탄과 최상급 방탄복을 갖추고 수류탄과 연막을 쓰고, 한 명이 보면 분대 전체가 오고, 둘이 양옆으로 돌아 들어오고, 장전하는 틈을 노려 밀고 들어와요. 흑조만 쓰는 섬광탄을 던져서 눈을 멀게 한 뒤 들이닥치기도 해요(줍거나 살 수는 없어요). 조준이 빠르고 연사가 길어서 정면으로 1초 넘게 맞붙으면 거의 죽어요.'],['기지의 위험','들키면 경보탑 사이렌이 울리고 20초 뒤 보안대 증원 트럭(5명)이 와요. 경보탑 밑 배전함 앞에 3초 서 있으면 배선을 끊어 경보를 막을 수 있어요. 밤에는 탐조등 3개가 기지를 훑어요. 연료 탱크는 쏘면 터지고 옆 탱크까지 연달아 터져요.'],['비밀 탈출구','본부 어딘가에 지하로 내려가는 비상 통로가 있다는 소문이 있어요. 여는 데 시간이 걸리고, 여는 걸 누군가 보고 있을지도 몰라요.'],['메인 13막 「마요」','12막 다음 이야기 5편이에요. 마요가 7년 동안 쓴 보고 채널로 거짓 보고를 보내 「그분」을 기지로 끌어내요. 보스 「회색 코트」는 평소 35%, 13막 4편 중에는 반드시 착륙장에 나와요. 14막은 준비 중이에요.'],['기지 일반 퀘스트','기지 일반 퀘스트 12개와 일일·주간 의뢰가 추가됐어요. 새 열쇠: 본부 작전실, 기지 탄약고.'],['조준·카메라 공정성','저격수를 뺀 모든 적은 내 화면에 안 보이는 곳에서 쏘는 첫 8발(또는 첫 1.5초)이 크게 빗나가요. 40m 넘는 거리의 첫 6발도 멀수록 흐려요. 저격수는 새로 나를 잡고 쏘는 첫 발만 명중률이 약 25%로 낮아졌어요. 우클릭으로 당길 때 카메라가 밀리는 최대 거리가 모니터와 상관없이 정해져서, 기본 조준은 22m, 4배율도 40m까지만 밀려요.']]},
- {id:'2026-12-10b',items:[['배율별 시야와 카메라','우클릭하고 마우스를 화면 끝까지 당기면, 그 방향 화면 끝이 지금 보이는 거리에 정확히 닿아요. 맑은 낮·헬멧 없음 기준 기본 조준 82m, 코브라 86m, 도트 88m, 홀로 90m, 2.8배 115m, ACOG 125m, VUDU·열상 130m, PSO 140m. 헬멧·밤·날씨로 시야가 줄면 화면도 그만큼만 밀려요.']]}];
+ {id:'2026-12-10b',items:[['배율별 시야와 카메라','우클릭하고 마우스를 화면 끝까지 당기면, 그 방향 화면 끝이 지금 보이는 거리에 정확히 닿아요. 맑은 낮·헬멧 없음 기준 기본 조준 82m, 코브라 86m, 도트 88m, 홀로 90m, 2.8배 115m, ACOG 125m, VUDU·열상 130m, PSO 140m. 헬멧·밤·날씨로 시야가 줄면 화면도 그만큼만 밀려요.']]},
+ {id:'2026-12-10c',items:[['우클릭 카메라 수정','기본 조준이나 도트사이트로 우클릭하면 화면이 오히려 캐릭터 쪽으로 당겨지던 문제를 고쳤어요. 우클릭하면 어떤 조준이든 최소 25m는 밀리고, 배율 조준경은 보이는 거리 끝까지 밀려요.'],['KOMA 전진 기지 저격수','스폰하자마자 저격수에게 들키던 문제를 고쳤어요. 레이드 시작 30초 동안 저격수는 나를 못 보고, 평소엔 자리를 지키며 기지 안쪽(본부 쪽)만 좁게 훑어요. 남쪽 철도 스폰 하나를 남동 감시탑 사정거리 밖으로 옮겼어요.']]}];
 const PATCH=PATCHES[PATCHES.length-1];
 function showPatch(){if(S.seenPatch===PATCH.id)return;const fresh=!S.seenTut;const k=PATCHES.findIndex(p=>p.id===S.seenPatch);S.seenPatch=PATCH.id;save();if(fresh)return;
  const list=(k<0?PATCHES.slice(-3):PATCHES.slice(k+1)).filter(p=>p.items.length).reverse(); /* 최신이 위 */
