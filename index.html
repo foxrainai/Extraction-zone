@@ -360,9 +360,9 @@ const ITEMS={
  blackrock:{n:'블랙록 리그',s:'블랙록',w:3,h:3,t:'rig',gw:4,gh:3,price:32000},
  rig6b5:{n:'6B5 방탄 리그 (3등급)',s:'6B5',w:3,h:3,t:'rig',gw:4,gh:2,armored:true,cls:3,dur:50,arm:0.25,leg:0.05,price:48000},
  rig6b3:{n:'6B3TM 방탄 리그 (4등급)',s:'6B3TM',w:3,h:3,t:'rig',gw:3,gh:2,armored:true,cls:4,dur:45,arm:0.35,leg:0.1,price:72000},
- dot:{n:'EKP 도트사이트',s:'도트',w:1,h:1,t:'mod',slot:'scope',adsSpread:0.85,adsExt:120,look:0.6,adsT:0.1,hipSpread:0.9,price:15000,fx:'조준 정확도 +15% · 지향 사격 정확도 +10% · 우클릭 시 카메라 35m · 조준이 빠름(0.1초), 주변 시야 그대로'},
- scope28:{n:'1P78 조준경 (2.8배)',s:'2.8배율',w:2,h:1,t:'mod',slot:'scope',adsSpread:0.72,adsExt:400,look:0.7,adsT:0.3,adsMove:0.9,price:32000,fx:'조준 정확도 +28% · 우클릭 시 카메라 80m · 조준에 0.3초 · 이동 −10%'},
- pso:{n:'PSO-1 조준경 (4배)',s:'4배율',w:2,h:1,t:'mod',slot:'scope',adsSpread:0.6,adsExt:600,look:0.8,adsT:0.45,adsMove:0.85,price:48000,fx:'조준 정확도 +40% · 우클릭 시 카메라 120m · 조준에 0.45초 · 이동 −15%'},
+ dot:{n:'EKP 도트사이트',s:'도트',w:1,h:1,t:'mod',slot:'scope',adsSpread:0.85,adsExt:200,look:0.6,adsT:0.1,hipSpread:0.9,price:15000,fx:'조준 정확도 +15% · 지향 사격 정확도 +10% · 조준 시 앞쪽 시야 +20m · 조준이 빠름(0.1초), 주변 시야 그대로'},
+ scope28:{n:'1P78 조준경 (2.8배)',s:'2.8배율',w:2,h:1,t:'mod',slot:'scope',adsSpread:0.72,adsExt:450,look:0.7,adsT:0.3,adsMove:0.9,price:32000,fx:'조준 정확도 +28% · 조준 시 앞쪽 시야 +45m · 조준에 0.3초 · 조준 중 주변 시야 좁아짐 · 이동 −10%'},
+ pso:{n:'PSO-1 조준경 (4배)',s:'4배율',w:2,h:1,t:'mod',slot:'scope',adsSpread:0.6,adsExt:750,look:0.8,adsT:0.45,adsMove:0.85,price:48000,fx:'조준 정확도 +40% · 조준 시 앞쪽 시야 +75m · 조준에 0.45초 · 조준 중 주변 시야 좁아짐 · 이동 −15%'},
  supp:{n:'범용 소음기',s:'소음기',w:2,h:1,t:'mod',slot:'muzzle',price:36000,fx:'적이 총성을 듣는 거리 800 → 350 · 총성 표시 범위 축소'},
  extmag:{n:'대용량 탄창',s:'대용량',w:1,h:2,t:'mod',slot:'mag',price:18000,fx:'장탄 수 +50% · 장전 시간 +0.4초'},
  stock:{n:'전술 개머리판',s:'개머리판',w:2,h:1,t:'mod',slot:'stock',price:20000,fx:'반동 누적 -40% · 지향 사격 퍼짐 -10%'},
@@ -456,7 +456,7 @@ Object.assign(ITEMS,{
  aks74u:{n:'AKS-74U 소총',s:'AKS-74U',kind:'단축 소총',w:3,h:2,t:'weapon',cls:'rifle',cal:'5.45',mag:30,rof:0.085,spread:0.05,auto:true,reload:2.3,price:44000},
  saiga:{n:'Saiga-12 산탄총',s:'Saiga-12',kind:'반자동 산탄총',w:4,h:1,t:'weapon',cls:'rifle',cal:'12g',mag:8,rof:0.3,spread:0.032,auto:false,reload:3.0,price:52000},
  svd:{n:'SVD 저격 소총',s:'SVD',kind:'지정사수 소총',w:5,h:1,t:'weapon',cls:'rifle',cal:'7.62R',mag:10,rof:0.3,spread:0.012,auto:false,reload:3.0,price:120000},
- holo:{n:'EOTech 홀로 사이트',s:'홀로',w:1,h:1,t:'mod',slot:'scope',adsSpread:0.8,adsExt:150,look:0.62,adsT:0.12,hipSpread:0.88,price:26000,fx:'조준 정확도 +20% · 지향 사격 정확도 +12% · 우클릭 시 카메라 35m · 조준이 빠름(0.12초), 주변 시야 그대로'},
+ holo:{n:'EOTech 홀로 사이트',s:'홀로',w:1,h:1,t:'mod',slot:'scope',adsSpread:0.8,adsExt:280,look:0.62,adsT:0.12,hipSpread:0.88,price:26000,fx:'조준 정확도 +20% · 지향 사격 정확도 +12% · 조준 시 앞쪽 시야 +28m · 조준이 빠름(0.12초), 주변 시야 그대로'},
  comp:{n:'소염 보정기',s:'보정기',w:1,h:1,t:'mod',slot:'muzzle',recoil:0.75,price:12000,fx:'반동 누적 -25% (소음 효과 없음)'},
  drum:{n:'드럼 탄창',s:'드럼',w:2,h:2,t:'mod',slot:'mag',magMul:2,reloadAdd:0.9,price:42000,fx:'장탄 수 +100% · 장전 시간 +0.9초'},
  fort:{n:'FORT 방탄복 (5등급)',s:'FORT',w:3,h:3,t:'armor',cls:5,dur:80,arm:0.7,leg:0.45,price:160000},
@@ -571,9 +571,9 @@ Object.assign(ITEMS,{
  mp443:{n:'MP-443 그라치 권총',s:'그라치',kind:'권총',w:2,h:1,t:'weapon',cls:'pistol',cal:'9x19',mag:18,rof:0.14,spread:0.043,auto:false,reload:1.6,price:19000},
  a939sp5:{n:'9x39 SP-5',kg:0.023,s:'9x39 SP-5',w:1,h:1,t:'ammo',cal:'9x39',dmg:66,pen:4,range:0.55,stack:50,price:500},
  a939sp6:{n:'9x39 SP-6',kg:0.023,s:'9x39 SP-6',w:1,h:1,t:'ammo',cal:'9x39',dmg:60,pen:5.5,range:0.55,stack:50,price:1100},
- kobra:{n:'코브라 도트사이트',s:'코브라',w:1,h:1,t:'mod',slot:'scope',adsSpread:0.9,adsExt:100,look:0.58,adsT:0.09,hipSpread:0.93,price:8000,fx:'조준 정확도 +10% · 지향 사격 정확도 +7% · 우클릭 시 카메라 35m · 조준이 가장 빠름(0.09초) (싸요)'},
- thermal:{n:'TV-3 열상 조준경',s:'열상',w:2,h:1,t:'mod',slot:'scope',adsSpread:0.6,adsExt:600,look:0.8,adsT:0.42,adsMove:0.85,thermal:1,price:1200000,fx:'조준 정확도 +40% · 우클릭 시 카메라 100m · 조준한 방향은 어둠·안개·밤과 상관없이 멀리 보이고 사람이 열로 보임 · 조준에 0.42초 · 이동 −15%'},acog:{n:'ACOG 조준경 (3.5배)',s:'ACOG',w:2,h:1,t:'mod',slot:'scope',adsSpread:0.68,adsExt:500,look:0.74,adsT:0.35,adsMove:0.88,price:52000,fx:'조준 정확도 +32% · 우클릭 시 카메라 100m · 조준에 0.35초 · 이동 −12%'},
- vudu:{n:'VUDU 가변 조준경 (1~6배)',s:'VUDU',w:2,h:1,t:'mod',slot:'scope',adsSpread:0.62,adsExt:800,look:0.78,adsMove:0.85,adsT:0.32,price:95000,fx:'조준 정확도 +38% · 우클릭 시 카메라 150m · 조준에 0.32초(가변이라 4배율보다 빠름) · 이동 −15%'},
+ kobra:{n:'코브라 도트사이트',s:'코브라',w:1,h:1,t:'mod',slot:'scope',adsSpread:0.9,adsExt:150,look:0.58,adsT:0.09,hipSpread:0.93,price:8000,fx:'조준 정확도 +10% · 지향 사격 정확도 +7% · 조준 시 앞쪽 시야 +15m · 조준이 가장 빠름(0.09초) (싸요)'},
+ thermal:{n:'TV-3 열상 조준경',s:'열상',w:2,h:1,t:'mod',slot:'scope',adsSpread:0.6,adsExt:650,look:0.8,adsT:0.42,adsMove:0.85,thermal:1,price:1200000,fx:'조준 정확도 +40% · 조준 시 앞쪽 시야 +65m · 조준한 방향은 어둠·안개·밤과 상관없이 멀리 보이고 사람이 열로 보임 · 조준에 0.42초 · 주변 시야 좁아짐 · 이동 −15%'},acog:{n:'ACOG 조준경 (3.5배)',s:'ACOG',w:2,h:1,t:'mod',slot:'scope',adsSpread:0.68,adsExt:550,look:0.74,adsT:0.35,adsMove:0.88,price:52000,fx:'조준 정확도 +32% · 조준 시 앞쪽 시야 +55m · 조준에 0.35초 · 조준 중 주변 시야 좁아짐 · 이동 −12%'},
+ vudu:{n:'VUDU 가변 조준경 (1~6배)',s:'VUDU',w:2,h:1,t:'mod',slot:'scope',adsSpread:0.62,adsExt:700,look:0.78,adsMove:0.85,adsT:0.32,price:95000,fx:'조준 정확도 +38% · 조준 시 앞쪽 시야 +70m · 조준에 0.32초(가변이라 4배율보다 빠름) · 조준 중 주변 시야 좁아짐 · 이동 −15%'},
  flash:{n:'소염기',s:'소염기',w:1,h:1,t:'mod',slot:'muzzle',recoil:0.88,price:5000,fx:'반동 누적 −12% (싸요)'},
  brake:{n:'머즐 브레이크',s:'브레이크',w:1,h:1,t:'mod',slot:'muzzle',recoil:0.6,loud:1.3,price:22000,fx:'반동 누적 −40% · 총성이 30% 더 멀리 들림'},
  osprey:{n:'오스프리 소음기',s:'오스프리',w:2,h:1,t:'mod',slot:'muzzle',supp:true,recoil:0.9,price:62000,fx:'소음 효과 + 반동 누적 −10% (비싸요)'},
@@ -2627,7 +2627,7 @@ function bodyHTML(b){const tot=PARTS.reduce((a,p)=>a+b.hp[p],0),mx=PARTS.reduce(
  return`<div class="bp bp-${p}" style="background:${col}"><b>${PART_NAME[p]}</b><span>${Math.ceil(b.hp[p])}/${Math.round(b.max[p])}</span>${b.bleed[p]?'<i class="bl">출혈</i>':''}${b.frac[p]?'<i class="fr">골절</i>':''}</div>`;}).join('')}</div><div class="tot">총 체력 ${Math.ceil(tot)} / ${Math.round(mx)}${mx>441?' <span style="color:#8fd49a">(든든함)</span>':''}</div>`;}
 
 // ===== 레이드 =====
-const T=16,VIEW=720,ADS_EXT=130,RAID_TIME=900,EXT_TIME=7;
+const T=16,VIEW=720,ADS_EXT=100,RAID_TIME=900,EXT_TIME=7;
 // ===== 시간대·날씨 ===== 레이드마다 출격 화면에서 정해짐 (S.nextWx). v: 시야 배율(플레이어·봇 둘 다)
 const TOD={day:{n:'낮',v:1,w:50},dusk:{n:'해 질 녘',v:0.85,w:25,tint:'rgba(70,35,10,.16)'},night:{n:'밤',v:0.62,w:25,tint:'rgba(4,8,26,.45)'}};
 const WXT={clear:{n:'맑음',v:1,w:55},rain:{n:'비',v:0.9,w:25,hear:0.75},fog:{n:'안개',v:0.72,w:20}};
@@ -3808,12 +3808,11 @@ function segCircle(x1,y1,x2,y2,cx,cy,r){const dx=x2-x1,dy=y2-y1,fx=x1-cx,fy=y1-c
 const hsDef=()=>{const h=S.equip.headset,base=h?ITEMS[h.id]:{range:1,jit:1.3};const hm=S.equip.helmet&&ITEMS[S.equip.helmet.id];const hk=(G&&G.hearK||1)*(1+0.0075*skLv('percep'));const r=hm&&hm.deaf?{...base,range:base.range*hm.deaf,jit:base.jit*1.4}:base;const r2=hk!==1?{...r,range:r.range*hk}:r;return skEl('percep')?{...r2,jit:r2.jit*0.5}:r2;};
 const baseView=()=>viewBase()-(S.equip.helmet&&ITEMS[S.equip.helmet.id].view||0);
 const adsExt=()=>{const sc=wmod(S.equip[P.wslot],'scope');return ADS_EXT+(sc?sc.adsExt:0);};
-const adsCone=()=>{const sc=wmod(S.equip[P.wslot],'scope');return sc&&sc.adsExt>300?0.3:0.42;};
+const adsCone=()=>{const sc=wmod(S.equip[P.wslot],'scope');return sc&&sc.adsExt>400?0.3:0.42;};
 const darkNow=()=>curDark()>=0.9||(G&&G.wx&&G.wx.tod!=='day');const lightExt=()=>P&&P.light?((curDark()>=0.9||(G&&G.wx&&G.wx.tod==='night'))?300:90):0;const nvgExt=()=>P&&P.nvg&&darkNow()?260:0;const inNvg=a=>Math.abs(angDiff(a,P.a))<1.2;const inLight=a=>Math.abs(angDiff(a,P.a))<0.5;
-const tunK=a=>{return 1;if(!P.ads)return 1;const sc=wmod(S.equip[P.wslot],'scope');return sc&&sc.adsExt>400&&Math.abs(angDiff(a,P.a))>=adsCone()?1-0.3*(P.adsK??1):1;}; /* 배율 조준경으로 조준하면 옆쪽이 덜 보임 */
+const tunK=a=>{if(!P.ads)return 1;const sc=wmod(S.equip[P.wslot],'scope');return sc&&sc.adsExt>400&&Math.abs(angDiff(a,P.a))>=adsCone()?1-0.3*(P.adsK??1):1;}; /* 배율 조준경으로 조준하면 옆쪽이 덜 보임 */
 const thermCone=a=>{if(!P.ads)return false;const sc=wmod(S.equip[P.wslot],'scope');return!!(sc&&sc.thermal&&Math.abs(angDiff(a,P.a))<adsCone());}; /* 열상: 조준한 방향은 어둠·날씨 무시 */
-const scrRay=a=>{const ux=Math.cos(a),uy=Math.sin(a);let t0=-1e9,t1=1e9;for(const[o,u,lo,hi]of[[P.x,ux,cam.x,cam.x+CW],[P.y,uy,cam.y,cam.y+CH]]){if(Math.abs(u)<1e-9){if(o<lo||o>hi)return 0;continue;}let ta=(lo-o)/u,tb=(hi-o)/u;if(ta>tb)[ta,tb]=[tb,ta];t0=Math.max(t0,ta);t1=Math.min(t1,tb);}return t1>Math.max(t0,0)?t1:0;}, /* 내 위치에서 a 방향으로 화면 끝까지 거리 */
- viewR=a=>{const v=(thermCone(a)?Math.max(baseView(),VIEW):baseView()*tunK(a))+(P.light&&inLight(a)?lightExt():0)+(P.nvg&&inNvg(a)?nvgExt():0);if(P.ads&&(P.camK||0)>0.3&&G&&!G.preview&&Math.abs(angDiff(a,P.a))<1.6){const r=scrRay(a);if(r>v)return r;}return v;} /* 우클릭: 화면에 보이는 앞쪽은 전부 보임 */;
+const viewR=a=>(thermCone(a)?Math.max(baseView(),VIEW):baseView()*tunK(a))+(P.ads&&Math.abs(angDiff(a,P.a))<adsCone()?adsExt()*(P.adsK??1):0)+(P.light&&inLight(a)?lightExt():0)+(P.nvg&&inNvg(a)?nvgExt():0);
 function canSee(o){const d=dist(P,o),an=Math.atan2(o.y-P.y,o.x-P.x);const hm=S.equip.helmet&&ITEMS[S.equip.helmet.id];if(hm&&hm.fov&&!G.scav&&d>34&&Math.abs(angDiff(an,P.a))>hm.fov*Math.PI/360)return false;return d<viewR(an)&&los(P.x,P.y,o.x,o.y);}
 
 // 사운드
@@ -4061,16 +4060,10 @@ function findPath(sx,sy,tx,ty,rr=12){const N=G.nav;if(!N)return null;const{gw,gh
 function goTo(e,dest){e.path=findPath(e.x,e.y,dest.x,dest.y,Math.min(15,(e.rad||13)+1)); /* 봇 크기만큼 여유를 두고 지름길을 잡아 문틀 모서리에 덜 걸림 */e.pi=0;e.dest=dest;return!!e.path;}
 function nextNode(e){if(!e.path)return null;while(e.pi<e.path.length&&Math.hypot(e.path[e.pi].x-e.x,e.path[e.pi].y-e.y)<14)e.pi++;if(e.pi>=e.path.length){e.path=null;return null;}return e.path[e.pi];}
 
-/* 카메라: 조준 안 할 땐 마우스 쪽 0.25배(최대 18m). 우클릭하면 마우스를 화면 끝까지 당길 때 배율별 거리만큼 밀림 — 배율이 높을수록 멀리 보려고 쓰는 것 */
-const CAM_PULL={kobra:350,dot:350,holo:350,scope28:800,acog:1000,pso:1200,thermal:1000,vudu:1500};
-function camAt(){const rx=mouse.cx/Z-CW/2,ry=mouse.cy/Z-CH/2,L=Math.hypot(rx,ry);let hx=rx*0.25,hy=ry*0.25;const hl=Math.hypot(hx,hy);if(hl>180){hx*=180/hl;hy*=180/hl;}
- const k=P.camK||0;if(k<=0.001||L<1)return{x:P.x-CW/2+hx,y:P.y-CH/2+hy};const ux=rx/L,uy=ry/L,edge=Math.min(Math.abs(ux)>1e-6?(CW/2)/Math.abs(ux):1e9,Math.abs(uy)>1e-6?(CH/2)/Math.abs(uy):1e9),f=Math.min(1,L/edge);
- const w=S.equip[P.wslot],sm=w&&w.mods&&w.mods.scope,off=f*(sm?(CAM_PULL[sm.id]||300):250)*(P.adsK??1);
- let cx=P.x+hx+(ux*off-hx)*k,cy=P.y+hy+(uy*off-hy)*k;if(off>250&&M&&M.w){cx=clamp(cx,Math.min(P.x,CW*0.3),Math.max(P.x,M.w-CW*0.3));cy=clamp(cy,Math.min(P.y,CH*0.3),Math.max(P.y,M.h-CH*0.3));} /* 멀리 당겨도 맵 밖 빈 곳을 비추지 않게 */
- return{x:cx-CW/2,y:cy-CH/2};}
+function camAt(){return{x:P.x-CW/2+(mouse.cx/Z-CW/2)*P.look,y:P.y-CH/2+(mouse.cy/Z-CH/2)*P.look};}
 function onPScreen(x,y,m=40){const c=camAt();return x>c.x-m&&x<c.x+CW+m&&y>c.y-m&&y<c.y+CH+m;}
 // 시야 대칭: 스캐브가 아닌 적은 플레이어가 그쪽을 볼 수 있는 거리(맵 시야 × 날씨 + 조준 시 확장)만큼은 플레이어를 볼 수 있음
-function pViewTo(e){const a=Math.atan2(e.y-P.y,e.x-P.x);return (thermCone(a)?Math.max(viewBase(),VIEW):viewBase()*tunK(a))+(P.light&&inLight(a)?lightExt()+120:0);} /* 조준경으로 멀리 보는 건 적에게 들키는 거리를 늘리지 않음 */
+function pViewTo(e){const a=Math.atan2(e.y-P.y,e.x-P.x);return (thermCone(a)?Math.max(viewBase(),VIEW):viewBase()*tunK(a))+(P.ads&&Math.abs(angDiff(a,P.a))<adsCone()?adsExt()*(P.adsK??1):0)+(P.light&&inLight(a)?lightExt()+120:0);}
 const ZONE_F={raider:1,rogue:1,kwork:1,nguard:1,guard:1,cmdr:1,mamu:1,welder:1,boss:1,ewelder:1,hboss:1,bkboss:1,blaster:1,kguard:1,ksniper:1,kspec:1,decoy:1};
 /* PMC와 구역 세력(레이더·로그·작업조·경비대·보스)은 가까이(24m) 오거나 먼저 쏘기 전엔 서로 노리지 않음: PMC가 구역에 들어가자마자 몰살당해 맵에 PMC가 안 남던 문제 */
 const truce=(e,c)=>e!==P&&c!==P&&((e.f==='pmc'&&ZONE_F[c.f])||(c.f==='pmc'&&ZONE_F[e.f]))&&dist(e,c)>160&&e.lastAtk!==c&&c.lastAtk!==e;
@@ -4408,7 +4401,6 @@ function flashBang(n,d){const R=d.rad;G.blasts.push({x:n.x,y:n.y,t:4.6,fl:1});
   if(T>(P.flashT||0)){P.flashT=T;P.flashMax=T;}if(SND.ctx)vTone({f:3600,dur:Math.min(5,T+0.8),gain:0.035,type:'sine'});if(T>1.2&&!G.flTip){G.flTip=1;msg('섬광탄! 눈앞이 하얗게 타 버렸다. 귀가 울린다. 흑조가 밀고 들어온다.');}
   if(n.src&&n.src.f==='kspec'&&T>1){const L=n.src.leader||n.src;for(const o of G.bots)if(!o.body.dead&&o.f==='kspec'&&(o.leader||o)===L){if(o.state!=='combat'){o.state='search';o.searchT=15;o.path=null;o.repathT=0;}o.last={x:P.x,y:P.y};}}}
  for(const o of G.bots){if(o.body.dead||o.f==='kspec')continue;const dd=Math.hypot(o.x-n.x,o.y-n.y);if(dd<R&&los(n.x,n.y,o.x,o.y))o.blindT=Math.max(o.blindT||0,1.2+2.5*(1-dd/R));}}
-function drawPMarker(){const x=(P.x-cam.x)*Z,y=(P.y-cam.y)*Z;if(x>=0&&x<=SW&&y>=0&&y<=SH)return;const m=22,cx=clamp(x,m,SW-m),cy=clamp(y,m,SH-m),a=Math.atan2(y-cy,x-cx);ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.translate(cx,cy);ctx.rotate(a);ctx.fillStyle='rgba(232,211,138,.9)';ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-8,-9);ctx.lineTo(-8,9);ctx.closePath();ctx.fill();ctx.restore();} /* 멀리 당겨서 내 캐릭터가 화면 밖이면 가장자리에 방향 표시 */
 function drawFlashOverlay(){if(!P||!(P.flashT>0))return;const a=Math.min(1,(P.flashT/(P.flashMax||1))*1.6);ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=`rgba(255,255,250,${a})`;ctx.fillRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.restore();}
 /* ===== KOMA 전진 기지: 감시 방송 · 특임대 「흑조」 · 지하 비상 통로 ===== */
 const BC_LINES=['{z}. 거기 있는 거 다 보여요.','{z} 쪽이에요. 다들 그쪽으로 가 줄래요?','{z}. 천천히 해요, 시간은 많으니까.','{z}에 한 명. 혼자 왔네요.','{z}. 예전에도 거기서 자주 헤맸잖아요.','{z}. 거기 바닥 미끄러워요, 조심해요.'];
@@ -4692,7 +4684,7 @@ function update(dt){G.elapsed+=dt;G.t-=dt;if(G.t<=0){endRaid('mia');return;}if((
  G.kgT=(G.kgT||0)-dt;if(G.kgT<=0){G.kgT=0.5;P.kg=carryKg();P.lfx=loadFx(Math.max(0,P.kg*(1-0.005*skLv('str'))-(skEl('str')?5:0)));}const lf=P.lfx;
  P.stam=clamp(P.stam+(P.sprint?(P.stimT>0?0:-22*lf.drain*(1-0.0075*skLv('endur')-(skEl('endur')?0.25:0))):14*lf.regen*(1+0.0075*skLv('endur'))*(G.scav?1:1+0.1*(S.fac.gym||0)))*dt,0,P.stamMax||100);if(P.sprint)skAdd('endur',0.5*dt);else if(P.moving)skAdd('stealth',0.15*dt);if(P.moving&&P.kg>15)skAdd('str',0.2*dt*Math.min(2,P.kg/20));
  if(P.moving){const l=Math.hypot(mx,my);const spd=150*lf.spd*wMsp(S.equip[P.wslot])*(P.stunT>0?0.45:1)*(P.sprint?1.55:1)*(P.ads?0.55*((wmod(S.equip[P.wslot],'scope')||{}).adsMove||1):1)*(legHurt(b)?0.55:1)*(P.med&&!skEl('med')?0.5:1)*(fordAt(P.x,P.y)?0.6:1)*slowAt(P.x,P.y)*bkSlowP();moveCirc(P,mx/l*spd*dt,my/l*spd*dt,13);}
- {const sc=wmod(S.equip[P.wslot],'scope');P.look+=((P.ads?(sc?sc.look:0.55):0.25)-P.look)*Math.min(1,dt*8);P.camK=(P.camK||0)+((P.ads?1:0)-(P.camK||0))*Math.min(1,dt*(P.ads?6:9));const at=sc?(sc.adsT||0.15):0.15;P.adsK=P.ads?Math.min(1,(P.adsK||0)+dt/at):Math.max(0,(P.adsK||0)-dt/0.08);} /* 조준 들어가는 시간: 도트는 빠르고 배율 조준경은 느림 */
+ {const sc=wmod(S.equip[P.wslot],'scope');P.look+=((P.ads?(sc?sc.look:0.55):0.25)-P.look)*Math.min(1,dt*8);const at=sc?(sc.adsT||0.15):0.15;P.adsK=P.ads?Math.min(1,(P.adsK||0)+dt/at):Math.max(0,(P.adsK||0)-dt/0.08);} /* 조준 들어가는 시간: 도트는 빠르고 배율 조준경은 느림 */
  const w=S.equip[P.wslot];
  if(P.cd>0)P.cd-=dt;P.recoil=Math.max(0,P.recoil-dt*0.25*(G.scav?1:1+0.15*(S.fac.range||0)));if(P.unlock){const u=P.unlock;if(interDist(u.d)>40||P.med||P.reload>0){P.unlock=null;msg('문 열기 취소');}else{u.t+=dt;if(u.t>=u.max){P.unlock=null;openDoor(u.d);}}}
  stairTick(dt);if(G.lab)labTick(dt);if(M.slowZones)slowTick(dt);if(P.light||P.nvg){G.lchk=(G.lchk||0)-dt;if(G.lchk<=0){G.lchk=2;const m=allMine();if(P.light&&!m.some(i=>i.id==='flashlight')){P.light=false;msg('손전등이 없어 꺼졌다');}if(P.nvg&&!m.some(i=>i.id==='nvg')){P.nvg=false;msg('야간투시경이 없어 꺼졌다');}}}if(P.painT>0)P.painT-=dt;if(G.trackT>0)G.trackT-=dt;if(P.stimT>0)P.stimT-=dt;
@@ -5150,7 +5142,7 @@ function drawRampart(w){const hor=w.w>=w.h,x=w.x-6,y=w.y-6,W=w.w+12,H=w.h+12;ctx
 function circle(x,y,r,fill,stroke){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
 function shade(hex,k){const n=parseInt(hex.slice(1),16);const f=c=>Math.round(c*k);return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`;}
 function render(){ctx.setTransform(dpr*Z,0,0,dpr*Z,0,0);
- {const c0=camAt();cam.x=c0.x;cam.y=c0.y;}
+ cam.x=P.x-CW/2+(mouse.cx/Z-CW/2)*P.look;cam.y=P.y-CH/2+(mouse.cy/Z-CH/2)*P.look;
  const sx=P.shake?rand(-P.shake,P.shake):0,sy=P.shake?rand(-P.shake,P.shake):0;
  ctx.save();ctx.translate(-cam.x+sx,-cam.y+sy);
  initPats();ctx.fillStyle=M.ground==='yard'?VIS.pat.yard:groundPat;ctx.fillRect(cam.x-20,cam.y-20,CW+40,CH+40);drawGroundMacro();
@@ -5193,7 +5185,7 @@ function render(){ctx.setTransform(dpr*Z,0,0,dpr*Z,0,0);
  fctx.setTransform(dpr*Z,0,0,dpr*Z,0,0);fctx.globalCompositeOperation='source-over';fctx.clearRect(0,0,CW,CH);fctx.fillStyle=`rgba(4,5,6,${curDark()||0.86})`;fctx.fillRect(0,0,CW,CH);
  {const ox=-cam.x+sx,oy=-cam.y+sy;drawRoofs(fctx,ox,oy);}
  fctx.globalCompositeOperation='destination-out';const ox=-cam.x+sx,oy=-cam.y+sy,px=P.x+ox,py=P.y+oy;
- const thOn=P.ads&&(()=>{const sc=wmod(S.equip[P.wslot],'scope');return sc&&sc.thermal;})();let grR=(thOn?Math.max(baseView(),VIEW):baseView())+Math.max(P.ads?adsExt():0,lightExt(),nvgExt());if(P.ads&&(P.camK||0)>0.3){let fr=0;for(const[cx,cy]of[[cam.x,cam.y],[cam.x+CW,cam.y],[cam.x,cam.y+CH],[cam.x+CW,cam.y+CH]])fr=Math.max(fr,Math.hypot(cx-P.x,cy-P.y));grR=Math.max(grR,fr*1.05);} /* 우클릭: 화면 끝까지 어두워지지 않게 */const gr=fctx.createRadialGradient(px,py,60,px,py,grR);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(0.72,'rgba(0,0,0,0.92)');gr.addColorStop(1,'rgba(0,0,0,0)');
+ const thOn=P.ads&&(()=>{const sc=wmod(S.equip[P.wslot],'scope');return sc&&sc.thermal;})();const gr=fctx.createRadialGradient(px,py,60,px,py,(thOn?Math.max(baseView(),VIEW):baseView())+Math.max(P.ads?adsExt():0,lightExt(),nvgExt()));gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(0.72,'rgba(0,0,0,0.92)');gr.addColorStop(1,'rgba(0,0,0,0)');
  const pts=visPoly();fctx.fillStyle=gr;fctx.beginPath();fctx.moveTo(pts[0]+ox,pts[1]+oy);for(let i=2;i<pts.length;i+=2)fctx.lineTo(pts[i]+ox,pts[i+1]+oy);fctx.closePath();fctx.fill();
  fctx.beginPath();fctx.arc(px,py,28,0,Math.PI*2);fctx.fillStyle='#000';fctx.fill();
  {const hm=S.equip.helmet&&ITEMS[S.equip.helmet.id];if(hm&&hm.fov&&!G.scav){const hf=hm.fov*Math.PI/360;fctx.globalCompositeOperation='source-over';fctx.fillStyle=`rgba(4,5,6,${Math.min(0.97,(curDark()||0.86)+0.06)})`;fctx.beginPath();fctx.moveTo(px,py);fctx.arc(px,py,4000,P.a+hf,P.a-hf+Math.PI*2);fctx.closePath();fctx.fill();fctx.globalCompositeOperation='destination-out';fctx.beginPath();fctx.arc(px,py,34,0,Math.PI*2);fctx.fillStyle='#000';fctx.fill();}}
@@ -5206,7 +5198,7 @@ function render(){ctx.setTransform(dpr*Z,0,0,dpr*Z,0,0);
   let cx=x,cy=y,rr=R;if(x<m||x>CW-m||y<m||y>CH-m){cx=clamp(x,0,CW);cy=clamp(y,0,CH);rr=R*1.5;}
   const g=ctx.createRadialGradient(cx,cy,0,cx,cy,rr);g.addColorStop(0,`rgba(232,224,200,${al})`);g.addColorStop(0.55,`rgba(232,224,200,${al*0.45})`);g.addColorStop(1,'rgba(232,224,200,0)');
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,rr,0,Math.PI*2);ctx.fill();}
- drawFlashOverlay();drawPMarker();
+ drawFlashOverlay();
  // 조준선
  ctx.setTransform(dpr,0,0,dpr,0,0);
  if(!invOpen){const w=S.equip[P.wslot];const mx=mouse.cx,my=mouse.cy;const ppx=(P.x+ox)*Z,ppy=(P.y+oy)*Z;
@@ -5506,7 +5498,8 @@ const PATCHES=[ // 오래된 것 → 최신. 못 본 소식을 모두 모아 보
  {id:'2026-12-10',items:[['새 맵 「KOMA 전진 기지」','메인 13막과 함께 열리는 5단계 맵이에요. 맵은 작고, 철조망 안을 기지 본부 건물이 거의 다 차지해요. 위병소 세 곳과 막사·격납고·관제탑·탄약고 같은 작은 건물이 본부를 둘러싸고, 본부 안은 정문 홀, 가운데 상황실을 도는 복도, 서쪽 의무 구역과 중정, 동쪽 보안실 뒤 무기고와 잠긴 작전실로 얽혀 있어요. 기지 보안대는 연구소 경비대보다 한 수 위이고, 관제탑과 남동 감시탑에는 저격수가 있어요.'],['감시 방송','본부 복도 곳곳에 카메라가 돌아가요. 카메라에 잠깐이라도 찍히면 본부 스피커에서 누군가가 내 위치를 불러 주고, 근처 보안대와 특임대가 그쪽으로 몰려와요. 카메라는 쏘면 부서지고, 보안실 콘솔 앞에 4초 서 있으면 전부 꺼져요. 대신 끄는 순간 특임대가 보안실로 와요.'],['KOMA 특임대 「흑조」','3명씩 두 분대가 기지를 순찰해요. 한 분대는 본부 안, 한 분대는 본부 둘레를 돌아요. 고관통탄과 최상급 방탄복을 갖추고 수류탄과 연막을 쓰고, 한 명이 보면 분대 전체가 오고, 둘이 양옆으로 돌아 들어오고, 장전하는 틈을 노려 밀고 들어와요. 흑조만 쓰는 섬광탄을 던져서 눈을 멀게 한 뒤 들이닥치기도 해요(줍거나 살 수는 없어요). 조준이 빠르고 연사가 길어서 정면으로 1초 넘게 맞붙으면 거의 죽어요.'],['기지의 위험','들키면 경보탑 사이렌이 울리고 20초 뒤 보안대 증원 트럭(5명)이 와요. 경보탑 밑 배전함 앞에 3초 서 있으면 배선을 끊어 경보를 막을 수 있어요. 밤에는 탐조등 3개가 기지를 훑어요. 연료 탱크는 쏘면 터지고 옆 탱크까지 연달아 터져요.'],['비밀 탈출구','본부 어딘가에 지하로 내려가는 비상 통로가 있다는 소문이 있어요. 여는 데 시간이 걸리고, 여는 걸 누군가 보고 있을지도 몰라요.'],['메인 13막 「마요」','12막 다음 이야기 5편이에요. 마요가 7년 동안 쓴 보고 채널로 거짓 보고를 보내 「그분」을 기지로 끌어내요. 보스 「회색 코트」는 평소 35%, 13막 4편 중에는 반드시 착륙장에 나와요. 14막은 준비 중이에요.'],['기지 일반 퀘스트','기지 일반 퀘스트 12개와 일일·주간 의뢰가 추가됐어요. 새 열쇠: 본부 작전실, 기지 탄약고.'],['조준·카메라 공정성','저격수를 뺀 모든 적은 내 화면에 안 보이는 곳에서 쏘는 첫 8발(또는 첫 1.5초)이 크게 빗나가요. 40m 넘는 거리의 첫 6발도 멀수록 흐려요. 저격수는 새로 나를 잡고 쏘는 첫 발만 명중률이 약 25%로 낮아졌어요. 우클릭으로 당길 때 카메라가 밀리는 최대 거리가 모니터와 상관없이 정해져서, 기본 조준은 22m, 4배율도 40m까지만 밀려요.']]},
  {id:'2026-12-10b',items:[['배율별 시야와 카메라','우클릭하고 마우스를 화면 끝까지 당기면, 그 방향 화면 끝이 지금 보이는 거리에 정확히 닿아요. 맑은 낮·헬멧 없음 기준 기본 조준 82m, 코브라 86m, 도트 88m, 홀로 90m, 2.8배 115m, ACOG 125m, VUDU·열상 130m, PSO 140m. 헬멧·밤·날씨로 시야가 줄면 화면도 그만큼만 밀려요.']]},
  {id:'2026-12-10c',items:[['우클릭 카메라 수정','기본 조준이나 도트사이트로 우클릭하면 화면이 오히려 캐릭터 쪽으로 당겨지던 문제를 고쳤어요. 우클릭하면 어떤 조준이든 최소 25m는 밀리고, 배율 조준경은 보이는 거리 끝까지 밀려요.'],['KOMA 전진 기지 저격수','스폰하자마자 저격수에게 들키던 문제를 고쳤어요. 레이드 시작 30초 동안 저격수는 나를 못 보고, 평소엔 자리를 지키며 기지 안쪽(본부 쪽)만 좁게 훑어요. 남쪽 철도 스폰 하나를 남동 감시탑 사정거리 밖으로 옮겼어요.']]},
- {id:'2026-12-10d',items:[['배율 = 카메라 거리','우클릭하고 마우스를 끝까지 당기면 배율이 높을수록 카메라가 훨씬 멀리 가요. 조준경 없음 25m, 1배율 도트 35m, 2.8배 80m, ACOG·열상 100m, PSO 120m, VUDU 150m. 우클릭 중엔 앞쪽이 화면 끝까지 밝게 보이고, 배율 조준경의 옆 시야 감소는 없어졌어요. 조준경으로 멀리 봐도 적이 나를 발견하는 거리는 늘지 않아요.'],['화면','멀리 당겨 내 캐릭터가 화면 밖으로 나가면 가장자리에 방향 화살표가 떠요.']]}];
+ {id:'2026-12-10d',items:[['배율 = 카메라 거리','우클릭하고 마우스를 끝까지 당기면 배율이 높을수록 카메라가 훨씬 멀리 가요. 조준경 없음 25m, 1배율 도트 35m, 2.8배 80m, ACOG·열상 100m, PSO 120m, VUDU 150m. 우클릭 중엔 앞쪽이 화면 끝까지 밝게 보이고, 배율 조준경의 옆 시야 감소는 없어졌어요. 조준경으로 멀리 봐도 적이 나를 발견하는 거리는 늘지 않아요.'],['화면','멀리 당겨 내 캐릭터가 화면 밖으로 나가면 가장자리에 방향 화살표가 떠요.']]},
+ {id:'2026-12-10e',items:[['조준·카메라 되돌림','오늘 바꿨던 우클릭 카메라 거리, 조준경별 시야, 우클릭 중 화면 끝까지 보이는 기능, 화면 밖 방향 화살표를 모두 원래대로 되돌렸어요. 조준경 시야와 우클릭 카메라는 오늘 패치 전과 같아요. 적 사격 흐림과 저격수 조정은 그대로예요.']]}];
 const PATCH=PATCHES[PATCHES.length-1];
 function showPatch(){if(S.seenPatch===PATCH.id)return;const fresh=!S.seenTut;const k=PATCHES.findIndex(p=>p.id===S.seenPatch);S.seenPatch=PATCH.id;save();if(fresh)return;
  const list=(k<0?PATCHES.slice(-3):PATCHES.slice(k+1)).filter(p=>p.items.length).reverse(); /* 최신이 위 */
